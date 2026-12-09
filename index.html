@@ -22,8 +22,8 @@
 <link rel="apple-touch-icon" href="img/icone-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=5">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css?v=6">
 </head>
 <body>
 <a class="pular" href="#problema">Pular para o conteúdo</a>
@@ -72,6 +72,7 @@
 
 <!-- ============ 1. PROBLEMA (chega rebocada por um cavalo mecânico) ============ -->
 <div class="reboque" id="reboque">
+ <script>if (innerWidth >= 1020 && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.getElementById('reboque').classList.add('ligado');</script>
  <div class="reboque-palco">
   <p class="reboque-aviso" aria-hidden="true">Sua carga está chegando…</p>
   <div class="reboque-pista" aria-hidden="true"></div>
@@ -223,15 +224,15 @@
     <div class="painel-aba" role="tabpanel" id="pa-canvas" aria-labelledby="ab-canvas">
       <p class="aba-guia">Passe o mouse (ou toque) num bloco para destacá-lo. O original em PDF está em <a href="https://github.com/MMarcatoRicardo/vexo-fretes/blob/main/docs/diagramas/BUSINESS_MODEL_CANVAS_VEXO.pdf">docs/diagramas</a>.</p>
       <div class="canvas" id="canvas">
-        <div class="cv parc"><h4>Parcerias-chave</h4><ul><li>Motoristas autônomos e transportadoras</li><li>Gateways de pagamento (cartão, Pix)</li><li>APIs de geolocalização (Google Maps)</li><li>Verificação de CNH e documentos</li><li>Seguradoras de carga</li><li>Lojas de mudança e e-commerces</li></ul></div>
-        <div class="cv ativ"><h4>Atividades-chave</h4><ul><li>Desenvolvimento do app (web e mobile)</li><li>Algoritmo de match cliente × motorista</li><li>Rastreamento em tempo real</li><li>Pagamentos e comissões</li><li>Suporte automatizado</li><li>Moderação de avaliações</li></ul></div>
-        <div class="cv recu"><h4>Recursos-chave</h4><ul><li>Plataforma mobile</li><li>Algoritmo de busca e precificação</li><li>Base de motoristas cadastrados</li><li>Nuvem escalável</li><li>Pagamento integrado</li><li>Equipe de tecnologia e produto</li></ul></div>
-        <div class="cv prop"><h4>Proposta de valor</h4><ul><li>Frete sob demanda, rápido e sem burocracia</li><li>Preço transparente antes de confirmar</li><li>Motoristas verificados e avaliados</li><li>Rastreamento da carga em tempo real</li><li>Contrato digital em cada serviço</li><li>Chat direto com o motorista</li><li>Pagamento seguro pelo app</li><li>Opção de ajudante para carga pesada</li><li>Pedido em até 4 etapas</li></ul></div>
-        <div class="cv rela"><h4>Relacionamento</h4><ul><li>App self-service</li><li>Suporte por chatbot</li><li>Notificações em tempo real</li><li>Avaliações mútuas</li><li>Histórico de fretes e pagamentos</li></ul></div>
-        <div class="cv cana"><h4>Canais</h4><ul><li>App Android e iOS</li><li>Redes sociais e marketing digital</li><li>Indicação entre usuários</li><li>Parcerias com e-commerces e mudanceiras</li></ul></div>
-        <div class="cv segm"><h4>Segmentos de clientes</h4><ul><li>Pessoas fazendo mudança</li><li>Quem transporta móveis ou eletros</li><li>Pequenos empresários e lojistas</li><li>E-commerces com entregas</li><li>Motoristas autônomos buscando fretes</li><li>Ajudantes de frete</li></ul></div>
-        <div class="cv cust"><h4>Estrutura de custos</h4><ul><li>Desenvolvimento e infraestrutura de TI</li><li>APIs de geolocalização</li><li>Gateway de pagamento</li><li>Suporte ao usuário</li><li>Marketing e aquisição</li><li>Verificação de documentos</li><li>Equipe administrativa e operacional</li></ul></div>
-        <div class="cv rece"><h4>Fontes de receita</h4><ul><li>Comissão por frete realizado</li><li>Taxa de serviço ao cliente</li><li>Taxa de cancelamento (conforme regras)</li><li>Planos premium para motoristas</li><li>Publicidade segmentada</li><li>Parcerias com seguradoras</li></ul></div>
+        <div class="cv parc"><h3>Parcerias-chave</h3><ul><li>Motoristas autônomos e transportadoras</li><li>Gateways de pagamento (cartão, Pix)</li><li>APIs de geolocalização (Google Maps)</li><li>Verificação de CNH e documentos</li><li>Seguradoras de carga</li><li>Lojas de mudança e e-commerces</li></ul></div>
+        <div class="cv ativ"><h3>Atividades-chave</h3><ul><li>Desenvolvimento do app (web e mobile)</li><li>Algoritmo de match cliente × motorista</li><li>Rastreamento em tempo real</li><li>Pagamentos e comissões</li><li>Suporte automatizado</li><li>Moderação de avaliações</li></ul></div>
+        <div class="cv recu"><h3>Recursos-chave</h3><ul><li>Plataforma mobile</li><li>Algoritmo de busca e precificação</li><li>Base de motoristas cadastrados</li><li>Nuvem escalável</li><li>Pagamento integrado</li><li>Equipe de tecnologia e produto</li></ul></div>
+        <div class="cv prop"><h3>Proposta de valor</h3><ul><li>Frete sob demanda, rápido e sem burocracia</li><li>Preço transparente antes de confirmar</li><li>Motoristas verificados e avaliados</li><li>Rastreamento da carga em tempo real</li><li>Contrato digital em cada serviço</li><li>Chat direto com o motorista</li><li>Pagamento seguro pelo app</li><li>Opção de ajudante para carga pesada</li><li>Pedido em até 4 etapas</li></ul></div>
+        <div class="cv rela"><h3>Relacionamento</h3><ul><li>App self-service</li><li>Suporte por chatbot</li><li>Notificações em tempo real</li><li>Avaliações mútuas</li><li>Histórico de fretes e pagamentos</li></ul></div>
+        <div class="cv cana"><h3>Canais</h3><ul><li>App Android e iOS</li><li>Redes sociais e marketing digital</li><li>Indicação entre usuários</li><li>Parcerias com e-commerces e mudanceiras</li></ul></div>
+        <div class="cv segm"><h3>Segmentos de clientes</h3><ul><li>Pessoas fazendo mudança</li><li>Quem transporta móveis ou eletros</li><li>Pequenos empresários e lojistas</li><li>E-commerces com entregas</li><li>Motoristas autônomos buscando fretes</li><li>Ajudantes de frete</li></ul></div>
+        <div class="cv cust"><h3>Estrutura de custos</h3><ul><li>Desenvolvimento e infraestrutura de TI</li><li>APIs de geolocalização</li><li>Gateway de pagamento</li><li>Suporte ao usuário</li><li>Marketing e aquisição</li><li>Verificação de documentos</li><li>Equipe administrativa e operacional</li></ul></div>
+        <div class="cv rece"><h3>Fontes de receita</h3><ul><li>Comissão por frete realizado</li><li>Taxa de serviço ao cliente</li><li>Taxa de cancelamento (conforme regras)</li><li>Planos premium para motoristas</li><li>Publicidade segmentada</li><li>Parcerias com seguradoras</li></ul></div>
       </div>
     </div>
 
@@ -604,6 +605,6 @@ escadas e ajudantes.</span></code></pre>
   <div class="tc-corpo" id="tcCorpo"></div>
 </dialog>
 
-<script src="js/site.js?v=3" defer></script>
+<script src="js/site.js?v=4" defer></script>
 </body>
 </html>
