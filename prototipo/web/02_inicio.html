@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=1440">
+<title>VEXO — Início</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--blue:#1A3FCC;--blue-d:#0F2A99;--blue-m:#2B50DD;--blue-l:#E8EEFF;--blue-ll:#F0F3FF;--cyan:#3DD6F5;--g50:#F8FAFC;--g100:#F1F5F9;--g200:#E2E8F0;--g300:#CBD5E1;--g400:#94A3B8;--g500:#64748B;--g600:#475569;--g700:#334155;--g800:#1E293B;--g900:#0F172A;--f1:'Sora',sans-serif;--f2:'DM Sans',sans-serif;}
+body{font-family:var(--f2);background:var(--g50);color:var(--g800);min-height:900px;}
+svg.i{width:18px;height:18px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+.layout{display:flex;min-height:900px;width:1440px;margin:0 auto;position:relative;}
+/* sidebar */
+.sb{width:240px;background:#fff;border-right:1px solid var(--g200);display:flex;flex-direction:column;flex-shrink:0;}
+.sb-logo{padding:22px 20px 18px;border-bottom:1px solid var(--g100);}
+.logo{font-family:var(--f1);font-size:28px;font-weight:800;color:var(--blue);letter-spacing:-1px;}.logo span{color:var(--cyan);}
+.sb-user{padding:16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--g100);}
+.av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--blue-m),var(--blue-d));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:15px;font-family:var(--f1);flex-shrink:0;}
+.u-info small{display:block;font-size:10px;color:var(--g400);text-transform:uppercase;letter-spacing:.05em;font-weight:600;}
+.u-info strong{display:block;font-size:14px;color:var(--g800);font-weight:600;}
+.sb-nav{padding:12px 10px;flex:1;}
+.nl{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--g400);padding:10px 10px 4px;}
+.ni{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;color:var(--g600);font-size:14px;font-weight:500;cursor:pointer;margin-bottom:2px;}
+.ni .ic{width:20px;height:20px;display:flex;align-items:center;justify-content:center;color:var(--g500);flex-shrink:0;}
+.ni .bx{margin-left:auto;background:var(--blue);color:#fff;font-size:10px;font-weight:700;border-radius:10px;padding:2px 7px;}
+.ni.on{background:var(--blue-ll);color:var(--blue);font-weight:600;}
+.ni.on .ic{color:var(--blue);}
+.sb-bot{padding:12px 10px;border-top:1px solid var(--g100);}
+/* main */
+.main{flex:1;display:flex;flex-direction:column;}
+.tb{height:64px;background:#fff;border-bottom:1px solid var(--g200);display:flex;align-items:center;padding:0 28px;gap:16px;}
+.tb-t{font-family:var(--f1);font-size:20px;font-weight:700;color:var(--g900);flex:1;}
+.bi{width:38px;height:38px;border-radius:12px;background:var(--g100);border:none;display:flex;align-items:center;justify-content:center;color:var(--g600);cursor:pointer;position:relative;}
+.nd{position:absolute;top:7px;right:8px;width:8px;height:8px;background:#dc2626;border-radius:50%;border:2px solid #fff;}
+.ca{padding:28px;}
+.hg{display:grid;grid-template-columns:1fr 340px;gap:24px;}
+.hero{background:linear-gradient(135deg,var(--blue) 0%,var(--blue-m) 100%);border-radius:20px;padding:32px;color:#fff;}
+.hero h1{font-family:var(--f1);font-size:30px;font-weight:700;line-height:1.2;margin-bottom:8px;}
+.hero h1 span{color:var(--cyan);}
+.hero>p{color:rgba(255,255,255,.7);font-size:14px;margin-bottom:22px;}
+.search{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.25);border-radius:14px;padding:13px 16px;color:rgba(255,255,255,.85);}
+.search input{background:none;border:none;color:#fff;font-size:14px;font-family:var(--f2);flex:1;outline:none;}
+.search input::placeholder{color:rgba(255,255,255,.6);}
+.map-p{border-radius:16px;height:180px;overflow:hidden;background:linear-gradient(135deg,#dbeafe,#e0f2fe);display:flex;align-items:center;justify-content:center;position:relative;margin-top:16px;margin-bottom:4px;}
+.mg{position:absolute;inset:0;background-image:linear-gradient(rgba(147,197,253,.45) 1px,transparent 1px),linear-gradient(90deg,rgba(147,197,253,.45) 1px,transparent 1px);background-size:40px 40px;}
+.mp-a{position:absolute;left:56px;top:36px;}
+.mp-b{position:absolute;right:56px;bottom:36px;}
+.pin{width:26px;height:26px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(26,63,204,.4);}
+.pin.o{background:var(--blue);}
+.pin.d{background:var(--g800);}
+.pin-in{width:10px;height:10px;border-radius:50%;background:#fff;transform:rotate(45deg);}
+.rc{display:flex;gap:12px;margin-top:14px;}
+.rchip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:9px 14px;}
+.rchip small{display:block;font-size:10px;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:.06em;font-weight:600;margin-bottom:2px;}
+.rchip strong{font-size:14px;color:#fff;font-weight:600;}
+.vt{margin-top:22px;}
+.vt h3{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:10px;}
+.vg{display:flex;gap:10px;}
+.vc{flex:1;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.15);border-radius:12px;padding:14px 12px;text-align:center;cursor:pointer;}
+.vc.sel{background:#fff;border-color:#fff;}
+.vc .vi{display:flex;justify-content:center;margin-bottom:6px;color:rgba(255,255,255,.85);}
+.vc .vi svg{width:24px;height:24px;}
+.vc.sel .vi{color:var(--blue);}
+.vc .vn{font-size:13px;font-weight:600;color:rgba(255,255,255,.9);}
+.vc.sel .vn{color:var(--blue);}
+.vc .vpr{font-size:11px;color:rgba(255,255,255,.6);margin-top:2px;}
+.vc.sel .vpr{color:var(--blue-m);}
+.btn-sol{width:100%;margin-top:20px;padding:14px;background:#fff;color:var(--blue);border:none;border-radius:12px;font-size:15px;font-weight:700;font-family:var(--f1);display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.12);}
+.btn-sol svg{width:18px;height:18px;}
+.sc-col{display:flex;flex-direction:column;gap:16px;}
+.card{background:#fff;border-radius:20px;padding:20px;box-shadow:0 1px 3px rgba(0,0,0,.08);}
+.ct{font-family:var(--f1);font-size:14px;font-weight:700;color:var(--g800);margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+.ct svg{width:17px;height:17px;color:var(--blue);}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.stat{background:var(--g50);border-radius:12px;padding:14px;border:1px solid var(--g100);}
+.stat .sl{font-size:10px;color:var(--g500);font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;}
+.stat .sv{font-family:var(--f1);font-size:22px;font-weight:700;color:var(--g900);}
+.stat .sv span{font-size:13px;font-weight:600;color:var(--g500);margin-left:2px;}
+.ra{display:flex;flex-direction:column;gap:8px;}
+.ai{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;border:1px solid var(--g100);cursor:pointer;}
+.ai:hover{border-color:var(--blue);background:var(--blue-ll);}
+.aic{width:32px;height:32px;border-radius:10px;background:var(--g100);display:flex;align-items:center;justify-content:center;color:var(--g600);flex-shrink:0;}
+.aic svg{width:16px;height:16px;}
+.ait strong{display:block;font-size:13px;font-weight:600;color:var(--g800);}
+.ait small{display:block;font-size:11px;color:var(--g500);}
+/* chatbot flutuante */
+.chatbot{position:absolute;right:28px;bottom:28px;z-index:50;display:flex;flex-direction:column;align-items:flex-end;gap:14px;}
+.cb-bubble{width:288px;background:#fff;border:1px solid var(--g100);border-radius:18px 18px 6px 18px;box-shadow:0 16px 42px rgba(15,37,64,.20);padding:16px;}
+.cb-top{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.cb-av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--blue-m));display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0;position:relative;}
+.cb-av svg{width:20px;height:20px;}
+.cb-av .dot{position:absolute;bottom:0;right:0;width:10px;height:10px;background:#16A34A;border:2px solid #fff;border-radius:50%;}
+.cb-top strong{font-family:var(--f1);font-size:13px;font-weight:700;color:var(--g900);display:block;line-height:1.2;}
+.cb-top small{font-size:11px;color:#16A34A;font-weight:600;}
+.cb-close{margin-left:auto;background:none;border:none;color:var(--g400);cursor:pointer;display:flex;align-self:flex-start;}
+.cb-close svg{width:16px;height:16px;}
+.cb-txt{font-size:13px;color:var(--g600);line-height:1.55;margin-bottom:12px;}
+.cb-txt b{color:var(--g800);}
+.cb-cta{width:100%;padding:10px;background:var(--blue);color:#fff;border:none;border-radius:10px;font-size:13px;font-weight:700;font-family:var(--f1);display:flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;}
+.cb-cta svg{width:15px;height:15px;}
+.cb-fab{width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--blue-m));border:none;display:flex;align-items:center;justify-content:center;color:#fff;cursor:pointer;box-shadow:0 10px 28px rgba(26,63,204,.4);position:relative;}
+.cb-fab svg{width:28px;height:28px;}
+.cb-fab .nd{position:absolute;top:2px;right:2px;width:14px;height:14px;background:#16A34A;border:2px solid #fff;border-radius:50%;}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="sb">
+    <div class="sb-logo"><div class="logo">VEX<span>O</span></div></div>
+    <div class="sb-user"><div class="av">DR</div><div class="u-info"><small>Bem-vindo de volta</small><strong>Daniel Ribeiro</strong></div></div>
+    <nav class="sb-nav">
+      <div class="ni on"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M3 9.5 12 3l9 6.5V21a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/></svg></span> Início</div>
+      <div class="ni"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="m3 8 9 5 9-5"/><path d="M12 13v8"/></svg></span> Fretes <span class="bx">2</span></div>
+      <div class="ni"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l1.6-5.7A8.4 8.4 0 1 1 21 11.5Z"/></svg></span> Chat <span class="bx">1</span></div>
+      <div class="nl">Conta</div>
+      <div class="ni"><span class="ic"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span> Perfil</div>
+      <div class="ni"><span class="ic"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 13a7.7 7.7 0 0 0 0-2l1.7-1.3-1.7-3-2 .8a7.7 7.7 0 0 0-1.7-1l-.3-2.2h-3.4l-.3 2.2a7.7 7.7 0 0 0-1.7 1l-2-.8-1.7 3L4.6 11a7.7 7.7 0 0 0 0 2l-1.7 1.3 1.7 3 2-.8a7.7 7.7 0 0 0 1.7 1l.3 2.2h3.4l.3-2.2a7.7 7.7 0 0 0 1.7-1l2 .8 1.7-3Z"/></svg></span> Configurações</div>
+    </nav>
+    <div class="sb-bot"><div class="ni"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg></span> Sair</div></div>
+  </aside>
+  <div class="main">
+    <div class="tb">
+      <div class="tb-t">Início</div>
+      <button class="bi"><svg class="i" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="nd"></span></button>
+    </div>
+    <div class="ca">
+      <div class="hg">
+        <div>
+          <div class="hero">
+            <h1>Para onde vai sua <span>carga</span> hoje?</h1>
+            <p>Solicite um frete agora ou agende para outra data.</p>
+            <div class="search"><svg class="i" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><input placeholder="Av. Paulista, 1578 — Bela Vista" readonly><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div>
+            <div class="map-p"><div class="mg"></div><div class="mp-a"><div class="pin o"><div class="pin-in"></div></div></div><div class="mp-b"><div class="pin d"><div class="pin-in"></div></div></div></div>
+            <div class="rc">
+              <div class="rchip"><small>Origem</small><strong>Vila Madalena</strong></div>
+              <div class="rchip"><small>Destino</small><strong>Bela Vista</strong></div>
+              <div class="rchip"><small>Distância</small><strong>8,2 km</strong></div>
+            </div>
+            <div class="vt">
+              <h3>Tipo de veículo</h3>
+              <div class="vg">
+                <div class="vc"><div class="vi"><svg class="i" viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="10" rx="1"/><path d="M16 9h3l3 3v4h-6z"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg></div><div class="vn">Pequeno</div><div class="vpr">a partir de R$ 35</div></div>
+                <div class="vc sel"><div class="vi"><svg class="i" viewBox="0 0 24 24"><path d="M1 5h15v11H1z"/><path d="M16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2"/><circle cx="18.5" cy="18.5" r="2"/></svg></div><div class="vn">Médio</div><div class="vpr">a partir de R$ 68</div></div>
+                <div class="vc"><div class="vi"><svg class="i" viewBox="0 0 24 24"><path d="M1 4h13v13H1z"/><path d="M14 8h5l4 4v5h-9z"/><circle cx="5.5" cy="19" r="2"/><circle cx="18.5" cy="19" r="2"/></svg></div><div class="vn">Grande</div><div class="vpr">a partir de R$ 120</div></div>
+              </div>
+            </div>
+            <button class="btn-sol">Solicitar frete <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+          </div>
+        </div>
+        <div class="sc-col">
+          <div class="stats">
+            <div class="stat"><div class="sl">Fretes</div><div class="sv">28<span>total</span></div></div>
+            <div class="stat"><div class="sl">Investido</div><div class="sv">R$<span>2,8K</span></div></div>
+          </div>
+          <div class="card">
+            <div class="ct"><svg class="i" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> Endereços recentes</div>
+            <div class="ra">
+              <div class="ai"><div class="aic"><svg class="i" viewBox="0 0 24 24"><path d="M3 9.5 12 3l9 6.5V21a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/></svg></div><div class="ait"><strong>Casa</strong><small>Rua Aspicuelta, 233 — Vila Madalena</small></div></div>
+              <div class="ai"><div class="aic"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="1"/><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01"/></svg></div><div class="ait"><strong>Depósito Centro</strong><small>R. Aurora, 845 — Santa Ifigênia</small></div></div>
+              <div class="ai"><div class="aic"><svg class="i" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></div><div class="ait"><strong>Escritório SP</strong><small>Av. Paulista, 1578 — Bela Vista</small></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="chatbot">
+    <div class="cb-bubble">
+      <div class="cb-top">
+        <div class="cb-av"><svg class="i" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2" y="14" width="4" height="6" rx="1"/><rect x="18" y="14" width="4" height="6" rx="1"/><path d="M20 20a4 4 0 0 1-4 3h-2"/></svg><span class="dot"></span></div>
+        <div><strong>Assistente VEXO</strong><small>Online agora</small></div>
+        <button class="cb-close" onclick="this.closest('.chatbot').style.display='none';event.stopPropagation();"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      </div>
+      <p class="cb-txt"><b>Olá! Somos a VEXO</b>, plataforma de fretes. Precisa de ajuda com algum frete?</p>
+      <button class="cb-cta"><svg class="i" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l1.6-5.7A8.4 8.4 0 1 1 21 11.5Z"/></svg> Conversar com o assistente</button>
+    </div>
+    <button class="cb-fab"><svg class="i" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2" y="14" width="4" height="6" rx="1"/><rect x="18" y="14" width="4" height="6" rx="1"/><path d="M20 20a4 4 0 0 1-4 3h-2"/></svg><span class="nd"></span></button>
+  </div>
+</div>
+<script>
+(function(){var go=function(u){return function(){location.href=u;};};
+var logo=document.querySelector('.logo');if(logo){logo.style.cursor='pointer';logo.onclick=go('index.html');}
+var m=['02_HOME.html','10_HISTORICO_FRETES.html','09_CHAT.html','11_PERFIL_USUARIO.html','11_PERFIL_USUARIO.html'];
+document.querySelectorAll('.sb-nav .ni').forEach(function(n,i){if(m[i]){n.style.cursor='pointer';n.onclick=go(m[i]);}});
+var s=document.querySelector('.sb-bot .ni');if(s){s.style.cursor='pointer';s.onclick=go('01_LOGIN.html');}
+var b=document.querySelector('.btn-sol');if(b)b.onclick=go('03_DESCRICAO_CARGA.html');
+var cta=document.querySelector('.cb-cta');if(cta)cta.onclick=go('09_CHAT.html');
+var fab=document.querySelector('.cb-fab');if(fab)fab.onclick=go('09_CHAT.html');
+})();
+</script>
+<script src="nav-web.js"></script>
+</body>
+</html>
