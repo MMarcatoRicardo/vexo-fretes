@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>VEXO — Rastreamento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --brand-500:#2563EB; --brand-600:#1D4ED8; --brand-700:#1E40AF;
+  --brand-100:#DBEAFE; --brand-50:#EFF6FF;
+  --navy-900:#0A2540; --navy-800:#0F2A4F; --navy-700:#1E3A8A;
+  --white:#FFFFFF; --slate-50:#F8FAFC; --slate-100:#F1F5F9;
+  --slate-200:#E2E8F0; --slate-300:#CBD5E1; --slate-400:#94A3B8;
+  --slate-500:#64748B; --slate-700:#334155;
+  --bg:var(--slate-50); --surface:var(--white); --text:var(--navy-900);
+  --border:var(--slate-200);
+  --shadow-md:0 6px 16px rgba(10,37,64,0.08);
+  --shadow-brand:0 12px 28px rgba(37,99,235,0.30);
+  --r-md:12px; --r-lg:16px;
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+html, body {
+  background:#E2E8F0;
+  font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  min-height:100vh; display:flex; align-items:flex-start;
+  justify-content:center; padding:24px;
+  color:var(--text); -webkit-font-smoothing:antialiased;
+}
+.device {
+  width:402px; background:var(--surface);
+  border-radius:36px; position:relative;
+  box-shadow:0 30px 60px rgba(10,37,64,0.25), 0 0 0 8px #0A2540;
+  display:flex; flex-direction:column;
+}
+.status-bar {
+  height:44px; flex-shrink:0; padding:0 24px;
+  display:flex; align-items:center; justify-content:space-between;
+  font-size:14px; font-weight:600; color:var(--navy-900);
+  background:var(--surface); z-index:5;
+}
+.status-bar .icons { display:flex; gap:6px; align-items:center; }
+.home-indicator { height:24px; flex-shrink:0; display:flex; justify-content:center; align-items:center; background:var(--surface); z-index:5; }
+.home-indicator span { width:134px; height:5px; background:#0A2540; border-radius:3px; }
+.screen { background:var(--surface); }
+</style>
+<style>
+  body { /* device frame already styled */ }
+
+  /* Map fills upper area */
+  .map {
+    position: relative;
+    flex-shrink: 0;
+    height: 510px;
+    background:
+      radial-gradient(circle at 70% 30%, rgba(37,99,235,0.18), transparent 50%),
+      linear-gradient(135deg, #DBEAFE 0%, #EFF6FF 50%, #F8FAFC 100%);
+    overflow: hidden;
+  }
+  /* faux streets */
+  .map::before {
+    content: "";
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(90deg, transparent 19%, rgba(148,163,184,0.30) 19.4%, rgba(148,163,184,0.30) 20.2%, transparent 20.6%),
+      linear-gradient(90deg, transparent 49%, rgba(148,163,184,0.45) 49.4%, rgba(148,163,184,0.45) 50.5%, transparent 50.9%),
+      linear-gradient(90deg, transparent 78%, rgba(148,163,184,0.30) 78.4%, rgba(148,163,184,0.30) 79.2%, transparent 79.6%),
+      linear-gradient(0deg,  transparent 21%, rgba(148,163,184,0.28) 21.3%, rgba(148,163,184,0.28) 22%, transparent 22.3%),
+      linear-gradient(0deg,  transparent 47%, rgba(148,163,184,0.40) 47.3%, rgba(148,163,184,0.40) 48%, transparent 48.3%),
+      linear-gradient(0deg,  transparent 70%, rgba(148,163,184,0.28) 70.3%, rgba(148,163,184,0.28) 71%, transparent 71.3%);
+  }
+  .map::after {
+    content: "";
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(45deg, transparent 60%, rgba(148,163,184,0.18) 60.3%, rgba(148,163,184,0.18) 61%, transparent 61.3%);
+  }
+
+  /* status bar (sobre o mapa) */
+  .map-overlay-top {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    padding: 50px 16px 12px;
+    z-index: 4;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .map-overlay-top .icon-btn {
+    width: 40px; height: 40px;
+    border-radius: 12px;
+    background: var(--surface);
+    box-shadow: var(--shadow-md);
+    border: 0;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--navy-900);
+    cursor: pointer;
+  }
+  .map-overlay-top .eta {
+    flex: 1;
+    background: var(--surface);
+    border-radius: 12px;
+    padding: 8px 14px;
+    box-shadow: var(--shadow-md);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .map-overlay-top .eta .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--brand-500);
+    box-shadow: 0 0 0 4px rgba(37,99,235,0.20);
+    animation: blink 1.4s infinite;
+  }
+  @keyframes blink { 50% { opacity: 0.4; } }
+  .map-overlay-top .eta .body { flex: 1; }
+  .map-overlay-top .eta .body .t {
+    font-size: 13px; font-weight: 700; color: var(--navy-900);
+  }
+  .map-overlay-top .eta .body .s {
+    font-size: 10.5px; color: var(--slate-500);
+  }
+
+  /* Route line + pins */
+  .route-svg {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .pin {
+    position: absolute;
+    width: 32px; height: 32px;
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    box-shadow: 0 4px 14px rgba(10,37,64,0.30);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 3;
+  }
+  .pin span {
+    width: 12px; height: 12px; border-radius: 50%;
+    background: #fff; transform: rotate(45deg);
+  }
+  .pin.origin {
+    background: var(--brand-500);
+    top: 84px; left: 60px;
+  }
+  .pin.dest {
+    background: var(--navy-900);
+    bottom: 110px; right: 70px;
+  }
+  /* Driver marker (truck) */
+  .truck-marker {
+    position: absolute;
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: var(--brand-500);
+    color: #fff;
+    border: 4px solid #fff;
+    box-shadow: 0 6px 18px rgba(37,99,235,0.40);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 4;
+    top: 220px; left: 168px;
+  }
+  .truck-marker::before {
+    content: "";
+    position: absolute; inset: -6px;
+    border-radius: 50%;
+    background: rgba(37,99,235,0.20);
+    z-index: -1;
+    animation: pulse-truck 2s infinite;
+  }
+  @keyframes pulse-truck {
+    0% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(1.6); opacity: 0; }
+  }
+
+  /* Side action buttons */
+  .map-side-btns {
+    position: absolute;
+    right: 14px;
+    bottom: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 4;
+  }
+  .map-side-btns button {
+    width: 42px; height: 42px;
+    border-radius: 12px;
+    background: var(--surface);
+    box-shadow: var(--shadow-md);
+    border: 0;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--navy-900);
+    cursor: pointer;
+  }
+
+  /* Bottom sheet */
+  .sheet {
+    background: var(--surface);
+    border-radius: 24px 24px 0 0;
+    margin-top: -22px;
+    padding: 8px 16px 12px;
+    box-shadow: 0 -10px 30px rgba(10,37,64,0.10);
+    z-index: 5;
+    position: relative;
+  }
+  .sheet-handle {
+    width: 36px; height: 4px;
+    background: var(--slate-200);
+    border-radius: 2px;
+    margin: 0 auto 12px;
+  }
+  .sheet .driver {
+    display: flex; align-items: center; gap: 12px;
+  }
+  .sheet .av {
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #93C5FD, #1E40AF);
+    color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 16px;
+    flex-shrink: 0;
+  }
+  .sheet .info { flex: 1; }
+  .sheet .name { font-size: 14px; font-weight: 700; color: var(--navy-900); }
+  .sheet .meta { font-size: 11.5px; color: var(--slate-500); margin-top: 2px; }
+  .sheet .actions {
+    display: flex; gap: 8px;
+  }
+  .sheet .actions button {
+    width: 42px; height: 42px;
+    border-radius: 12px;
+    background: var(--brand-50);
+    color: var(--brand-500);
+    border: 1.5px solid var(--brand-100);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+  }
+
+  .addresses {
+    margin-top: 14px;
+    background: var(--slate-50);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  .addr-row {
+    display: flex; gap: 12px; align-items: flex-start;
+  }
+  .addr-row .marker {
+    width: 10px;
+    flex-shrink: 0;
+    display: flex; flex-direction: column; align-items: center;
+    padding-top: 4px;
+  }
+  .addr-row .marker .top-dot,
+  .addr-row .marker .bot-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .addr-row .marker .top-dot { background: var(--brand-500); }
+  .addr-row .marker .bot-dot { background: var(--navy-900); }
+  .addr-row .marker .line {
+    width: 2px;
+    flex: 1;
+    background: var(--slate-300);
+    margin: 4px 0;
+    min-height: 20px;
+  }
+  .addr-row .body { flex: 1; }
+  .addr-row .body .o,
+  .addr-row .body .d {
+    padding: 2px 0 12px;
+  }
+  .addr-row .body .l {
+    font-size: 10px; color: var(--slate-500);
+    text-transform: uppercase; letter-spacing: 0.5px; font-weight: 700;
+  }
+  .addr-row .body .v {
+    font-size: 12.5px; font-weight: 600; color: var(--navy-900);
+    margin-top: 1px;
+  }
+</style>
+</head>
+<body>
+  <div class="device" role="img" aria-label="VEXO — Rastreamento em tempo real">
+
+    <!-- Map -->
+    <div class="map">
+      <!-- Status bar over map -->
+      <div class="status-bar" style="position:absolute; top:0; left:0; right:0; z-index:5; background:transparent;">
+        <span>9:41</span>
+        <div class="icons">
+          <svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="#0A2540"/><rect x="5" y="5" width="3" height="7" rx="1" fill="#0A2540"/><rect x="10" y="2" width="3" height="10" rx="1" fill="#0A2540"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#0A2540"/></svg>
+          <svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 11.5a1.2 1.2 0 100-2.4 1.2 1.2 0 000 2.4zM2.4 5.6a8 8 0 0111.2 0l-1.4 1.4a6 6 0 00-8.4 0L2.4 5.6zM5.2 8.4a4 4 0 015.6 0L9.4 9.8a2 2 0 00-2.8 0L5.2 8.4zM0 2.8a12 12 0 0116 0l-1.4 1.4a10 10 0 00-13.2 0L0 2.8z" fill="#0A2540"/></svg>
+          <svg width="26" height="12" viewBox="0 0 26 12"><rect x="0.5" y="0.5" width="22" height="11" rx="2.5" stroke="#0A2540"/><rect x="2" y="2" width="17" height="8" rx="1" fill="#0A2540"/><rect x="23.5" y="4" width="2" height="4" rx="1" fill="#0A2540"/></svg>
+        </div>
+      </div>
+
+      <!-- Top overlay -->
+      <div class="map-overlay-top">
+        <button class="icon-btn" aria-label="Voltar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+          </svg>
+        </button>
+        <div class="eta">
+          <span class="dot"></span>
+          <div class="body">
+            <div class="t">Chegando em 6 min</div>
+            <div class="s">Carlos está a 1,4 km de você</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Route line -->
+      <svg class="route-svg" viewBox="0 0 402 510" preserveAspectRatio="none">
+        <path
+          d="M 76 100 Q 130 130 170 200 T 230 280 Q 280 330 320 410"
+          stroke="#2563EB"
+          stroke-width="5"
+          fill="none"
+          stroke-linecap="round"
+          stroke-dasharray="0 0"
+          opacity="0.95"
+        />
+        <path
+          d="M 196 244 Q 250 290 320 410"
+          stroke="#94A3B8"
+          stroke-width="4"
+          fill="none"
+          stroke-linecap="round"
+          stroke-dasharray="2 8"
+        />
+      </svg>
+
+      <!-- Pins -->
+      <div class="pin origin"><span></span></div>
+      <div class="pin dest"><span></span></div>
+
+      <!-- Truck -->
+      <div class="truck-marker">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="6" width="12" height="9"/>
+          <path d="M14 9h4l3 3v3h-7"/>
+          <circle cx="6" cy="17" r="2"/>
+          <circle cx="17" cy="17" r="2"/>
+        </svg>
+      </div>
+
+      <!-- Side controls -->
+      <div class="map-side-btns">
+        <button aria-label="Recentralizar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="22" y1="12" x2="18" y2="12"/>
+            <line x1="6" y1="12" x2="2" y2="12"/>
+            <line x1="12" y1="6" x2="12" y2="2"/>
+            <line x1="12" y1="22" x2="12" y2="18"/>
+          </svg>
+        </button>
+        <button aria-label="Camadas">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+            <polyline points="2 17 12 22 22 17"/>
+            <polyline points="2 12 12 17 22 12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Bottom sheet -->
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+
+      <div class="driver">
+        <div class="av">CR</div>
+        <div class="info">
+          <div class="name">Carlos Rodrigues</div>
+          <div class="meta">VW Delivery · FRT-9C42 · 4.9 ★</div>
+        </div>
+        <div class="actions">
+          <button aria-label="Ligar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/>
+            </svg>
+          </button>
+          <button aria-label="Mensagem">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="addresses">
+        <div class="addr-row">
+          <div class="marker">
+            <div class="top-dot"></div>
+            <div class="line"></div>
+            <div class="bot-dot"></div>
+          </div>
+          <div class="body" style="display:flex; flex-direction:column;">
+            <div class="o">
+              <div class="l">Coleta</div>
+              <div class="v">R. Aspicuelta, 233 — Vila Madalena</div>
+            </div>
+            <div class="d">
+              <div class="l">Entrega</div>
+              <div class="v">Av. Paulista, 1578 — Bela Vista</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="home-indicator"><span></span></div>
+  </div>
+<script src="nav.js?v=1"></script>
+</body>
+</html>

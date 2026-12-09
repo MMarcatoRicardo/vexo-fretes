@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protótipo navegável · VEXO Fretes</title>
+<meta name="description" content="Use o protótipo do VEXO Fretes como se fosse o app: peça um frete, escolha o motorista, pague e acompanhe a entrega, com uma nota sobre cada tela.">
+<meta name="theme-color" content="#0A2540">
+<link rel="canonical" href="https://mmarcatoricardo.github.io/vexo-fretes/prototipo/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Protótipo navegável · VEXO Fretes">
+<meta property="og:description" content="14 telas de um app de fretes sob demanda, ligadas no fluxo real: do pedido à entrega.">
+<meta property="og:image" content="https://mmarcatoricardo.github.io/vexo-fretes/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../img/icone-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root { --azul:#2563EB; --azul7:#1E40AF; --navy:#0A2540; --navy7:#1E3A8A; --claro:#DBEAFE; --c50:#F8FAFC; --c100:#F1F5F9; --c200:#E2E8F0;
+    --c500:#475569; --c700:#334155; --ok:#16A34A; --suave:cubic-bezier(.2,.7,.2,1); }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { height:100%; }
+  body { font-family:Inter, system-ui, sans-serif; color:var(--navy); background:var(--c100); -webkit-font-smoothing:antialiased; display:flex; flex-direction:column; }
+  a { color:inherit; }
+  :focus-visible { outline:3px solid var(--azul); outline-offset:2px; border-radius:6px; }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+
+  /* topo */
+  .topo { flex-shrink:0; height:60px; padding:0 clamp(16px,3vw,32px); display:flex; align-items:center; gap:16px; background:var(--navy); color:#fff; }
+  .marca { font-weight:900; font-size:20px; letter-spacing:4px; text-decoration:none; display:inline-flex; align-items:baseline; }
+  .marca b { color:#60A5FA; font-weight:900; }
+  .marca small { margin-left:8px; font-size:12px; letter-spacing:.06em; font-weight:600; color:#BFDBFE; text-transform:uppercase; }
+  .topo nav { margin-left:auto; display:flex; align-items:center; gap:6px; }
+  .topo nav a { text-decoration:none; font-size:14px; font-weight:600; color:#DBEAFE; padding:8px 12px; border-radius:10px; }
+  .topo nav a:hover { background:rgba(255,255,255,.08); color:#fff; }
+  .voltar { display:inline-flex; align-items:center; gap:8px; height:38px; padding:0 14px 0 10px; border-radius:999px; background:rgba(255,255,255,.1);
+    color:#fff; text-decoration:none; font-size:14px; font-weight:700; border:1px solid rgba(255,255,255,.18); white-space:nowrap; }
+  .voltar:hover { background:rgba(255,255,255,.18); }
+  .modos { display:inline-flex; background:rgba(255,255,255,.1); border-radius:12px; padding:3px; gap:2px; }
+  .modos button { border:0; background:transparent; color:#DBEAFE; font:700 13px Inter, sans-serif; height:32px; padding:0 12px; border-radius:9px; cursor:pointer; display:inline-flex; align-items:center; gap:6px; }
+  .modos button[aria-pressed="true"] { background:#fff; color:var(--navy); }
+  .chave { display:inline-flex; align-items:center; gap:8px; font-size:13px; font-weight:600; color:#DBEAFE; cursor:pointer; padding:8px 10px; border-radius:10px; }
+  .chave input { appearance:none; width:34px; height:20px; border-radius:999px; background:rgba(255,255,255,.25); position:relative; cursor:pointer; transition:background .2s; }
+  .chave input::after { content:""; position:absolute; top:3px; left:3px; width:14px; height:14px; border-radius:50%; background:#fff; transition:transform .2s var(--suave); }
+  .chave input:checked { background:var(--azul); }
+  .chave input:checked::after { transform:translateX(14px); }
+
+  /* palco */
+  .palco { flex:1; min-height:0; display:grid; grid-template-columns:minmax(300px, 400px) 1fr minmax(220px, 280px); gap:clamp(16px,3vw,40px);
+    padding:clamp(16px,2.5vw,32px) clamp(16px,3vw,40px); }
+  .painel { align-self:center; }
+  .etapa { font-size:12px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--azul); }
+  .painel h1 { font-size:clamp(26px, 2.6vw, 34px); font-weight:800; letter-spacing:-.8px; line-height:1.1; margin-top:8px; }
+  .olhar { margin-top:16px; font-size:16px; line-height:1.6; color:var(--c700); }
+  .olhar strong { color:var(--navy); }
+  .rfs { display:flex; flex-wrap:wrap; gap:6px; margin-top:16px; }
+  .rfs span { font-size:12px; font-weight:700; background:#fff; border:1px solid var(--c200); color:var(--navy7); padding:4px 9px; border-radius:7px; }
+  .rfs .fix { background:#DCFCE7; border-color:#BBF7D0; color:#166534; }
+  .navs { display:flex; gap:10px; margin-top:26px; }
+  .btn { height:48px; padding:0 20px; border-radius:14px; border:0; font:700 15px Inter, sans-serif; cursor:pointer; display:inline-flex; align-items:center; gap:8px; text-decoration:none; transition:transform .2s var(--suave), box-shadow .2s, background .2s; }
+  .btn-p { background:linear-gradient(135deg, var(--azul), var(--azul7)); color:#fff; box-shadow:0 10px 24px rgba(37,99,235,.28); }
+  .btn-p:hover { transform:translateY(-2px); box-shadow:0 14px 30px rgba(37,99,235,.36); }
+  .btn-s { background:#fff; color:var(--navy); border:1px solid var(--c200); }
+  .btn-s:hover { border-color:var(--azul); }
+  .btn:disabled { opacity:.4; cursor:default; transform:none; box-shadow:none; }
+  .ficticio { margin-top:22px; font-size:13px; color:var(--c500); line-height:1.5; display:flex; gap:8px; }
+  .ficticio svg { flex-shrink:0; margin-top:2px; }
+
+  /* celular */
+  .celular-area { min-height:0; display:flex; align-items:center; justify-content:center; position:relative; }
+  .celular { position:relative; width:426px; height:898px; border-radius:52px; background:var(--navy); padding:12px;
+    box-shadow:0 40px 80px rgba(10,37,64,.28), inset 0 0 0 2px #1E3A8A; transform-origin:center center; flex-shrink:0; }
+  .celular::before { content:""; position:absolute; top:22px; left:50%; width:110px; height:28px; margin-left:-55px; border-radius:20px; background:var(--navy); z-index:3; pointer-events:none; }
+  .tela { width:402px; height:874px; border-radius:40px; overflow:hidden; background:#fff; position:relative; }
+  .tela iframe { width:100%; height:100%; border:0; display:block; }
+  .carregando { position:absolute; inset:0; display:grid; place-items:center; background:#fff; transition:opacity .25s; pointer-events:none; }
+  .carregando.fora { opacity:0; }
+  .carregando span { width:32px; height:32px; border-radius:50%; border:3px solid var(--claro); border-top-color:var(--azul); animation:gira .8s linear infinite; }
+  @keyframes gira { to { transform:rotate(360deg); } }
+
+  /* lista */
+  .lista { align-self:center; max-height:100%; overflow:auto; scrollbar-width:thin; }
+  .lista h2 { font-size:12px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--c500); margin:0 0 6px 10px; }
+  .lista h2 + ol { margin-bottom:14px; }
+  .lista ol { list-style:none; }
+  .lista button { width:100%; display:flex; align-items:center; gap:10px; text-align:left; border:0; background:transparent; padding:7px 10px; border-radius:10px;
+    font:600 14px Inter, sans-serif; color:var(--c700); cursor:pointer; }
+  .lista button:hover { background:#fff; }
+  .lista button i { font-style:normal; font-size:11px; font-weight:800; width:26px; height:22px; border-radius:6px; display:grid; place-items:center; background:var(--c200); color:var(--c500); flex-shrink:0; }
+  .lista button[aria-current="step"] { background:#fff; color:var(--navy); box-shadow:0 2px 8px rgba(10,37,64,.06); }
+  .lista button[aria-current="step"] i { background:var(--azul); color:#fff; }
+  .lista .ds { margin-top:4px; border-top:1px solid var(--c200); padding-top:12px; }
+  .lista .ds a { display:flex; align-items:center; gap:8px; font-size:14px; font-weight:600; text-decoration:none; color:var(--azul7); padding:6px 10px; border-radius:10px; }
+  .lista .ds a:hover { background:#fff; }
+
+  /* computador */
+  .navegador { display:none; width:1440px; flex-shrink:0; border-radius:14px; overflow:hidden; background:#fff;
+    box-shadow:0 40px 80px rgba(10,37,64,.28), 0 0 0 1px rgba(10,37,64,.12); transform-origin:center center; }
+  .navegador .barra { height:44px; background:#E2E8F0; display:flex; align-items:center; gap:8px; padding:0 16px; }
+  .navegador .barra i { width:12px; height:12px; border-radius:50%; background:#F87171; }
+  .navegador .barra i:nth-child(2) { background:#FBBF24; } .navegador .barra i:nth-child(3) { background:#34D399; }
+  .navegador .barra span { margin-left:14px; flex:1; max-width:560px; height:28px; border-radius:8px; background:#fff; color:var(--c500); font-size:14px; display:flex; align-items:center; padding:0 12px; }
+  .navegador .vp { position:relative; width:1440px; height:900px; }
+  .navegador iframe { width:100%; height:100%; border:0; display:block; }
+  .web-telas { display:none; gap:8px; flex-wrap:wrap; margin-top:18px; }
+  .web-telas button { border:1px solid var(--c200); background:#fff; border-radius:10px; padding:8px 12px; font:600 14px Inter, sans-serif; color:var(--c700); cursor:pointer; }
+  .web-telas button[aria-current="step"] { border-color:var(--azul); color:var(--navy); box-shadow:0 0 0 2px var(--claro); }
+  body.web .celular, body.web .lista { display:none; }
+  body.web .navegador { display:block; }
+  body.web .web-telas { display:flex; }
+  body.web .palco { grid-template-columns:minmax(260px, 330px) minmax(0, 1fr); }
+  .celular-area { min-width:0; }
+  @media (max-width:1180px) {
+    .palco, body.web .palco { grid-template-columns:minmax(260px, 340px) minmax(0, 1fr); }
+    .lista { display:none; }
+  }
+  @media (max-width:820px) {
+    html, body { height:auto; }
+    .topo nav a.esconde { display:none; }
+    .palco { display:flex; flex-direction:column; padding:16px; gap:16px; }
+    .celular-area { order:1; }
+    .painel { order:2; }
+    .painel h1 { font-size:24px; }
+    .olhar { font-size:15px; }
+    .navs { position:sticky; bottom:12px; z-index:5; }
+    .navs .btn { flex:1; justify-content:center; }
+    .lista { order:3; display:block; max-height:none; }
+  }
+  @media (max-width:820px) { body.web .palco { display:flex; } }
+  @media (max-width:640px) { .marca { display:none; } .chave span, .modos .rot { display:none; } .topo nav a.cod { display:none; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } }
+</style>
+</head>
+<body>
+<header class="topo">
+  <a class="voltar" href="../#prototipo"><span aria-hidden="true">←</span> Estudo de caso</a>
+  <a class="marca" href="../" aria-label="VEXO Fretes, estudo de caso">VEX<b>O</b> <small>Fretes</small></a>
+  <nav aria-label="Protótipo">
+    <div class="modos" role="group" aria-label="Versão do protótipo">
+      <button type="button" id="mCel" aria-pressed="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><line x1="11" y1="18" x2="13" y2="18"/></svg><span class="rot">Celular</span></button>
+      <button type="button" id="mWeb" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg><span class="rot">Computador</span></button>
+    </div>
+    <label class="chave" title="Fazer piscar o próximo toque do fluxo"><input type="checkbox" id="dicas" checked aria-label="Mostrar onde tocar"> <span>Mostrar onde tocar</span></label>
+    <a class="esconde" href="design-system.html">Design system</a>
+    <a class="cod" href="https://github.com/MMarcatoRicardo/vexo-fretes">Código</a>
+  </nav>
+</header>
+
+<main class="palco">
+  <section class="painel" aria-live="polite">
+    <p class="etapa" id="etapa">Tela 1 de 14</p>
+    <h1 id="titulo">Entrar</h1>
+    <p class="olhar" id="olhar"></p>
+    <div class="rfs" id="rfs"></div>
+    <div class="web-telas" id="webTelas" aria-label="Telas da versão web"></div>
+    <div class="navs">
+      <button class="btn btn-s" id="ant" aria-label="Tela anterior">← <span>Anterior</span></button>
+      <button class="btn btn-p" id="prox">Próxima tela →</button>
+    </div>
+    <p class="ficticio"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <span id="aviso">Nomes, endereços, placas e valores são fictícios. Toque nos botões dentro do celular: o fluxo segue o mapa de transições do Figma.</span></p>
+  </section>
+
+  <div class="celular-area" id="area">
+    <div class="celular" id="celular">
+      <div class="tela">
+        <iframe id="quadro" title="Tela do protótipo VEXO" src="telas/01_login.html"></iframe>
+        <div class="carregando" id="carregando"><span></span></div>
+      </div>
+    </div>
+    <div class="navegador" id="navegador">
+      <div class="barra" aria-hidden="true"><i></i><i></i><i></i><span id="url">vexo.app/entrar</span></div>
+      <div class="vp"><iframe id="quadroWeb" title="Tela da versão web do VEXO" loading="lazy"></iframe></div>
+    </div>
+  </div>
+
+  <nav class="lista" aria-label="Todas as telas" id="lista"></nav>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  // Uma nota por tela: o que reparar e de onde veio a decisão (pesquisa, persona ou avaliação).
+  var TELAS = [
+    { id:'01_login', g:'Entrar', t:'Entrar', rf:['RF02'], o:'Dois perfis na mesma porta: <strong>embarcador</strong> (quem contrata) e <strong>motorista</strong>. O login com Google ou Apple é para quem já vive no celular, como a persona Rafael.' },
+    { id:'02_home', g:'Pedir o frete', t:'Para onde vai a carga?', rf:['RF06','RF10'], o:'O pedido começa pela pergunta que a pessoa já tem na cabeça. O preço <strong>"a partir de"</strong> aparece para cada tamanho de veículo antes de qualquer cadastro, porque saber o valor antes era uma das dores da pesquisa.' },
+    { id:'03_descricao_carga', g:'Pedir o frete', t:'Descrição da carga', rf:['RF07','RF13'], o:'Categorias com exemplos do dia a dia (sofá, geladeira, caixas) no lugar de campos técnicos: a persona Maria Aparecida não sabe o que é cubagem. "Carga frágil" e "ajudante" viram chaves simples.' },
+    { id:'04_agendamento', g:'Pedir o frete', t:'Agora ou com hora marcada', rf:['RF08'], o:'Janelas de <strong>duas horas</strong>. A ideia veio de uma resposta aberta da pesquisa: <em>"escolher janelas de entrega mais específicas (tipo: entre 14h e 15h)"</em>.' },
+    { id:'05_escolha_motorista', g:'Pedir o frete', t:'Escolha do motorista', rf:['RF10'], o:'Nota, número de fretes, veículo e preço lado a lado, com um recomendado em destaque. <strong>Avaliações de outros usuários</strong> foram o item mais citado para confiar num app desconhecido (7 de 11 pessoas).' },
+    { id:'06_perfil_motorista', g:'Pedir o frete', t:'Perfil do motorista', rf:['RF05','RF22'], o:'Veículo verificado, placa, capacidade e avaliações. A tela responde à frase da Maria: <em>"Quero ter certeza de que quem vai pegar minha mercadoria é uma pessoa séria."</em>' },
+    { id:'07_pagamento', g:'Pedir o frete', t:'Pagamento', rf:['RF19','RF21'], fix:'Correção aplicada', o:'Cada taxa aparece separada antes de pagar, e o Pix vem com QR Code e código. Toque em <strong>Copiar</strong>: a avaliação heurística apontou que nada acontecia, e esta versão corrige com um aviso.' },
+    { id:'08_aguardando_frete', g:'Acompanhar', t:'Aguardando o frete', rf:['RF11','RF28'], fix:'Correção aplicada', o:'Linha do tempo do pedido, do "solicitado" ao "a caminho". Toque em <strong>Cancelar frete</strong>: o cancelamento era imediato e sem pergunta (gravidade 3 de 4), e agora pede confirmação. Toque no card do motorista para ver o mapa.' },
+    { id:'09_rastreamento', g:'Acompanhar', t:'Rastreamento ao vivo', rf:['RF12','RF15'], o:'O recurso mais pedido: <strong>9 de 11</strong> pessoas deram nota máxima ao rastreamento em tempo real. Tempo de chegada no topo, motorista e endereços embaixo. Espere alguns segundos: a carga "chega".' },
+    { id:'10_chat', g:'Acompanhar', t:'Chat com o motorista', rf:['RF14'], o:'Respostas rápidas ("Estou descendo", "Atrasei 5 min") para quem está com as mãos ocupadas, sem precisar trocar número de telefone com um desconhecido.' },
+    { id:'11_confirmacao_entrega', g:'Depois do frete', t:'Confirmação de entrega', rf:['RF16','RF17','RF18'], o:'Checklist dos itens, fotos e assinatura: o <strong>registro formal</strong> que falta quando o frete é combinado por WhatsApp.' },
+    { id:'12_historico_fretes', g:'Depois do frete', t:'Histórico de fretes', rf:['RF20','RF24','RF25'], o:'Total gasto e fretes do mês para quem contrata toda semana, como o Rafael, que repassa o status para os próprios clientes. Filtros por situação.' },
+    { id:'13_perfil_usuario', g:'Depois do frete', t:'Perfil do usuário', rf:['RF04'], o:'Dados, formas de pagamento, endereços salvos e documentos verificados. A <strong>Central de ajuda</strong> leva ao assistente.' },
+    { id:'14_chatbot', g:'Depois do frete', t:'Central de ajuda', rf:['RF27'], o:'Perguntas frequentes numeradas, atalhos para as ações mais comuns (estornar, editar endereço) e sempre uma saída para falar com uma pessoa.' }
+  ];
+  var idx = {}; TELAS.forEach(function (t, i) { idx[t.id] = i; });
+
+  // Versão para computador: três telas adaptadas para quem contrata frete do escritório.
+  var WEB = [
+    { id:'01_login', t:'Entrar pelo computador', url:'vexo.app/entrar', rf:['RF02'], o:'A mesma porta de entrada do celular, com os dois perfis (embarcador e motorista) lado a lado. Quem contrata frete do escritório, como um lojista, costuma fazer isso no computador.' },
+    { id:'02_inicio', t:'Painel de início', url:'vexo.app/inicio', rf:['RF06','RF10','RF20'], o:'Na tela larga, o pedido de frete e o resumo da conta cabem juntos: <strong>solicitar frete</strong> em destaque, fretes em andamento e o histórico recente. O menu lateral substitui a barra inferior do celular.' },
+    { id:'03_acompanhamento', t:'Acompanhamento do frete', url:'vexo.app/fretes/acompanhar', rf:['RF12','RF14','RF16'], o:'O mapa ao vivo ganha espaço de verdade, com motorista, linha do tempo e ações (ligar, mensagem, <strong>confirmar entrega</strong>) na lateral. É a tela que o Rafael deixaria aberta enquanto atende os próprios clientes.' }
+  ];
+  var widx = {}; WEB.forEach(function (t, i) { widx[t.id] = i; });
+  var modoWeb = false, atualWeb = 0;
+  var quadroWeb = document.getElementById('quadroWeb'), navegador = document.getElementById('navegador'), urlEl = document.getElementById('url');
+  var webTelas = document.getElementById('webTelas'), mCel = document.getElementById('mCel'), mWeb = document.getElementById('mWeb');
+  webTelas.innerHTML = WEB.map(function (w, i) { return '<button type="button" data-w="' + i + '">' + (i + 1) + '. ' + w.t.replace(' pelo computador', '') + '</button>'; }).join('');
+  webTelas.addEventListener('click', function (e) { var b = e.target.closest('button[data-w]'); if (b) abrirWeb(+b.dataset.w); });
+
+  function mostrarWeb(i) {
+    atualWeb = i; var w = WEB[i];
+    el.etapa.textContent = 'Versão para computador · tela ' + (i + 1) + ' de ' + WEB.length;
+    el.titulo.textContent = w.t;
+    el.olhar.innerHTML = w.o;
+    el.rfs.innerHTML = w.rf.map(function (r) { return '<span title="Requisito funcional">' + r + '</span>'; }).join('');
+    el.ant.disabled = i === 0; el.prox.disabled = i === WEB.length - 1;
+    urlEl.textContent = w.url;
+    webTelas.querySelectorAll('button').forEach(function (b) { if (+b.dataset.w === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+    if (location.hash !== '#w' + (i + 1)) history.replaceState(null, '', '#w' + (i + 1));
+    document.title = w.t + ' · Protótipo VEXO Fretes';
+  }
+  function abrirWeb(i) {
+    if (i < 0 || i >= WEB.length) return;
+    quadroWeb.src = 'web/' + WEB[i].id + '.html';
+    mostrarWeb(i);
+  }
+  function modo(web) {
+    modoWeb = web;
+    document.body.classList.toggle('web', web);
+    document.getElementById('aviso').textContent = web ? 'Nomes, endereços e valores são fictícios. Clique nos botões dentro da tela: Entrar, Fretes e a seta de voltar levam às outras telas.' : 'Nomes, endereços, placas e valores são fictícios. Toque nos botões dentro do celular: o fluxo segue o mapa de transições do Figma.';
+    mCel.setAttribute('aria-pressed', !web); mWeb.setAttribute('aria-pressed', web);
+    if (web) { if (!quadroWeb.src) abrirWeb(atualWeb); else mostrarWeb(atualWeb); }
+    else { mostrar(atual); }
+    encaixar();
+  }
+  mCel.addEventListener('click', function () { modo(false); });
+  mWeb.addEventListener('click', function () { modo(true); });
+
+  var quadro = document.getElementById('quadro'), carregando = document.getElementById('carregando');
+  var celular = document.getElementById('celular'), area = document.getElementById('area');
+  var dicas = document.getElementById('dicas'), atual = 0, alturaTela = 874;
+  var el = { etapa:document.getElementById('etapa'), titulo:document.getElementById('titulo'), olhar:document.getElementById('olhar'), rfs:document.getElementById('rfs'),
+    ant:document.getElementById('ant'), prox:document.getElementById('prox'), lista:document.getElementById('lista') };
+
+  // lista agrupada por momento do fluxo
+  var html = '', grupo = '';
+  TELAS.forEach(function (t, i) {
+    if (t.g !== grupo) { html += (grupo ? '</ol>' : '') + '<h2>' + t.g + '</h2><ol>'; grupo = t.g; }
+    html += '<li><button data-i="' + i + '"><i>' + t.id.slice(0, 2) + '</i>' + t.t + '</button></li>';
+  });
+  html += '</ol><div class="ds"><a href="design-system.html">◆ Design system</a><a href="#" id="irWeb">▭ Versão para computador</a><a href="../#prototipo">↩ Voltar ao estudo de caso</a></div>';
+  el.lista.innerHTML = html;
+  el.lista.addEventListener('click', function (e) { var b = e.target.closest('button[data-i]'); if (b) abrir(+b.dataset.i); });
+
+  function mostrar(i) {
+    atual = i; var t = TELAS[i];
+    el.etapa.textContent = 'Tela ' + (i + 1) + ' de ' + TELAS.length + ' · ' + t.g;
+    el.titulo.textContent = t.t;
+    el.olhar.innerHTML = t.o;
+    el.rfs.innerHTML = t.rf.map(function (r) { return '<span title="Requisito funcional">' + r + '</span>'; }).join('') + (t.fix ? '<span class="fix">✓ ' + t.fix + '</span>' : '');
+    el.ant.disabled = i === 0;
+    el.prox.disabled = i === TELAS.length - 1;
+    el.lista.querySelectorAll('button[data-i]').forEach(function (b) { if (+b.dataset.i === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+    var h = '#' + t.id.slice(0, 2);
+    if (location.hash !== h) history.replaceState(null, '', h);
+    document.title = t.t + ' · Protótipo VEXO Fretes';
+  }
+  function abrir(i) {
+    if (i < 0 || i >= TELAS.length) return;
+    carregando.classList.remove('fora');
+    quadro.src = 'telas/' + TELAS[i].id + '.html';
+    mostrar(i);
+  }
+  el.ant.addEventListener('click', function () { if (modoWeb) abrirWeb(atualWeb - 1); else abrir(atual - 1); });
+  el.prox.addEventListener('click', function () { if (modoWeb) abrirWeb(atualWeb + 1); else abrir(atual + 1); });
+  document.getElementById('irWeb').addEventListener('click', function (e) { e.preventDefault(); modo(true); });
+
+  // a tela avisa quando abre (inclusive quando a navegação veio de um toque dentro do celular)
+  window.addEventListener('message', function (e) {
+    var d = e.data;
+    if (d && d.vexo === 'tela-web' && e.source === quadroWeb.contentWindow) {
+      if (widx[d.id] != null && widx[d.id] !== atualWeb) mostrarWeb(widx[d.id]);
+      quadroWeb.contentWindow.postMessage({ vexo:'dicas', on:dicas.checked }, '*');
+      return;
+    }
+    if (!d || d.vexo !== 'tela' || e.source !== quadro.contentWindow) return;
+    carregando.classList.add('fora');
+    if (idx[d.id] != null && idx[d.id] !== atual) mostrar(idx[d.id]);
+    quadro.contentWindow.postMessage({ vexo:'dicas', on:dicas.checked }, '*');
+  });
+  quadro.addEventListener('load', function () { setTimeout(function () { carregando.classList.add('fora'); }, 400); });
+  dicas.addEventListener('change', function () {
+    quadro.contentWindow.postMessage({ vexo:'dicas', on:dicas.checked }, '*');
+    if (quadroWeb.contentWindow) quadroWeb.contentWindow.postMessage({ vexo:'dicas', on:dicas.checked }, '*');
+  });
+
+  // escala do celular para caber na tela
+  function encaixar() {
+    var r = area.getBoundingClientRect(), estreito = innerWidth <= 820;
+    if (modoWeb) {
+      var W = 1440, H = 944, ew = estreito ? innerWidth - 32 : r.width - 8, eh = estreito ? innerHeight * 0.7 : innerHeight - 60 - 40;
+      var s = Math.min(1, ew / W, eh / H);
+      navegador.style.transform = 'scale(' + s + ')';
+      navegador.style.margin = ((H * s - H) / 2) + 'px ' + ((W * s - W) / 2) + 'px';
+      area.style.height = estreito ? (H * s) + 'px' : '';
+      return;
+    }
+    var escala = estreito ? Math.min(1, (innerWidth - 32) / 426, (innerHeight * 0.82) / 898)
+                          : Math.min(1, (r.width - 8) / 426, (innerHeight - 60 - 40) / 898);
+    celular.style.transform = 'scale(' + escala + ')';
+    area.style.height = estreito ? (898 * escala) + 'px' : '';
+    celular.style.margin = estreito ? ((898 * escala - 898) / 2) + 'px ' + ((426 * escala - 426) / 2) + 'px' : '';
+  }
+  addEventListener('resize', encaixar); encaixar();
+
+  // teclado: setas trocam de tela quando o foco não está dentro do celular
+  addEventListener('keydown', function (e) {
+    if (e.target.closest && e.target.closest('input, textarea')) return;
+    if (e.key === 'ArrowRight') { if (modoWeb) abrirWeb(atualWeb + 1); else abrir(atual + 1); }
+    if (e.key === 'ArrowLeft') { if (modoWeb) abrirWeb(atualWeb - 1); else abrir(atual - 1); }
+  });
+
+  function pelaUrl() {
+    var w = /^#w(\d)$/.exec(location.hash || '');
+    if (w) { var k = +w[1] - 1; if (k >= 0 && k < WEB.length) { atualWeb = k; if (!modoWeb) { quadroWeb.src = 'web/' + WEB[k].id + '.html'; modo(true); } else abrirWeb(k); return true; } }
+    if (/modo=computador/.test(location.search)) { if (!modoWeb) modo(true); return true; }
+    var n = parseInt((location.hash || '').slice(1), 10);
+    if (n >= 1 && n <= TELAS.length) { if (n - 1 !== atual || !quadro.src.match(TELAS[n - 1].id)) abrir(n - 1); return true; }
+    return false;
+  }
+  addEventListener('hashchange', pelaUrl);
+  if (!pelaUrl()) mostrar(0);
+})();
+</script>
+</body>
+</html>

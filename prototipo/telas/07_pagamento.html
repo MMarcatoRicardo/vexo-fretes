@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>VEXO — Pagamento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --brand-500:#2563EB; --brand-600:#1D4ED8; --brand-700:#1E40AF;
+  --brand-100:#DBEAFE; --brand-50:#EFF6FF;
+  --navy-900:#0A2540; --navy-800:#0F2A4F; --navy-700:#1E3A8A;
+  --white:#FFFFFF; --slate-50:#F8FAFC; --slate-100:#F1F5F9;
+  --slate-200:#E2E8F0; --slate-300:#CBD5E1; --slate-400:#94A3B8;
+  --slate-500:#64748B; --slate-700:#334155; --slate-900:#0F172A;
+  --success:#16A34A; --warning:#F59E0B; --danger:#DC2626;
+  --bg:var(--slate-50); --surface:var(--white); --text:var(--navy-900);
+  --text-muted:var(--slate-500); --border:var(--slate-200);
+  --shadow-xs:0 1px 2px rgba(10,37,64,0.06);
+  --shadow-sm:0 2px 6px rgba(10,37,64,0.06);
+  --shadow-md:0 6px 16px rgba(10,37,64,0.08);
+  --shadow-brand:0 12px 28px rgba(37,99,235,0.30);
+  --r-sm:8px; --r-md:12px; --r-lg:16px; --r-xl:20px; --r-2xl:24px;
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+html, body {
+  background:#E2E8F0;
+  font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  min-height:100vh; display:flex; align-items:flex-start;
+  justify-content:center; padding:24px;
+  color:var(--text); -webkit-font-smoothing:antialiased;
+}
+.device {
+  width:402px; background:var(--surface);
+  border-radius:36px; position:relative;
+  box-shadow:0 30px 60px rgba(10,37,64,0.25), 0 0 0 8px #0A2540;
+  display:flex; flex-direction:column;
+}
+.status-bar {
+  height:44px; flex-shrink:0; padding:0 24px;
+  display:flex; align-items:center; justify-content:space-between;
+  font-size:14px; font-weight:600; color:var(--navy-900);
+  background:var(--surface); z-index:5;
+}
+.status-bar .icons { display:flex; gap:6px; align-items:center; }
+.home-indicator { height:24px; flex-shrink:0; display:flex; justify-content:center; align-items:center; background:var(--surface); z-index:5; }
+.home-indicator span { width:134px; height:5px; background:#0A2540; border-radius:3px; }
+.top-bar {
+  flex-shrink:0; height:56px; padding:0 16px;
+  display:flex; align-items:center; gap:12px;
+  background:var(--surface); border-bottom:1px solid var(--border);
+}
+.top-bar .icon-btn {
+  width:40px; height:40px; border-radius:12px; border:0;
+  background:var(--slate-100); color:var(--navy-900);
+  display:flex; align-items:center; justify-content:center;
+  cursor:pointer; flex-shrink:0;
+}
+.top-bar h2 { font-size:16px; font-weight:700; color:var(--navy-900); flex:1; letter-spacing:-0.2px; }
+.btn-primary {
+  width:100%; height:52px; border:0; border-radius:14px;
+  background:linear-gradient(135deg, var(--brand-500) 0%, var(--brand-700) 100%);
+  color:#fff; font-family:inherit; font-weight:700; font-size:15px;
+  letter-spacing:0.3px; cursor:pointer; box-shadow:var(--shadow-brand);
+  display:flex; align-items:center; justify-content:center; gap:8px;
+}
+.chip {
+  display:inline-flex; align-items:center; gap:6px;
+  height:28px; padding:0 12px; border-radius:14px;
+  background:var(--brand-50); color:var(--brand-500);
+  font-size:12px; font-weight:600; border:1px solid var(--brand-100);
+}
+.chip.muted { background:var(--slate-100); color:var(--slate-700); border-color:var(--slate-200); }
+.screen { background:var(--surface); }
+.section-title {
+  font-size:13px; font-weight:700; color:var(--navy-900);
+  text-transform:uppercase; letter-spacing:0.6px; margin:18px 24px 10px;
+}
+.section-title.no-margin { margin:0 0 10px; }
+</style>
+<style>
+  .content { padding: 14px 16px 16px; }
+
+  /* Resumo do frete (bloco navy gradiente) */
+  .summary {
+    background: linear-gradient(135deg, #0A2540 0%, #1E3A8A 100%);
+    color: #fff;
+    border-radius: var(--r-lg);
+    padding: 14px 16px;
+    box-shadow: var(--shadow-md);
+    position: relative;
+    overflow: hidden;
+  }
+  .summary::after {
+    content: "VEXO";
+    position: absolute;
+    right: -10px; bottom: -16px;
+    font-size: 60px;
+    font-weight: 900;
+    letter-spacing: 6px;
+    color: rgba(255,255,255,0.06);
+  }
+  .summary .head {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 12px;
+  }
+  .summary .head .lbl {
+    font-size: 11px; color: #BFDBFE;
+    text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600;
+  }
+  .summary .row {
+    display: flex; justify-content: space-between;
+    padding: 5px 0;
+    font-size: 12.5px;
+  }
+  .summary .row .l { color: #BFDBFE; }
+  .summary .row .v { color: #fff; font-weight: 600; }
+  .summary .div { height: 1px; background: rgba(255,255,255,0.18); margin: 8px 0; }
+  .summary .total {
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin-top: 4px;
+  }
+  .summary .total .l {
+    font-size: 13px; color: #BFDBFE; font-weight: 600;
+  }
+  .summary .total .v {
+    font-size: 26px; font-weight: 900; color: #fff;
+    letter-spacing: -0.5px;
+  }
+
+  /* Métodos de pagamento */
+  .pm-list { margin-top: 18px; }
+  .pm-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--r-lg);
+    padding: 14px;
+    display: flex; align-items: center; gap: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-bottom: 10px;
+  }
+  .pm-card:hover { border-color: var(--brand-500); }
+  .pm-card.active {
+    border-color: var(--brand-500);
+    background: var(--brand-50);
+    box-shadow: 0 0 0 4px rgba(37,99,235,0.10);
+  }
+  .pm-card .ic {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    background: var(--slate-100);
+    color: var(--navy-900);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .pm-card.active .ic { background: var(--brand-500); color: #fff; }
+  .pm-card .body { flex: 1; min-width: 0; }
+  .pm-card .body .t {
+    font-size: 14px; font-weight: 700; color: var(--navy-900);
+  }
+  .pm-card .body .s {
+    font-size: 11.5px; color: var(--slate-500); margin-top: 2px;
+  }
+  .pm-card .radio {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    border: 2px solid var(--slate-300);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .pm-card.active .radio { border-color: var(--brand-500); }
+  .pm-card.active .radio::after {
+    content: "";
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--brand-500);
+  }
+
+  /* QR Pix */
+  .pix-box {
+    background: var(--surface);
+    border: 1.5px solid var(--brand-500);
+    border-radius: var(--r-lg);
+    padding: 18px;
+    margin-top: 12px;
+    text-align: center;
+    box-shadow: 0 0 0 4px rgba(37,99,235,0.10);
+  }
+  .qr {
+    width: 132px; height: 132px;
+    margin: 0 auto 10px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px;
+    position: relative;
+    background-image:
+      linear-gradient(45deg, var(--navy-900) 25%, transparent 25%, transparent 75%, var(--navy-900) 75%),
+      linear-gradient(45deg, var(--navy-900) 25%, transparent 25%, transparent 75%, var(--navy-900) 75%);
+    background-size: 12px 12px;
+    background-position: 0 0, 6px 6px;
+  }
+  /* faux QR usando svg melhor */
+  .qr-svg {
+    width: 132px; height: 132px;
+    margin: 0 auto 12px;
+    display: block;
+  }
+  .pix-info { font-size: 12px; color: var(--slate-500); }
+  .pix-info b { color: var(--navy-900); }
+  .pix-code {
+    margin-top: 10px;
+    padding: 10px 12px;
+    background: var(--slate-50);
+    border: 1px dashed var(--slate-300);
+    border-radius: 10px;
+    font-size: 11px;
+    color: var(--navy-900);
+    font-weight: 600;
+    word-break: break-all;
+    text-align: left;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .pix-code button {
+    background: var(--brand-500); color: #fff;
+    border: 0; border-radius: 8px;
+    padding: 6px 10px; font-size: 11px; font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .footer {
+    flex-shrink: 0;
+    padding: 12px 16px 16px;
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+  }
+</style>
+</head>
+<body>
+  <div class="device" role="img" aria-label="VEXO — Pagamento">
+
+    <div class="status-bar">
+      <span>9:41</span>
+      <div class="icons">
+        <svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="#0A2540"/><rect x="5" y="5" width="3" height="7" rx="1" fill="#0A2540"/><rect x="10" y="2" width="3" height="10" rx="1" fill="#0A2540"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#0A2540"/></svg>
+        <svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 11.5a1.2 1.2 0 100-2.4 1.2 1.2 0 000 2.4zM2.4 5.6a8 8 0 0111.2 0l-1.4 1.4a6 6 0 00-8.4 0L2.4 5.6zM5.2 8.4a4 4 0 015.6 0L9.4 9.8a2 2 0 00-2.8 0L5.2 8.4zM0 2.8a12 12 0 0116 0l-1.4 1.4a10 10 0 00-13.2 0L0 2.8z" fill="#0A2540"/></svg>
+        <svg width="26" height="12" viewBox="0 0 26 12"><rect x="0.5" y="0.5" width="22" height="11" rx="2.5" stroke="#0A2540"/><rect x="2" y="2" width="17" height="8" rx="1" fill="#0A2540"/><rect x="23.5" y="4" width="2" height="4" rx="1" fill="#0A2540"/></svg>
+      </div>
+    </div>
+
+    <div class="top-bar">
+      <button class="icon-btn" aria-label="Voltar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+        </svg>
+      </button>
+      <h2>Pagamento</h2>
+      <span class="chip muted">Etapa 4/4</span>
+    </div>
+
+    <div class="screen">
+      <div class="content">
+
+        <!-- Resumo -->
+        <div class="summary">
+          <div class="head">
+            <div class="lbl">Resumo do frete</div>
+            <span style="font-size:11px; font-weight:700; background: rgba(37,99,235,0.4); padding: 3px 8px; border-radius: 8px;">Carlos R.</span>
+          </div>
+          <div class="row"><div class="l">Frete base</div><div class="v">R$ 78,00</div></div>
+          <div class="row"><div class="l">Pedágios</div><div class="v">R$ 8,40</div></div>
+          <div class="row"><div class="l">Ajudante</div><div class="v">R$ 0,00</div></div>
+          <div class="row"><div class="l">Taxa VEXO</div><div class="v">R$ 4,80</div></div>
+          <div class="div"></div>
+          <div class="total">
+            <div class="l">Total a pagar</div>
+            <div class="v">R$ 91,20</div>
+          </div>
+        </div>
+
+        <!-- Métodos -->
+        <div class="section-title no-margin" style="margin-top:18px;">Forma de pagamento</div>
+
+        <div class="pm-list">
+          <div class="pm-card active">
+            <div class="ic">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 22 12 12 22 2 12 12 2"/>
+                <line x1="12" y1="6" x2="12" y2="18"/>
+                <line x1="6" y1="12" x2="18" y2="12"/>
+              </svg>
+            </div>
+            <div class="body">
+              <div class="t">Pix</div>
+              <div class="s">Aprovação imediata · sem taxas</div>
+            </div>
+            <div class="radio"></div>
+          </div>
+
+          <div class="pm-card">
+            <div class="ic">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="5" width="20" height="14" rx="2"/>
+                <line x1="2" y1="10" x2="22" y2="10"/>
+              </svg>
+            </div>
+            <div class="body">
+              <div class="t">Cartão de crédito</div>
+              <div class="s">Visa final 4521 · em até 3x</div>
+            </div>
+            <div class="radio"></div>
+          </div>
+
+          <div class="pm-card">
+            <div class="ic">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="1" x2="12" y2="23"/>
+                <path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/>
+              </svg>
+            </div>
+            <div class="body">
+              <div class="t">Cartão de débito</div>
+              <div class="s">Adicionar novo cartão</div>
+            </div>
+            <div class="radio"></div>
+          </div>
+        </div>
+
+        <!-- QR Pix gerado -->
+        <div class="pix-box">
+          <svg class="qr-svg" viewBox="0 0 132 132" xmlns="http://www.w3.org/2000/svg">
+            <rect width="132" height="132" fill="#fff"/>
+            <!-- finder squares -->
+            <rect x="6" y="6" width="30" height="30" fill="#0A2540"/>
+            <rect x="12" y="12" width="18" height="18" fill="#fff"/>
+            <rect x="16" y="16" width="10" height="10" fill="#0A2540"/>
+
+            <rect x="96" y="6" width="30" height="30" fill="#0A2540"/>
+            <rect x="102" y="12" width="18" height="18" fill="#fff"/>
+            <rect x="106" y="16" width="10" height="10" fill="#0A2540"/>
+
+            <rect x="6" y="96" width="30" height="30" fill="#0A2540"/>
+            <rect x="12" y="102" width="18" height="18" fill="#fff"/>
+            <rect x="16" y="106" width="10" height="10" fill="#0A2540"/>
+
+            <!-- random modules -->
+            <g fill="#0A2540">
+              <rect x="42" y="6"  width="6" height="6"/><rect x="54" y="6"  width="6" height="6"/>
+              <rect x="66" y="6"  width="6" height="6"/><rect x="84" y="6"  width="6" height="6"/>
+              <rect x="42" y="18" width="6" height="6"/><rect x="60" y="18" width="6" height="6"/>
+              <rect x="78" y="18" width="6" height="6"/><rect x="90" y="18" width="6" height="6"/>
+              <rect x="48" y="30" width="6" height="6"/><rect x="66" y="30" width="6" height="6"/>
+              <rect x="78" y="30" width="6" height="6"/>
+              <rect x="6" y="42"  width="6" height="6"/><rect x="24" y="42" width="6" height="6"/>
+              <rect x="42" y="42" width="6" height="6"/><rect x="60" y="42" width="6" height="6"/>
+              <rect x="84" y="42" width="6" height="6"/><rect x="102" y="42" width="6" height="6"/>
+              <rect x="120" y="42" width="6" height="6"/>
+              <rect x="12" y="54" width="6" height="6"/><rect x="30" y="54" width="6" height="6"/>
+              <rect x="48" y="54" width="6" height="6"/><rect x="72" y="54" width="6" height="6"/>
+              <rect x="96" y="54" width="6" height="6"/><rect x="114" y="54" width="6" height="6"/>
+              <rect x="6" y="66"  width="6" height="6"/><rect x="24" y="66" width="6" height="6"/>
+              <rect x="54" y="66" width="6" height="6"/><rect x="66" y="66" width="6" height="6"/>
+              <rect x="78" y="66" width="6" height="6"/><rect x="90" y="66" width="6" height="6"/>
+              <rect x="108" y="66" width="6" height="6"/>
+              <rect x="18" y="78" width="6" height="6"/><rect x="36" y="78" width="6" height="6"/>
+              <rect x="48" y="78" width="6" height="6"/><rect x="60" y="78" width="6" height="6"/>
+              <rect x="78" y="78" width="6" height="6"/><rect x="102" y="78" width="6" height="6"/>
+              <rect x="120" y="78" width="6" height="6"/>
+              <rect x="42" y="90" width="6" height="6"/><rect x="60" y="90" width="6" height="6"/>
+              <rect x="72" y="90" width="6" height="6"/><rect x="90" y="90" width="6" height="6"/>
+              <rect x="108" y="90" width="6" height="6"/>
+              <rect x="42" y="102" width="6" height="6"/><rect x="60" y="102" width="6" height="6"/>
+              <rect x="84" y="102" width="6" height="6"/><rect x="96" y="102" width="6" height="6"/>
+              <rect x="114" y="102" width="6" height="6"/>
+              <rect x="48" y="114" width="6" height="6"/><rect x="66" y="114" width="6" height="6"/>
+              <rect x="78" y="114" width="6" height="6"/><rect x="96" y="114" width="6" height="6"/>
+              <rect x="120" y="114" width="6" height="6"/>
+            </g>
+            <!-- Center logo -->
+            <rect x="56" y="56" width="20" height="20" rx="4" fill="#2563EB"/>
+            <text x="66" y="71" font-size="9" font-weight="900" fill="#fff" text-anchor="middle" font-family="Inter">V</text>
+          </svg>
+          <div class="pix-info">Aponte a câmera para o QR Code<br/><b>Pagamento expira em 14:32</b></div>
+          <div class="pix-code">
+            <span style="flex:1; font-family:monospace;">00020126580014BR.GOV.BCB.PIX0136vexo-fre…</span>
+            <button>Copiar</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="footer">
+      <button class="btn-primary">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2"/>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        </svg>
+        Pagar R$ 91,20
+      </button>
+    </div>
+
+    <div class="home-indicator"><span></span></div>
+  </div>
+<script src="nav.js?v=1"></script>
+</body>
+</html>

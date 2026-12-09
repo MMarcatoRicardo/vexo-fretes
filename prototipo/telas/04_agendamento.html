@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>VEXO — Agendamento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --brand-500:#2563EB; --brand-600:#1D4ED8; --brand-700:#1E40AF;
+  --brand-100:#DBEAFE; --brand-50:#EFF6FF;
+  --navy-900:#0A2540; --navy-800:#0F2A4F; --navy-700:#1E3A8A;
+  --white:#FFFFFF; --slate-50:#F8FAFC; --slate-100:#F1F5F9;
+  --slate-200:#E2E8F0; --slate-300:#CBD5E1; --slate-400:#94A3B8;
+  --slate-500:#64748B; --slate-700:#334155; --slate-900:#0F172A;
+  --success:#16A34A; --warning:#F59E0B; --danger:#DC2626;
+  --bg:var(--slate-50); --surface:var(--white); --text:var(--navy-900);
+  --text-muted:var(--slate-500); --border:var(--slate-200);
+  --shadow-xs:0 1px 2px rgba(10,37,64,0.06);
+  --shadow-sm:0 2px 6px rgba(10,37,64,0.06);
+  --shadow-md:0 6px 16px rgba(10,37,64,0.08);
+  --shadow-lg:0 16px 32px rgba(10,37,64,0.12);
+  --shadow-brand:0 12px 28px rgba(37,99,235,0.30);
+  --r-sm:8px; --r-md:12px; --r-lg:16px; --r-xl:20px; --r-2xl:24px;
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+html, body {
+  background:#E2E8F0;
+  font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  min-height:100vh; display:flex; align-items:flex-start;
+  justify-content:center; padding:24px;
+  color:var(--text); -webkit-font-smoothing:antialiased;
+}
+.device {
+  width:402px; background:var(--surface);
+  border-radius:36px; position:relative;
+  box-shadow:0 30px 60px rgba(10,37,64,0.25), 0 0 0 8px #0A2540;
+  display:flex; flex-direction:column;
+}
+.status-bar {
+  height:44px; flex-shrink:0; padding:0 24px;
+  display:flex; align-items:center; justify-content:space-between;
+  font-size:14px; font-weight:600; color:var(--navy-900);
+  background:var(--surface); z-index:5;
+}
+.status-bar.dark { color:#fff; background:transparent; }
+.status-bar .icons { display:flex; gap:6px; align-items:center; }
+.home-indicator {
+  height:24px; flex-shrink:0; display:flex;
+  justify-content:center; align-items:center;
+  background:var(--surface); z-index:5;
+}
+.home-indicator span { width:134px; height:5px; background:#0A2540; border-radius:3px; }
+.top-bar {
+  flex-shrink:0; height:56px; padding:0 16px;
+  display:flex; align-items:center; gap:12px;
+  background:var(--surface); border-bottom:1px solid var(--border);
+}
+.top-bar .icon-btn {
+  width:40px; height:40px; border-radius:12px; border:0;
+  background:var(--slate-100); color:var(--navy-900);
+  display:flex; align-items:center; justify-content:center;
+  cursor:pointer; flex-shrink:0;
+}
+.top-bar h2 { font-size:16px; font-weight:700; color:var(--navy-900); flex:1; letter-spacing:-0.2px; }
+.top-bar .right-actions { display:flex; gap:8px; }
+.btn-primary {
+  width:100%; height:52px; border:0; border-radius:14px;
+  background:linear-gradient(135deg, var(--brand-500) 0%, var(--brand-700) 100%);
+  color:#fff; font-family:inherit; font-weight:700; font-size:15px;
+  letter-spacing:0.3px; cursor:pointer; box-shadow:var(--shadow-brand);
+  display:flex; align-items:center; justify-content:center; gap:8px;
+}
+.btn-secondary {
+  width:100%; height:48px; border:1.5px solid var(--brand-500);
+  border-radius:14px; background:var(--brand-50); color:var(--brand-500);
+  font-family:inherit; font-weight:700; font-size:14px; cursor:pointer;
+  display:flex; align-items:center; justify-content:center; gap:8px;
+}
+.btn-danger {
+  width:100%; height:48px; border:1.5px solid var(--danger);
+  border-radius:14px; background:#fff; color:var(--danger);
+  font-family:inherit; font-weight:600; font-size:14px; cursor:pointer;
+  display:flex; align-items:center; justify-content:center; gap:8px;
+}
+.field { margin-top:14px; }
+.field label {
+  font-size:11px; font-weight:600; color:var(--slate-500);
+  text-transform:uppercase; letter-spacing:0.6px; margin-bottom:6px; display:block;
+}
+.input-wrap {
+  position:relative; display:flex; align-items:center;
+  background:var(--slate-50); border:1.5px solid var(--slate-200);
+  border-radius:var(--r-md); height:50px; padding:0 14px;
+}
+.input-wrap svg.icon-leading { flex-shrink:0; color:var(--slate-400); margin-right:10px; }
+.input-wrap input, .input-wrap textarea {
+  border:0; background:transparent; flex:1; height:100%;
+  font-family:inherit; font-size:14px; font-weight:500;
+  color:var(--navy-900); outline:none; resize:none;
+}
+.input-wrap input::placeholder { color:var(--slate-400); font-weight:400; }
+.card { background:var(--white); border:1px solid var(--border); border-radius:var(--r-lg); box-shadow:var(--shadow-sm); }
+.card-pad { padding:16px; }
+.chip {
+  display:inline-flex; align-items:center; gap:6px;
+  height:28px; padding:0 12px; border-radius:14px;
+  background:var(--brand-50); color:var(--brand-500);
+  font-size:12px; font-weight:600; border:1px solid var(--brand-100);
+}
+.chip.muted { background:var(--slate-100); color:var(--slate-700); border-color:var(--slate-200); }
+.chip.success { background:#DCFCE7; color:#166534; border-color:#BBF7D0; }
+.chip.warning { background:#FEF3C7; color:#92400E; border-color:#FDE68A; }
+.stars { display:inline-flex; align-items:center; gap:2px; color:#F59E0B; }
+.stars svg { width:14px; height:14px; }
+.stars .num { color:var(--navy-900); font-size:12px; font-weight:700; margin-left:4px; }
+.tab-bar {
+  flex-shrink:0; height:76px; background:var(--surface);
+  border-top:1px solid var(--border); display:flex; padding:6px 12px;
+}
+.tab-bar .tab {
+  flex:1; border:0; background:transparent;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:4px; font-family:inherit; font-size:10px; font-weight:600;
+  color:var(--slate-400); cursor:pointer; border-radius:12px;
+}
+.tab-bar .tab.active { color:var(--brand-500); }
+.tab-bar .tab svg { width:22px; height:22px; }
+.screen { background:var(--surface); }
+.section-title {
+  font-size:13px; font-weight:700; color:var(--navy-900);
+  text-transform:uppercase; letter-spacing:0.6px; margin:18px 24px 10px;
+}
+.section-title.no-margin { margin:0 0 10px; }
+</style>
+<style>
+  .progress {
+    display: flex; gap: 6px; padding: 12px 16px;
+  }
+  .progress span {
+    flex: 1; height: 4px; border-radius: 2px; background: var(--slate-200);
+  }
+  .progress span.active { background: var(--brand-500); }
+
+  .content { padding: 4px 16px 16px; }
+
+  .lead { font-size: 20px; font-weight: 800; color: var(--navy-900); letter-spacing: -0.3px; }
+  .lead-sub { font-size: 13px; color: var(--slate-500); margin-top: 4px; margin-bottom: 14px; }
+
+  .modes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .mode-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--r-lg);
+    padding: 14px;
+    cursor: pointer;
+    text-align: left;
+    display: flex; align-items: center; gap: 10px;
+    transition: all 0.2s ease;
+  }
+  .mode-card.active {
+    border-color: var(--brand-500);
+    background: var(--brand-50);
+    box-shadow: 0 0 0 4px rgba(37,99,235,0.10);
+  }
+  .mode-card .ic {
+    width: 38px; height: 38px;
+    border-radius: 10px;
+    background: var(--slate-100);
+    color: var(--navy-900);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .mode-card.active .ic { background: var(--brand-500); color: #fff; }
+  .mode-card .t { font-size: 13px; font-weight: 700; color: var(--navy-900); }
+  .mode-card .s { font-size: 11px; color: var(--slate-500); margin-top: 1px; }
+
+  /* Calendar */
+  .cal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    padding: 14px;
+  }
+  .cal-head {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 10px;
+  }
+  .cal-head .title {
+    font-size: 14px; font-weight: 700; color: var(--navy-900);
+  }
+  .cal-nav {
+    display: flex; gap: 4px;
+  }
+  .cal-nav button {
+    width: 30px; height: 30px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: 8px;
+    color: var(--navy-900);
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+  }
+  .cal-grid .d-name {
+    font-size: 10px;
+    text-align: center;
+    color: var(--slate-400);
+    font-weight: 700;
+    padding: 6px 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .cal-grid .d-cell {
+    height: 34px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--navy-900);
+    cursor: pointer;
+  }
+  .cal-grid .d-cell.muted { color: var(--slate-300); }
+  .cal-grid .d-cell.today {
+    border: 1.5px solid var(--brand-500);
+    color: var(--brand-500);
+  }
+  .cal-grid .d-cell.selected {
+    background: var(--brand-500);
+    color: #fff;
+    box-shadow: var(--shadow-brand);
+  }
+  .cal-grid .d-cell:hover:not(.selected):not(.muted) {
+    background: var(--brand-50);
+  }
+
+  /* Time slots */
+  .slots-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .slot {
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    border-radius: var(--r-md);
+    padding: 10px;
+    text-align: center;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s ease;
+  }
+  .slot:hover { border-color: var(--brand-500); }
+  .slot.active {
+    border-color: var(--brand-500);
+    background: var(--brand-500);
+    color: #fff;
+  }
+  .slot .h { font-size: 13px; font-weight: 700; color: var(--navy-900); }
+  .slot.active .h { color: #fff; }
+  .slot .l { font-size: 10px; color: var(--slate-500); }
+  .slot.active .l { color: #DBEAFE; }
+
+  .footer {
+    flex-shrink: 0;
+    padding: 12px 16px 16px;
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+    box-shadow: 0 -8px 16px rgba(10,37,64,0.04);
+  }
+</style>
+</head>
+<body>
+  <div class="device" role="img" aria-label="VEXO — Agendamento">
+
+    <div class="status-bar">
+      <span>9:41</span>
+      <div class="icons">
+        <svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="#0A2540"/><rect x="5" y="5" width="3" height="7" rx="1" fill="#0A2540"/><rect x="10" y="2" width="3" height="10" rx="1" fill="#0A2540"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#0A2540"/></svg>
+        <svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 11.5a1.2 1.2 0 100-2.4 1.2 1.2 0 000 2.4zM2.4 5.6a8 8 0 0111.2 0l-1.4 1.4a6 6 0 00-8.4 0L2.4 5.6zM5.2 8.4a4 4 0 015.6 0L9.4 9.8a2 2 0 00-2.8 0L5.2 8.4zM0 2.8a12 12 0 0116 0l-1.4 1.4a10 10 0 00-13.2 0L0 2.8z" fill="#0A2540"/></svg>
+        <svg width="26" height="12" viewBox="0 0 26 12"><rect x="0.5" y="0.5" width="22" height="11" rx="2.5" stroke="#0A2540"/><rect x="2" y="2" width="17" height="8" rx="1" fill="#0A2540"/><rect x="23.5" y="4" width="2" height="4" rx="1" fill="#0A2540"/></svg>
+      </div>
+    </div>
+
+    <div class="top-bar">
+      <button class="icon-btn" aria-label="Voltar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+        </svg>
+      </button>
+      <h2>Agendamento</h2>
+      <span class="chip muted">Etapa 3/4</span>
+    </div>
+
+    <div class="progress">
+      <span class="active"></span>
+      <span class="active"></span>
+      <span class="active"></span>
+      <span></span>
+    </div>
+
+    <div class="screen">
+      <div class="content">
+        <div class="lead">Quando deseja o frete?</div>
+        <div class="lead-sub">Escolha o melhor dia e janela de horário.</div>
+
+        <!-- Modos: Agora / Agendar -->
+        <div class="modes">
+          <button class="mode-card">
+            <div class="ic">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+              </svg>
+            </div>
+            <div>
+              <div class="t">Agora</div>
+              <div class="s">Em até 30 min</div>
+            </div>
+          </button>
+          <button class="mode-card active">
+            <div class="ic">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2"/>
+                <line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8"  y1="2" x2="8"  y2="6"/>
+                <line x1="3"  y1="10" x2="21" y2="10"/>
+              </svg>
+            </div>
+            <div>
+              <div class="t">Agendar</div>
+              <div class="s">Data e hora específica</div>
+            </div>
+          </button>
+        </div>
+
+        <!-- Calendar -->
+        <div class="cal">
+          <div class="cal-head">
+            <div class="title">Maio · 2026</div>
+            <div class="cal-nav">
+              <button aria-label="Anterior">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+              </button>
+              <button aria-label="Próximo">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="cal-grid">
+            <div class="d-name">D</div><div class="d-name">S</div><div class="d-name">T</div>
+            <div class="d-name">Q</div><div class="d-name">Q</div><div class="d-name">S</div><div class="d-name">S</div>
+
+            <div class="d-cell muted">26</div><div class="d-cell muted">27</div><div class="d-cell muted">28</div>
+            <div class="d-cell muted">29</div><div class="d-cell muted">30</div><div class="d-cell">1</div><div class="d-cell">2</div>
+
+            <div class="d-cell">3</div><div class="d-cell">4</div><div class="d-cell">5</div>
+            <div class="d-cell today">6</div><div class="d-cell">7</div><div class="d-cell selected">8</div><div class="d-cell">9</div>
+
+            <div class="d-cell">10</div><div class="d-cell">11</div><div class="d-cell">12</div>
+            <div class="d-cell">13</div><div class="d-cell">14</div><div class="d-cell">15</div><div class="d-cell">16</div>
+
+            <div class="d-cell">17</div><div class="d-cell">18</div><div class="d-cell">19</div>
+            <div class="d-cell">20</div><div class="d-cell">21</div><div class="d-cell">22</div><div class="d-cell">23</div>
+
+            <div class="d-cell">24</div><div class="d-cell">25</div><div class="d-cell">26</div>
+            <div class="d-cell">27</div><div class="d-cell">28</div><div class="d-cell">29</div><div class="d-cell">30</div>
+          </div>
+        </div>
+
+        <!-- Time slots -->
+        <div class="section-title no-margin" style="margin-top:18px;">Janela de horário</div>
+        <div class="slots-grid">
+          <button class="slot">
+            <div class="h">08:00</div>
+            <div class="l">manhã</div>
+          </button>
+          <button class="slot active">
+            <div class="h">10:00</div>
+            <div class="l">manhã</div>
+          </button>
+          <button class="slot">
+            <div class="h">13:00</div>
+            <div class="l">tarde</div>
+          </button>
+          <button class="slot">
+            <div class="h">15:00</div>
+            <div class="l">tarde</div>
+          </button>
+          <button class="slot">
+            <div class="h">17:00</div>
+            <div class="l">tarde</div>
+          </button>
+          <button class="slot">
+            <div class="h">19:00</div>
+            <div class="l">noite</div>
+          </button>
+        </div>
+
+        <!-- Resumo -->
+        <div class="card card-pad" style="margin-top:18px; display:flex; align-items:center; gap:12px;">
+          <div style="width:42px; height:42px; border-radius:12px; background: var(--brand-50); color: var(--brand-500); display:flex; align-items:center; justify-content:center;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+          </div>
+          <div style="flex:1;">
+            <div style="font-size:11px; color: var(--slate-500); font-weight:600; text-transform:uppercase; letter-spacing:0.5px;">Resumo</div>
+            <div style="font-size:14px; font-weight:700; color: var(--navy-900); margin-top:2px;">Sex, 8 de Maio · 10:00 – 12:00</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <button class="btn-primary">
+        Confirmar agendamento
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"/>
+          <polyline points="12 5 19 12 12 19"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="home-indicator"><span></span></div>
+  </div>
+<script src="nav.js?v=1"></script>
+</body>
+</html>

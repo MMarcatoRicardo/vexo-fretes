@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>VEXO — Design System (Fundamentos)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  /* =========================================================
+     VEXO — Design System (Fundamentos / Tokens)
+     Voltado para Figma: nomes de variáveis + valores prontos.
+     ========================================================= */
+  :root {
+    /* Brand */
+    --brand-50:  #EFF6FF;
+    --brand-100: #DBEAFE;
+    --brand-200: #BFDBFE;
+    --brand-400: #60A5FA;
+    --brand-500: #2563EB;
+    --brand-600: #1D4ED8;
+    --brand-700: #1E40AF;
+
+    /* Navy / Dark */
+    --navy-700: #1E3A8A;
+    --navy-800: #0F2A4F;
+    --navy-900: #0A2540;
+
+    /* Neutros (Slate) */
+    --white:    #FFFFFF;
+    --slate-50: #F8FAFC;
+    --slate-100:#F1F5F9;
+    --slate-200:#E2E8F0;
+    --slate-300:#CBD5E1;
+    --slate-400:#94A3B8;
+    --slate-500:#64748B;
+    --slate-700:#334155;
+    --slate-900:#0F172A;
+
+    /* Semânticos */
+    --success: #16A34A;
+    --warning: #F59E0B;
+    --danger:  #DC2626;
+    --info:    #0EA5E9;
+
+    /* Sombras */
+    --shadow-xs:    0 1px 2px rgba(10, 37, 64, 0.06);
+    --shadow-sm:    0 2px 6px rgba(10, 37, 64, 0.06);
+    --shadow-md:    0 6px 16px rgba(10, 37, 64, 0.08);
+    --shadow-lg:    0 20px 40px rgba(10, 37, 64, 0.12);
+    --shadow-brand: 0 12px 28px rgba(37, 99, 235, 0.30);
+
+    /* Raios */
+    --r-xs: 4px;
+    --r-sm: 8px;
+    --r-md: 12px;
+    --r-lg: 16px;
+    --r-xl: 20px;
+    --r-2xl: 24px;
+    --r-pill: 100px;
+
+    /* Tipografia */
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-sans);
+    background: var(--slate-50);
+    color: var(--navy-900);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.5;
+  }
+
+  /* ============== HERO ============== */
+  .hero {
+    background: linear-gradient(180deg, #0A2540 0%, #1E3A8A 60%, #2563EB 200%);
+    color: #fff;
+    padding: 72px 32px 56px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: ""; position: absolute;
+    width: 540px; height: 540px;
+    right: -220px; top: -220px;
+    background: radial-gradient(closest-side, rgba(96,165,250,0.35), transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .hero::before {
+    content: ""; position: absolute;
+    width: 360px; height: 360px;
+    left: -120px; bottom: -160px;
+    background: radial-gradient(closest-side, rgba(96,165,250,0.20), transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .logo {
+    font-size: 72px;
+    font-weight: 900;
+    letter-spacing: 12px;
+    margin-bottom: 6px;
+    position: relative; z-index: 2;
+  }
+  .logo .dot { color: var(--brand-400); }
+  .tagline {
+    font-size: 12px;
+    color: var(--brand-200);
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    font-weight: 600;
+    margin-bottom: 32px;
+    position: relative; z-index: 2;
+  }
+  .hero h1 {
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+    max-width: 760px;
+    margin: 0 auto 14px;
+    position: relative; z-index: 2;
+  }
+  .hero p.lead {
+    font-size: 15px;
+    color: var(--brand-200);
+    max-width: 580px;
+    margin: 0 auto;
+    line-height: 1.7;
+    position: relative; z-index: 2;
+  }
+  .meta {
+    display: flex; flex-wrap: wrap;
+    gap: 8px; justify-content: center;
+    margin-top: 28px;
+    position: relative; z-index: 2;
+  }
+  .pill {
+    background: rgba(255,255,255,0.10);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: var(--r-pill);
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #fff;
+    backdrop-filter: blur(6px);
+  }
+
+  /* ============== NAV ============== */
+  nav.toc {
+    position: sticky;
+    top: 56px;
+    z-index: 10;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--slate-200);
+    padding: 14px 24px;
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  nav.toc a {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--slate-500);
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: var(--r-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    transition: color 0.15s, background 0.15s;
+  }
+  nav.toc a:hover {
+    background: var(--brand-50);
+    color: var(--brand-700);
+  }
+
+  /* ============== SECTIONS ============== */
+  section.block {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 72px 32px;
+    border-bottom: 1px solid var(--slate-200);
+  }
+  section.block:last-of-type { border-bottom: none; }
+
+  .section-head {
+    margin-bottom: 32px;
+  }
+  .section-head .eyebrow {
+    display: inline-block;
+    background: var(--brand-500);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+    padding: 5px 12px;
+    border-radius: var(--r-xs);
+    margin-bottom: 14px;
+    text-transform: uppercase;
+  }
+  .section-head h2 {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -0.6px;
+    color: var(--navy-900);
+    margin-bottom: 8px;
+  }
+  .section-head p {
+    font-size: 14px;
+    color: var(--slate-500);
+    max-width: 640px;
+    line-height: 1.7;
+  }
+  .group-title {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--brand-500);
+    margin: 28px 0 14px;
+  }
+
+  /* ============== COLOR PALETTE ============== */
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+  }
+  .swatch {
+    background: #fff;
+    border: 1px solid var(--slate-200);
+    border-radius: var(--r-md);
+    overflow: hidden;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .swatch:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+  .swatch .color {
+    height: 96px;
+    position: relative;
+  }
+  .swatch .color.ring { box-shadow: inset 0 0 0 1px var(--slate-200); }
+  .swatch .info { padding: 12px 14px 14px; }
+  .swatch .var {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--brand-700);
+    background: var(--brand-50);
+    padding: 2px 6px;
+    border-radius: var(--r-xs);
+    display: inline-block;
+    margin-bottom: 6px;
+  }
+  .swatch .name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--navy-900);
+    margin-bottom: 2px;
+  }
+  .swatch .hex {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--slate-500);
+    font-weight: 500;
+  }
+  .swatch .usage {
+    font-size: 11px;
+    color: var(--slate-500);
+    margin-top: 6px;
+    line-height: 1.5;
+  }
+
+  /* ============== TYPOGRAPHY ============== */
+  .type-row {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 24px;
+    align-items: center;
+    padding: 20px 0;
+    border-bottom: 1px dashed var(--slate-200);
+  }
+  .type-row:last-child { border-bottom: none; }
+  .type-meta .label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--brand-700);
+    background: var(--brand-50);
+    padding: 2px 6px;
+    border-radius: var(--r-xs);
+    display: inline-block;
+    margin-bottom: 6px;
+  }
+  .type-meta .specs {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--slate-500);
+    line-height: 1.6;
+  }
+  .type-sample {
+    color: var(--navy-900);
+    line-height: 1.2;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .display     { font-size: 48px; font-weight: 900; letter-spacing: -1.2px; }
+  .h1-style    { font-size: 32px; font-weight: 800; letter-spacing: -0.8px; }
+  .h2-style    { font-size: 24px; font-weight: 800; letter-spacing: -0.5px; }
+  .h3-style    { font-size: 20px; font-weight: 700; letter-spacing: -0.3px; }
+  .h4-style    { font-size: 18px; font-weight: 700; }
+  .body-lg     { font-size: 16px; font-weight: 500; }
+  .body-md     { font-size: 14px; font-weight: 500; }
+  .body-sm     { font-size: 12px; font-weight: 500; }
+  .caption     { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--slate-500); }
+
+  .weights-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 14px;
+    margin-top: 12px;
+  }
+  .weight-card {
+    background: #fff;
+    border: 1px solid var(--slate-200);
+    border-radius: var(--r-md);
+    padding: 16px;
+    text-align: center;
+  }
+  .weight-card .big {
+    font-size: 32px;
+    color: var(--navy-900);
+    margin-bottom: 4px;
+    letter-spacing: -0.6px;
+  }
+  .weight-card .lab {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--slate-500);
+  }
+
+  /* ============== SPACING ============== */
+  .spacing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+  }
+  .space-card {
+    background: #fff;
+    border: 1px solid var(--slate-200);
+    border-radius: var(--r-md);
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .space-vis {
+    background: var(--brand-500);
+    border-radius: var(--r-xs);
+    height: 24px;
+    flex-shrink: 0;
+  }
+  .space-info .var {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--brand-700);
+    background: var(--brand-50);
+    padding: 2px 6px;
+    border-radius: var(--r-xs);
+    display: inline-block;
+    margin-bottom: 4px;
+  }
+  .space-info .px {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--navy-900);
+  }
+  .space-info .desc {
+    font-size: 11px;
+    color: var(--slate-500);
+  }
+
+  /* ============== RADIUS ============== */
+  .radius-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 14px;
+  }
+  .radius-card {
+    background: #fff;
+    border: 1px solid var(--slate-200);
+    padding: 18px;
+    text-align: center;
+  }
+  .radius-demo {
+    width: 84px;
+    height: 84px;
+    background: linear-gradient(135deg, var(--brand-500), var(--navy-700));
+    margin: 0 auto 14px;
+  }
+  .radius-card .var {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--brand-700);
+    background: var(--brand-50);
+    padding: 2px 6px;
+    border-radius: var(--r-xs);
+    display: inline-block;
+    margin-bottom: 4px;
+  }
+  .radius-card .px {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy-900);
+    margin-bottom: 2px;
+  }
+  .radius-card .desc {
+    font-size: 11px;
+    color: var(--slate-500);
+  }
+
+  /* ============== SHADOWS ============== */
+  .shadow-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+  }
+  .shadow-card {
+    background: #fff;
+    border-radius: var(--r-lg);
+    padding: 24px;
+    text-align: center;
+  }
+  .shadow-card.xs    { box-shadow: var(--shadow-xs); }
+  .shadow-card.sm    { box-shadow: var(--shadow-sm); }
+  .shadow-card.md    { box-shadow: var(--shadow-md); }
+  .shadow-card.lg    { box-shadow: var(--shadow-lg); }
+  .shadow-card.brand { box-shadow: var(--shadow-brand); }
+  .shadow-card .var {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--brand-700);
+    background: var(--brand-50);
+    padding: 2px 6px;
+    border-radius: var(--r-xs);
+    display: inline-block;
+    margin-bottom: 8px;
+  }
+  .shadow-card .name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--navy-900);
+    margin-bottom: 4px;
+  }
+  .shadow-card .val {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--slate-500);
+    line-height: 1.5;
+  }
+
+  /* ============== GRID / LAYOUT ============== */
+  .grid-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+  }
+  .grid-card {
+    background: #fff;
+    border: 1px solid var(--slate-200);
+    border-radius: var(--r-md);
+    padding: 18px;
+  }
+  .grid-card .label {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    color: var(--brand-500);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .grid-card .val {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--navy-900);
+    letter-spacing: -0.4px;
+  }
+  .grid-card .desc {
+    font-size: 12px;
+    color: var(--slate-500);
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+
+  /* ============== BRAND ============== */
+  .brand-block {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .brand-card {
+    background: var(--navy-900);
+    color: #fff;
+    border-radius: var(--r-xl);
+    padding: 48px 32px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .brand-card::after {
+    content: ""; position: absolute;
+    width: 300px; height: 300px;
+    right: -120px; top: -120px;
+    background: radial-gradient(closest-side, rgba(96,165,250,0.35), transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .brand-card.light {
+    background: #fff;
+    color: var(--navy-900);
+    border: 1px solid var(--slate-200);
+  }
+  .brand-card.light::after { display: none; }
+  .brand-card .b-logo {
+    font-size: 56px;
+    font-weight: 900;
+    letter-spacing: 10px;
+    margin-bottom: 4px;
+    position: relative; z-index: 2;
+  }
+  .brand-card.light .b-logo .dot { color: var(--brand-500); }
+  .brand-card .b-logo .dot { color: var(--brand-400); }
+  .brand-card .b-tag {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-weight: 600;
+    opacity: 0.85;
+    position: relative; z-index: 2;
+  }
+  .brand-card.light .b-tag { color: var(--brand-500); opacity: 1; }
+  .brand-card .b-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    margin-top: 18px;
+    opacity: 0.6;
+    position: relative; z-index: 2;
+  }
+  .brand-card.light .b-label { color: var(--slate-500); opacity: 1; }
+
+  /* ============== ICON STYLE ============== */
+  .icon-info {
+    background: #fff;
+    border: 1px solid var(--slate-200);
+    border-radius: var(--r-lg);
+    padding: 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    align-items: center;
+  }
+  .icon-info .desc-side h3 {
+    font-size: 18px;
+    font-weight: 800;
+    margin-bottom: 8px;
+    color: var(--navy-900);
+  }
+  .icon-info .desc-side p {
+    font-size: 13px;
+    color: var(--slate-500);
+    line-height: 1.7;
+  }
+  .icon-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+  .icon-cell {
+    aspect-ratio: 1;
+    background: var(--slate-50);
+    border: 1px solid var(--slate-200);
+    border-radius: var(--r-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--brand-500);
+  }
+
+  /* ============== FOOTER ============== */
+  .footer {
+    background: var(--navy-900);
+    color: var(--brand-200);
+    padding: 40px 32px;
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.8;
+  }
+  .footer b { color: #fff; }
+  .footer a { color: var(--brand-400); text-decoration: none; }
+
+  /* Responsive */
+  @media (max-width: 700px) {
+    .hero h1 { font-size: 26px; }
+    .logo { font-size: 52px; letter-spacing: 8px; }
+    .type-row { grid-template-columns: 1fr; }
+    .brand-block { grid-template-columns: 1fr; }
+    .icon-info { grid-template-columns: 1fr; }
+    .display { font-size: 36px; }
+    .h1-style { font-size: 26px; }
+    section.block { padding: 56px 24px; }
+  }
+
+  /* barra de navegação do portfólio (acrescentada na publicação) */
+  .vx-barra { position:sticky; top:0; z-index:100; height:56px; display:flex; align-items:center; gap:12px; padding:0 clamp(12px,3vw,32px);
+    background:rgba(10,37,64,.96); backdrop-filter:blur(8px); font-family:Inter, system-ui, sans-serif; }
+  .vx-barra a { color:#DBEAFE; text-decoration:none; font-size:14px; font-weight:700; padding:8px 12px; border-radius:10px; white-space:nowrap; }
+  .vx-barra a:hover { background:rgba(255,255,255,.1); color:#fff; }
+  .vx-barra .vx-volta { background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.18); border-radius:999px; color:#fff; }
+  .vx-barra .vx-dir { margin-left:auto; display:flex; gap:4px; }
+  .vx-barra .vx-cta { background:#fff; color:#0A2540; }
+  .vx-barra .vx-cta:hover { background:#DBEAFE; color:#0A2540; }
+  @media (max-width:560px) { .vx-barra .vx-esc { display:none; } }
+</style>
+</head>
+<body>
+<nav class="vx-barra" aria-label="Navegação">
+  <a class="vx-volta" href="../#evolucao">← Estudo de caso</a>
+  <div class="vx-dir"><a class="vx-esc" href="../">Início</a><a class="vx-cta" href="./">Abrir o protótipo</a></div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="logo">VEX<span class="dot">O</span></div>
+  <div class="tagline">Confiança em Movimento</div>
+  <h1>Design System — Fundamentos</h1>
+  <p class="lead">Tokens visuais que sustentam toda a interface do VEXO. Paleta, tipografia, espaçamento, raios e sombras prontos para serem traduzidos em Variables e Styles no Figma.</p>
+  <div class="meta">
+    <span class="pill">v1.0 · Fase 2</span>
+    <span class="pill">Mobile-first · 402 × 874</span>
+    <span class="pill">Inter · 4pt base</span>
+    <span class="pill">Figma-ready</span>
+  </div>
+</header>
+
+<!-- ============ TOC ============ -->
+<nav class="toc">
+  <a href="#brand">Marca</a>
+  <a href="#cores">Cores</a>
+  <a href="#tipografia">Tipografia</a>
+  <a href="#espacamento">Espaçamento</a>
+  <a href="#raios">Raios</a>
+  <a href="#sombras">Sombras</a>
+  <a href="#grid">Grid</a>
+  <a href="#iconografia">Iconografia</a>
+</nav>
+
+<!-- ============ MARCA ============ -->
+<section class="block" id="brand">
+  <div class="section-head">
+    <span class="eyebrow">01 · Marca</span>
+    <h2>Identidade visual VEXO</h2>
+    <p>O logotipo VEXO utiliza a fonte Inter em peso Black (900) com tracking expandido. O "O" final recebe destaque na cor de marca, representando o ponto de chegada — a entrega segura. O slogan acompanha em uppercase, peso Semibold, com letter-spacing acentuado.</p>
+  </div>
+
+  <div class="brand-block">
+    <div class="brand-card">
+      <div class="b-logo">VEX<span class="dot">O</span></div>
+      <div class="b-tag">Confiança em Movimento</div>
+      <div class="b-label">— Logo sobre fundo Navy 900</div>
+    </div>
+    <div class="brand-card light">
+      <div class="b-logo">VEX<span class="dot">O</span></div>
+      <div class="b-tag">Confiança em Movimento</div>
+      <div class="b-label">— Logo sobre fundo White</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CORES ============ -->
+<section class="block" id="cores">
+  <div class="section-head">
+    <span class="eyebrow">02 · Cores</span>
+    <h2>Paleta de cores</h2>
+    <p>A paleta é estruturada em três famílias principais (Brand, Navy e Slate) mais cores semânticas para feedback. Cada token segue a convenção <code style="font-family:var(--font-mono); background:var(--slate-100); padding:1px 5px; border-radius:4px; font-size:12px;">familia-peso</code> (50 = mais claro, 900 = mais escuro).</p>
+  </div>
+
+  <div class="group-title">Brand · Primária</div>
+  <div class="palette-grid">
+    <div class="swatch">
+      <div class="color" style="background:#EFF6FF;"></div>
+      <div class="info">
+        <span class="var">--brand-50</span>
+        <div class="name">Brand 50</div>
+        <div class="hex">#EFF6FF</div>
+        <div class="usage">Tint mais suave. Hover de superfícies.</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="color" style="background:#DBEAFE;"></div>
+      <div class="info">
+        <span class="var">--brand-100</span>
+        <div class="name">Brand 100</div>
+        <div class="hex">#DBEAFE</div>
+        <div class="usage">Backgrounds suaves, chips, badges.</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="color" style="background:#BFDBFE;"></div>
+      <div class="info">
+        <span class="var">--brand-200</span>
+        <div class="name">Brand 200</div>
+        <div class="hex">#BFDBFE</div>
+        <div class="usage">Texto secundário sobre Navy.</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="color" style="background:#60A5FA;"></div>
+      <div class="info">
+        <span class="var">--brand-400</span>
+        <div class="name">Brand 400</div>
+        <div class="hex">#60A5FA</div>
+        <div class="usage">Acento / detalhe do logo (O).</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="color" style="background:#2563EB;"></div>
+      <div class="info">
+        <span class="var">--brand-500</span>
+        <div class="name">Brand 500 ★</div>
+        <div class="hex">#2563EB</div>
+        <div class="usage">Cor primária. Botões, links, CTAs.</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="color" style="background:#1D4ED8;"></div>
+      <div class="info">
+        <span class="var">--brand-600</span>
+        <div class="name">Brand 600</div>
+        <div class="hex">#1D4ED8</div>
+        <div class="usage">Hover/active de CTA primário.</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="color" style="background:#1E40AF;"></div>
+      <div class="info">
+        <span class="var">--brand-700</span>
+        <div class="name">Brand 700</div>
+        <div class="hex">#1E40AF</div>
+        <div class="usage">Texto sobre Brand 100, ênfase.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="group-title">Navy · Secundária / títulos</div>
+  <div class="palette-grid">
+    <div class="swatch">
+      <div class="color" style="background:#1E3A8A;"></div>
+      <div class="info">
+        <span class="var">--navy-700</span>
+        <div class="name">Navy 700</div>
+        <div class="hex">#1E3A8A</div>
+        <div class="usage">Texto de destaque, gradientes.</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="color" style="background:#0F2A4F;"></div>
+      <div class="info">
+        <span class="var">--navy-800</span>
+        <div class="name">Navy 800</div>
+        <div class="hex">#0F2A4F</div>
+        <div class="usage">Superfícies escuras intermediárias.</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="color" style="background:#0A2540;"></div>
+      <div class="info">
+        <span class="var">--navy-900</span>
+        <div class="name">Navy 900 ★</div>
+        <div class="hex">#0A2540</div>
+        <div class="usage">Cor de texto principal. Header dark.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="group-title">Slate · Neutros</div>
+  <div class="palette-grid">
+    <div class="swatch">
+      <div class="color ring" style="background:#FFFFFF;"></div>
+      <div class="info">
+        <span class="var">--white</span>
+        <div class="name">White</div>
+        <div class="hex">#FFFFFF</div>
+        <div class="usage">Superfícies, cards, fundo de tela.</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="color" style="background:#F8FAFC;"></div>
+      <div class="info">
+        <span class="var">--slate-50</span>
+        <div class="name">Slate 50</div>
+        <div class="hex">#F8FAFC</div>
+        <div class="usage">Background de seções, inputs.</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="color" style="background:#F1F5F9;"></div>
+      <div class="info">
+        <span class="var">--slate-100</span>
+        <div class="name">Slate 100</div>
+        <div class="hex">#F1F5F9</div>
+        <div class="usage">Backgrounds alternados, chips.</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="color" style="background:#E2E8F0;"></div>
+      <div class="info">
+        <span class="var">--slate-200</span>
+        <div class="name">Slate 200</div>
+        <div class="hex">#E2E8F0</div>
+        <div class="usage">Bordas, divisores, dividers.</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="color" style="background:#CBD5E1;"></div>
+      <div class="info">
+        <span class="var">--slate-300</span>
+        <div class="name">Slate 300</div>
+        <div class="hex">#CBD5E1</div>
+        <div class="usage">Borders ativas, disabled.</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="color" style="background:#94A3B8;"></div>
+      <div class="info">
+        <span class="var">--slate-400</span>
+        <div class="name">Slate 400</div>
+        <div class="hex">#94A3B8</div>
+        <div class="usage">Ícones secundários, placeholders.</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="color" style="background:#64748B;"></div>
+      <div class="info">
+        <span class="var">--slate-500</span>
+        <div class="name">Slate 500 ★</div>
+        <div class="hex">#64748B</div>
+        <div class="usage">Texto auxiliar / muted.</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="color" style="background:#334155;"></div>
+      <div class="info">
+        <span class="var">--slate-700</span>
+        <div class="name">Slate 700</div>
+        <div class="hex">#334155</div>
+        <div class="usage">Texto secundário em destaque.</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="color" style="background:#0F172A;"></div>
+      <div class="info">
+        <span class="var">--slate-900</span>
+        <div class="name">Slate 900</div>
+        <div class="hex">#0F172A</div>
+        <div class="usage">Alternativa neutra para texto.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="group-title">Semânticas · Feedback</div>
+  <div class="palette-grid">
+    <div class="swatch">
+      <div class="color" style="background:#16A34A;"></div>
+      <div class="info">
+        <span class="var">--success</span>
+        <div class="name">Success</div>
+        <div class="hex">#16A34A</div>
+        <div class="usage">Confirmações, entrega concluída.</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="color" style="background:#F59E0B;"></div>
+      <div class="info">
+        <span class="var">--warning</span>
+        <div class="name">Warning</div>
+        <div class="hex">#F59E0B</div>
+        <div class="usage">Avisos, avaliações (estrelas).</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="color" style="background:#DC2626;"></div>
+      <div class="info">
+        <span class="var">--danger</span>
+        <div class="name">Danger</div>
+        <div class="hex">#DC2626</div>
+        <div class="usage">Erros, ações destrutivas.</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="color" style="background:#0EA5E9;"></div>
+      <div class="info">
+        <span class="var">--info</span>
+        <div class="name">Info</div>
+        <div class="hex">#0EA5E9</div>
+        <div class="usage">Mensagens informativas, ETA.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TIPOGRAFIA ============ -->
+<section class="block" id="tipografia">
+  <div class="section-head">
+    <span class="eyebrow">03 · Tipografia</span>
+    <h2>Sistema tipográfico</h2>
+    <p>Toda a interface utiliza a família <b>Inter</b> (Google Fonts) em pesos 400 a 900. A escala segue uma progressão modular pensada para leitura confortável em mobile (402px). A fonte Inter foi escolhida pela legibilidade em telas pequenas e pelos tracking nativos otimizados.</p>
+  </div>
+
+  <div class="group-title">Família tipográfica</div>
+  <div style="background:#fff; border:1px solid var(--slate-200); border-radius:var(--r-lg); padding:24px; margin-bottom:18px;">
+    <div style="font-family:Inter; font-weight:900; font-size:48px; color:var(--navy-900); letter-spacing:-1px;">Inter</div>
+    <div style="font-family:var(--font-mono); font-size:12px; color:var(--slate-500); margin-top:6px;">--font-sans: 'Inter', system-ui, sans-serif;</div>
+    <div style="font-size:13px; color:var(--slate-500); margin-top:14px; line-height:1.7;">Designed by Rasmus Andersson. Disponível via Google Fonts. Usar com <code style="font-family:var(--font-mono); background:var(--slate-100); padding:1px 5px; border-radius:4px;">font-feature-settings: 'cv11', 'ss01'</code> para variantes opcionais.</div>
+  </div>
+
+  <div class="group-title">Pesos</div>
+  <div class="weights-grid">
+    <div class="weight-card"><div class="big" style="font-weight:400;">Aa</div><div class="lab">400 · Regular</div></div>
+    <div class="weight-card"><div class="big" style="font-weight:500;">Aa</div><div class="lab">500 · Medium</div></div>
+    <div class="weight-card"><div class="big" style="font-weight:600;">Aa</div><div class="lab">600 · Semibold</div></div>
+    <div class="weight-card"><div class="big" style="font-weight:700;">Aa</div><div class="lab">700 · Bold</div></div>
+    <div class="weight-card"><div class="big" style="font-weight:800;">Aa</div><div class="lab">800 · Extrabold</div></div>
+    <div class="weight-card"><div class="big" style="font-weight:900;">Aa</div><div class="lab">900 · Black</div></div>
+  </div>
+
+  <div class="group-title" style="margin-top:32px;">Escala tipográfica</div>
+  <div style="background:#fff; border:1px solid var(--slate-200); border-radius:var(--r-lg); padding:8px 24px;">
+    <div class="type-row">
+      <div class="type-meta">
+        <span class="label">display</span>
+        <div class="specs">48px / 56 · 900 · -1.2 tracking</div>
+      </div>
+      <div class="type-sample display">VEXO Display</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta">
+        <span class="label">h1</span>
+        <div class="specs">32px / 40 · 800 · -0.8 tracking</div>
+      </div>
+      <div class="type-sample h1-style">Título da tela</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta">
+        <span class="label">h2</span>
+        <div class="specs">24px / 32 · 800 · -0.5 tracking</div>
+      </div>
+      <div class="type-sample h2-style">Subtítulo de seção</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta">
+        <span class="label">h3</span>
+        <div class="specs">20px / 28 · 700 · -0.3 tracking</div>
+      </div>
+      <div class="type-sample h3-style">Cabeçalho de card</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta">
+        <span class="label">h4</span>
+        <div class="specs">18px / 26 · 700 · 0 tracking</div>
+      </div>
+      <div class="type-sample h4-style">Item de lista</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta">
+        <span class="label">body-lg</span>
+        <div class="specs">16px / 24 · 500 · 0 tracking</div>
+      </div>
+      <div class="type-sample body-lg">Texto principal de parágrafo, descrições longas e conteúdos de leitura.</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta">
+        <span class="label">body-md</span>
+        <div class="specs">14px / 22 · 500 · 0 tracking</div>
+      </div>
+      <div class="type-sample body-md">Texto padrão da interface — usado em descrições, botões e labels.</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta">
+        <span class="label">body-sm</span>
+        <div class="specs">12px / 18 · 500 · 0.1 tracking</div>
+      </div>
+      <div class="type-sample body-sm">Texto auxiliar, helpers e metadados.</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta">
+        <span class="label">caption</span>
+        <div class="specs">11px / 16 · 600 · 1 tracking · UPPER</div>
+      </div>
+      <div class="type-sample caption">Tag · Categoria · Status</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ESPAÇAMENTO ============ -->
+<section class="block" id="espacamento">
+  <div class="section-head">
+    <span class="eyebrow">04 · Espaçamento</span>
+    <h2>Escala de espaçamento</h2>
+    <p>Sistema baseado em <b>4pt grid</b>. Todos os espaçamentos (padding, margin, gap) são múltiplos de 4. A escala foi pensada para compor ritmo visual consistente em mobile. No Figma, cadastre como Number Variables com o prefixo <code style="font-family:var(--font-mono); background:var(--slate-100); padding:1px 5px; border-radius:4px;">space/</code>.</p>
+  </div>
+
+  <div class="spacing-grid">
+    <div class="space-card">
+      <div class="space-vis" style="width:4px;"></div>
+      <div class="space-info">
+        <span class="var">--space-1</span>
+        <div class="px">4 px</div>
+        <div class="desc">Gap mínimo entre ícone+label.</div>
+      </div>
+    </div>
+    <div class="space-card">
+      <div class="space-vis" style="width:8px;"></div>
+      <div class="space-info">
+        <span class="var">--space-2</span>
+        <div class="px">8 px</div>
+        <div class="desc">Padding de chips, gap interno.</div>
+      </div>
+    </div>
+    <div class="space-card">
+      <div class="space-vis" style="width:12px;"></div>
+      <div class="space-info">
+        <span class="var">--space-3</span>
+        <div class="px">12 px</div>
+        <div class="desc">Padding de botões pequenos.</div>
+      </div>
+    </div>
+    <div class="space-card">
+      <div class="space-vis" style="width:16px;"></div>
+      <div class="space-info">
+        <span class="var">--space-4</span>
+        <div class="px">16 px</div>
+        <div class="desc">Padding padrão de cards e inputs.</div>
+      </div>
+    </div>
+    <div class="space-card">
+      <div class="space-vis" style="width:20px;"></div>
+      <div class="space-info">
+        <span class="var">--space-5</span>
+        <div class="px">20 px</div>
+        <div class="desc">Gap entre cards em listas.</div>
+      </div>
+    </div>
+    <div class="space-card">
+      <div class="space-vis" style="width:24px;"></div>
+      <div class="space-info">
+        <span class="var">--space-6</span>
+        <div class="px">24 px</div>
+        <div class="desc">Gutter do container mobile.</div>
+      </div>
+    </div>
+    <div class="space-card">
+      <div class="space-vis" style="width:32px;"></div>
+      <div class="space-info">
+        <span class="var">--space-8</span>
+        <div class="px">32 px</div>
+        <div class="desc">Espaçamento entre seções.</div>
+      </div>
+    </div>
+    <div class="space-card">
+      <div class="space-vis" style="width:40px;"></div>
+      <div class="space-info">
+        <span class="var">--space-10</span>
+        <div class="px">40 px</div>
+        <div class="desc">Margem superior de blocos hero.</div>
+      </div>
+    </div>
+    <div class="space-card">
+      <div class="space-vis" style="width:48px;"></div>
+      <div class="space-info">
+        <span class="var">--space-12</span>
+        <div class="px">48 px</div>
+        <div class="desc">Padding vertical de áreas hero.</div>
+      </div>
+    </div>
+    <div class="space-card">
+      <div class="space-vis" style="width:64px;"></div>
+      <div class="space-info">
+        <span class="var">--space-16</span>
+        <div class="px">64 px</div>
+        <div class="desc">Separação de grandes blocos.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RAIOS ============ -->
+<section class="block" id="raios">
+  <div class="section-head">
+    <span class="eyebrow">05 · Border Radius</span>
+    <h2>Raios de borda</h2>
+    <p>O VEXO tem visual generoso em curvas: a maioria dos elementos usa raios médios (12–16px) e os cards principais chegam a 20–24px. Pílulas e avatares usam radius full (100px+).</p>
+  </div>
+
+  <div class="radius-grid">
+    <div class="radius-card">
+      <div class="radius-demo" style="border-radius:4px;"></div>
+      <span class="var">--r-xs</span>
+      <div class="px">4 px</div>
+      <div class="desc">Tags, badges, code chips.</div>
+    </div>
+    <div class="radius-card">
+      <div class="radius-demo" style="border-radius:8px;"></div>
+      <span class="var">--r-sm</span>
+      <div class="px">8 px</div>
+      <div class="desc">Inputs pequenos, ícones.</div>
+    </div>
+    <div class="radius-card">
+      <div class="radius-demo" style="border-radius:12px;"></div>
+      <span class="var">--r-md</span>
+      <div class="px">12 px</div>
+      <div class="desc">Botões, inputs, swatches.</div>
+    </div>
+    <div class="radius-card">
+      <div class="radius-demo" style="border-radius:16px;"></div>
+      <span class="var">--r-lg</span>
+      <div class="px">16 px</div>
+      <div class="desc">Cards de conteúdo.</div>
+    </div>
+    <div class="radius-card">
+      <div class="radius-demo" style="border-radius:20px;"></div>
+      <span class="var">--r-xl</span>
+      <div class="px">20 px</div>
+      <div class="desc">Cards principais, modais.</div>
+    </div>
+    <div class="radius-card">
+      <div class="radius-demo" style="border-radius:24px;"></div>
+      <span class="var">--r-2xl</span>
+      <div class="px">24 px</div>
+      <div class="desc">Hero cards, sheets.</div>
+    </div>
+    <div class="radius-card">
+      <div class="radius-demo" style="border-radius:100px;"></div>
+      <span class="var">--r-pill</span>
+      <div class="px">100 px</div>
+      <div class="desc">Pílulas, avatares, FAB.</div>
+    </div>
+    <div class="radius-card">
+      <div class="radius-demo" style="border-radius:36px;"></div>
+      <span class="var">--r-device</span>
+      <div class="px">36 px</div>
+      <div class="desc">Moldura device mobile.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SOMBRAS ============ -->
+<section class="block" id="sombras">
+  <div class="section-head">
+    <span class="eyebrow">06 · Elevation</span>
+    <h2>Sombras &amp; profundidade</h2>
+    <p>As sombras seguem a paleta Navy (tintadas em azul escuro) para integrar à identidade. Use a escala XS→LG para hierarquia neutra e <b>shadow-brand</b> para destacar CTAs ou botões primários flutuantes (FAB, banners).</p>
+  </div>
+
+  <div class="shadow-grid">
+    <div class="shadow-card xs">
+      <span class="var">--shadow-xs</span>
+      <div class="name">XS · Sutil</div>
+      <div class="val">0 1px 2px rgba(10,37,64,0.06)</div>
+    </div>
+    <div class="shadow-card sm">
+      <span class="var">--shadow-sm</span>
+      <div class="name">SM · Suave</div>
+      <div class="val">0 2px 6px rgba(10,37,64,0.06)</div>
+    </div>
+    <div class="shadow-card md">
+      <span class="var">--shadow-md</span>
+      <div class="name">MD · Card</div>
+      <div class="val">0 6px 16px rgba(10,37,64,0.08)</div>
+    </div>
+    <div class="shadow-card lg">
+      <span class="var">--shadow-lg</span>
+      <div class="name">LG · Modal</div>
+      <div class="val">0 20px 40px rgba(10,37,64,0.12)</div>
+    </div>
+    <div class="shadow-card brand" style="color:#fff; background: linear-gradient(135deg, var(--brand-500), var(--brand-700));">
+      <span class="var" style="background:rgba(255,255,255,0.20); color:#fff;">--shadow-brand</span>
+      <div class="name" style="color:#fff;">Brand · CTA</div>
+      <div class="val" style="color:rgba(255,255,255,0.85);">0 12px 28px rgba(37,99,235,0.30)</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GRID ============ -->
+<section class="block" id="grid">
+  <div class="section-head">
+    <span class="eyebrow">07 · Layout</span>
+    <h2>Grid &amp; viewport</h2>
+    <p>Todo o protótipo é desenhado em mobile-first com viewport fixo de <b>402 × 874</b> (referência iPhone 14 Pro). O container usa gutter de 24px nas laterais, com gap interno variável por contexto.</p>
+  </div>
+
+  <div class="grid-info">
+    <div class="grid-card">
+      <div class="label">Viewport</div>
+      <div class="val">402 × 874</div>
+      <div class="desc">Frame mobile padrão (iPhone-class).</div>
+    </div>
+    <div class="grid-card">
+      <div class="label">Container</div>
+      <div class="val">354 px</div>
+      <div class="desc">402 − (24 × 2) de gutter.</div>
+    </div>
+    <div class="grid-card">
+      <div class="label">Gutter</div>
+      <div class="val">24 px</div>
+      <div class="desc">Padding lateral padrão.</div>
+    </div>
+    <div class="grid-card">
+      <div class="label">Base grid</div>
+      <div class="val">4 pt</div>
+      <div class="desc">Todos os tokens são múltiplos de 4.</div>
+    </div>
+    <div class="grid-card">
+      <div class="label">Status bar</div>
+      <div class="val">44 px</div>
+      <div class="desc">Altura padrão iOS-class.</div>
+    </div>
+    <div class="grid-card">
+      <div class="label">Tab bar</div>
+      <div class="val">72 px</div>
+      <div class="desc">Bottom navigation com safe area.</div>
+    </div>
+    <div class="grid-card">
+      <div class="label">Touch target</div>
+      <div class="val">44 × 44</div>
+      <div class="desc">Mínimo para áreas de toque.</div>
+    </div>
+    <div class="grid-card">
+      <div class="label">Device frame</div>
+      <div class="val">36 px</div>
+      <div class="desc">Border radius da moldura mobile.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ICONOGRAFIA ============ -->
+<section class="block" id="iconografia">
+  <div class="section-head">
+    <span class="eyebrow">08 · Iconografia</span>
+    <h2>Estilo de ícones</h2>
+    <p>Sistema de ícones <b>line / outline</b>, com peso de traço 1.5 e cantos arredondados (linecap &amp; linejoin = round). Inspirado em <b>Lucide Icons</b>. Tamanhos padrão: 16, 20, 24 e 32 px.</p>
+  </div>
+
+  <div class="icon-info">
+    <div class="desc-side">
+      <h3>Especificações técnicas</h3>
+      <p>
+        <b>Stroke-width:</b> 1.5 px<br/>
+        <b>Linecap / linejoin:</b> round<br/>
+        <b>Tamanhos:</b> 16 · 20 · 24 · 32 px<br/>
+        <b>Cor padrão:</b> currentColor (herda do texto)<br/>
+        <b>Famílias sugeridas:</b> Lucide, Feather, Tabler<br/><br/>
+        <b>Touch target mínimo:</b> 44 × 44 px (mesmo para ícones de 16 px, com padding extra).
+      </p>
+    </div>
+    <div class="icon-grid">
+      <div class="icon-cell">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+        </svg>
+      </div>
+      <div class="icon-cell">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+          <circle cx="12" cy="10" r="3"/>
+        </svg>
+      </div>
+      <div class="icon-cell">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+          <circle cx="12" cy="7" r="4"/>
+        </svg>
+      </div>
+      <div class="icon-cell">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8z"/>
+        </svg>
+      </div>
+      <div class="icon-cell">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="5" width="20" height="14" rx="2"/>
+          <line x1="2" y1="10" x2="22" y2="10"/>
+        </svg>
+      </div>
+      <div class="icon-cell">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <polyline points="12 6 12 12 16 14"/>
+        </svg>
+      </div>
+      <div class="icon-cell">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="18" rx="2"/>
+          <line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/>
+          <line x1="3" y1="10" x2="21" y2="10"/>
+        </svg>
+      </div>
+      <div class="icon-cell">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <b>VEXO — Design System v1.0</b><br/>
+  Confiança em Movimento · Marketplace de Frete sob Demanda<br/>
+  Disciplina: Interface e Jornada do Usuário · Universidade Positivo · 2026<br/>
+  <span style="opacity:0.6;">Lucas Markovicz · Rafael Gustavo · Felipe Antonelli · Ricardo Medeiros · Daniel Ribeiro · Rafael Leonardo</span>
+</footer>
+
+</body>
+</html>

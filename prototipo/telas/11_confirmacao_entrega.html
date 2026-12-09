@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>VEXO — Confirmação de Entrega</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --brand-500:#2563EB; --brand-600:#1D4ED8; --brand-700:#1E40AF;
+  --brand-100:#DBEAFE; --brand-50:#EFF6FF;
+  --navy-900:#0A2540; --navy-800:#0F2A4F; --navy-700:#1E3A8A;
+  --white:#FFFFFF; --slate-50:#F8FAFC; --slate-100:#F1F5F9;
+  --slate-200:#E2E8F0; --slate-300:#CBD5E1; --slate-400:#94A3B8;
+  --slate-500:#64748B; --slate-700:#334155;
+  --success:#16A34A; --warning:#F59E0B; --danger:#DC2626;
+  --surface:var(--white); --text:var(--navy-900);
+  --border:var(--slate-200);
+  --shadow-xs:0 1px 2px rgba(10,37,64,0.06);
+  --shadow-brand:0 12px 28px rgba(37,99,235,0.30);
+  --r-md:12px; --r-lg:16px;
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+html, body {
+  background:#E2E8F0;
+  font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  min-height:100vh; display:flex; align-items:flex-start;
+  justify-content:center; padding:24px;
+  color:var(--text); -webkit-font-smoothing:antialiased;
+}
+.device {
+  width:402px; background:var(--surface);
+  border-radius:36px; position:relative;
+  box-shadow:0 30px 60px rgba(10,37,64,0.25), 0 0 0 8px #0A2540;
+  display:flex; flex-direction:column;
+}
+.status-bar {
+  height:44px; flex-shrink:0; padding:0 24px;
+  display:flex; align-items:center; justify-content:space-between;
+  font-size:14px; font-weight:600; color:var(--navy-900);
+  background:var(--surface); z-index:5;
+}
+.status-bar .icons { display:flex; gap:6px; align-items:center; }
+.home-indicator { height:24px; flex-shrink:0; display:flex; justify-content:center; align-items:center; background:var(--surface); z-index:5; }
+.home-indicator span { width:134px; height:5px; background:#0A2540; border-radius:3px; }
+.top-bar {
+  flex-shrink:0; height:56px; padding:0 16px;
+  display:flex; align-items:center; gap:12px;
+  background:var(--surface); border-bottom:1px solid var(--border);
+}
+.top-bar .icon-btn {
+  width:40px; height:40px; border-radius:12px; border:0;
+  background:var(--slate-100); color:var(--navy-900);
+  display:flex; align-items:center; justify-content:center;
+  cursor:pointer; flex-shrink:0;
+}
+.top-bar h2 { font-size:16px; font-weight:700; color:var(--navy-900); flex:1; letter-spacing:-0.2px; }
+.btn-primary {
+  width:100%; height:52px; border:0; border-radius:14px;
+  background:linear-gradient(135deg, var(--brand-500) 0%, var(--brand-700) 100%);
+  color:#fff; font-family:inherit; font-weight:700; font-size:15px;
+  letter-spacing:0.3px; cursor:pointer; box-shadow:var(--shadow-brand);
+  display:flex; align-items:center; justify-content:center; gap:8px;
+}
+.btn-secondary {
+  width:100%; height:48px; border:1.5px solid var(--brand-500);
+  border-radius:14px; background:var(--brand-50); color:var(--brand-500);
+  font-family:inherit; font-weight:700; font-size:14px; cursor:pointer;
+  display:flex; align-items:center; justify-content:center; gap:8px;
+}
+.chip {
+  display:inline-flex; align-items:center; gap:6px;
+  height:28px; padding:0 12px; border-radius:14px;
+  background:var(--brand-50); color:var(--brand-500);
+  font-size:12px; font-weight:600; border:1px solid var(--brand-100);
+}
+.chip.success { background:#DCFCE7; color:#166534; border-color:#BBF7D0; }
+.screen { background:var(--surface); }
+.section-title {
+  font-size:13px; font-weight:700; color:var(--navy-900);
+  text-transform:uppercase; letter-spacing:0.6px; margin:18px 24px 10px;
+}
+.section-title.no-margin { margin:0 0 10px; }
+</style>
+<style>
+  .content { padding: 14px 16px 16px; }
+
+  /* Hero card */
+  .hero-card {
+    background: linear-gradient(135deg, #2563EB 0%, #1E40AF 100%);
+    color: #fff;
+    border-radius: var(--r-lg);
+    padding: 18px;
+    text-align: center;
+    box-shadow: var(--shadow-brand);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-card::after {
+    content: ""; position: absolute;
+    width: 200px; height: 200px;
+    right: -70px; top: -70px;
+    background: radial-gradient(closest-side, rgba(255,255,255,0.18), transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-card .ic {
+    width: 60px; height: 60px;
+    margin: 0 auto 10px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.18);
+    border: 2px solid rgba(255,255,255,0.30);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; z-index: 2;
+  }
+  .hero-card .t {
+    font-size: 18px; font-weight: 800;
+    letter-spacing: -0.3px;
+    position: relative; z-index: 2;
+  }
+  .hero-card .s {
+    font-size: 12px; color: #BFDBFE;
+    margin-top: 4px;
+    position: relative; z-index: 2;
+  }
+
+  /* Items checklist */
+  .items {
+    margin-top: 18px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    padding: 14px;
+  }
+  .items .head {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 10px;
+  }
+  .items .head .t {
+    font-size: 13px; font-weight: 700; color: var(--navy-900);
+  }
+  .item-row {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 0;
+    border-top: 1px solid var(--border);
+  }
+  .item-row:first-of-type { border-top: 0; padding-top: 4px; }
+  .item-row .checkbox {
+    width: 22px; height: 22px;
+    border-radius: 6px;
+    border: 2px solid var(--slate-300);
+    background: #fff;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .item-row.checked .checkbox {
+    background: var(--brand-500);
+    border-color: var(--brand-500);
+    color: #fff;
+  }
+  .item-row .name {
+    flex: 1;
+    font-size: 13px; font-weight: 600; color: var(--navy-900);
+  }
+  .item-row.checked .name {
+    color: var(--slate-500);
+  }
+  .item-row .qty {
+    font-size: 11px; color: var(--slate-500);
+    background: var(--slate-100); padding: 3px 8px;
+    border-radius: 6px; font-weight: 600;
+  }
+
+  /* Photo upload */
+  .photos {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .photo {
+    aspect-ratio: 1/1;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #DBEAFE, #93C5FD);
+    overflow: hidden;
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .photo svg { color: #1E40AF; opacity: 0.7; }
+  .photo.add {
+    background: var(--brand-50);
+    border: 1.5px dashed var(--brand-500);
+    color: var(--brand-500);
+    cursor: pointer;
+  }
+
+  /* Signature */
+  .sig-card {
+    margin-top: 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    padding: 14px;
+  }
+  .sig-area {
+    margin-top: 10px;
+    height: 110px;
+    border-radius: 10px;
+    background: var(--slate-50);
+    border: 1.5px dashed var(--brand-500);
+    position: relative;
+    overflow: hidden;
+  }
+  .sig-area svg.signature {
+    position: absolute;
+    inset: 0;
+    width: 100%; height: 100%;
+  }
+  .sig-area .lbl {
+    position: absolute;
+    bottom: 8px; left: 12px;
+    font-size: 10.5px; color: var(--slate-400);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+  }
+
+  .footer {
+    flex-shrink: 0;
+    padding: 12px 16px 16px;
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+    display: flex; gap: 10px;
+  }
+</style>
+</head>
+<body>
+  <div class="device" role="img" aria-label="VEXO — Confirmação de Entrega">
+
+    <div class="status-bar">
+      <span>9:41</span>
+      <div class="icons">
+        <svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="#0A2540"/><rect x="5" y="5" width="3" height="7" rx="1" fill="#0A2540"/><rect x="10" y="2" width="3" height="10" rx="1" fill="#0A2540"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#0A2540"/></svg>
+        <svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 11.5a1.2 1.2 0 100-2.4 1.2 1.2 0 000 2.4zM2.4 5.6a8 8 0 0111.2 0l-1.4 1.4a6 6 0 00-8.4 0L2.4 5.6zM5.2 8.4a4 4 0 015.6 0L9.4 9.8a2 2 0 00-2.8 0L5.2 8.4zM0 2.8a12 12 0 0116 0l-1.4 1.4a10 10 0 00-13.2 0L0 2.8z" fill="#0A2540"/></svg>
+        <svg width="26" height="12" viewBox="0 0 26 12"><rect x="0.5" y="0.5" width="22" height="11" rx="2.5" stroke="#0A2540"/><rect x="2" y="2" width="17" height="8" rx="1" fill="#0A2540"/><rect x="23.5" y="4" width="2" height="4" rx="1" fill="#0A2540"/></svg>
+      </div>
+    </div>
+
+    <div class="top-bar">
+      <button class="icon-btn" aria-label="Voltar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+        </svg>
+      </button>
+      <h2>Confirmação de entrega</h2>
+    </div>
+
+    <div class="screen">
+      <div class="content">
+
+        <!-- Hero -->
+        <div class="hero-card">
+          <div class="ic">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 16V8a2 2 0 00-1-1.7l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.7l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/>
+              <polyline points="3.27 6.96 12 12 20.73 6.96"/>
+              <line x1="12" y1="22" x2="12" y2="12"/>
+            </svg>
+          </div>
+          <div class="t">Carga entregue!</div>
+          <div class="s">Verifique os itens antes de finalizar</div>
+        </div>
+
+        <!-- Itens -->
+        <div class="items">
+          <div class="head">
+            <div class="t">Itens transportados</div>
+            <span class="chip success">3 de 4 ok</span>
+          </div>
+
+          <div class="item-row checked">
+            <div class="checkbox">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div class="name">Sofá 3 lugares</div>
+            <span class="qty">1 un.</span>
+          </div>
+
+          <div class="item-row checked">
+            <div class="checkbox">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div class="name">Mesa de jantar</div>
+            <span class="qty">1 un.</span>
+          </div>
+
+          <div class="item-row checked">
+            <div class="checkbox">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div class="name">Cadeiras</div>
+            <span class="qty">4 un.</span>
+          </div>
+
+          <div class="item-row">
+            <div class="checkbox"></div>
+            <div class="name">Caixa de utensílios</div>
+            <span class="qty">1 un.</span>
+          </div>
+        </div>
+
+        <!-- Fotos -->
+        <div class="section-title no-margin" style="margin-top:18px;">Fotos da entrega</div>
+        <div class="photos">
+          <div class="photo">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2"/>
+              <circle cx="8.5" cy="8.5" r="1.5"/>
+              <polyline points="21 15 16 10 5 21"/>
+            </svg>
+          </div>
+          <div class="photo">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2"/>
+              <circle cx="8.5" cy="8.5" r="1.5"/>
+              <polyline points="21 15 16 10 5 21"/>
+            </svg>
+          </div>
+          <div class="photo">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2"/>
+              <circle cx="8.5" cy="8.5" r="1.5"/>
+              <polyline points="21 15 16 10 5 21"/>
+            </svg>
+          </div>
+          <button class="photo add" aria-label="Adicionar foto">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19"/>
+              <line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Signature -->
+        <div class="sig-card">
+          <div style="display:flex; justify-content: space-between; align-items: center;">
+            <div style="font-size:13px; font-weight:700; color: var(--navy-900);">Assinatura digital</div>
+            <button style="background:transparent; border:0; color: var(--brand-500); font-weight:600; font-size:12px; cursor:pointer;">Limpar</button>
+          </div>
+          <div class="sig-area">
+            <svg class="signature" viewBox="0 0 360 110" preserveAspectRatio="none">
+              <path
+                d="M30 70 Q 50 20 80 60 T 130 50 Q 145 70 165 35 Q 180 20 210 55 T 270 50 Q 290 30 310 60"
+                stroke="#0A2540"
+                stroke-width="2.5"
+                fill="none"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <div class="lbl">Ricardo M. Marcato — 09:58</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="footer">
+      <button class="btn-secondary" style="flex: 0 0 40%;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
+          <line x1="12" y1="9" x2="12" y2="13"/>
+          <line x1="12" y1="17" x2="12.01" y2="17"/>
+        </svg>
+        Reportar
+      </button>
+      <button class="btn-primary" style="flex: 1;">
+        Confirmar entrega
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="home-indicator"><span></span></div>
+  </div>
+<script src="nav.js?v=1"></script>
+</body>
+</html>

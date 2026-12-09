@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>VEXO — Login</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+  /* =========================================================
+     VEXO — Design Tokens (UI)
+     Paleta: Azul + Branco + Azul Escuro (sem laranja)
+     Tipografia: Inter (400/500/600/700/800/900)
+     Grid: 4pt base, container 24px gutter, mobile 402x874
+     ========================================================= */
+  :root {
+    /* Brand */
+    --brand-500: #2563EB;     /* primária */
+    --brand-600: #1D4ED8;
+    --brand-700: #1E40AF;
+    --brand-100: #DBEAFE;     /* tint */
+    --brand-50:  #EFF6FF;
+
+    /* Navy / dark */
+    --navy-900: #0A2540;      /* secundária / texto títulos */
+    --navy-800: #0F2A4F;
+    --navy-700: #1E3A8A;
+
+    /* Neutros */
+    --white:    #FFFFFF;
+    --slate-50: #F8FAFC;
+    --slate-100:#F1F5F9;
+    --slate-200:#E2E8F0;
+    --slate-300:#CBD5E1;
+    --slate-400:#94A3B8;
+    --slate-500:#64748B;
+    --slate-700:#334155;
+    --slate-900:#0F172A;
+
+    /* Semânticos */
+    --bg:           var(--slate-50);
+    --surface:      var(--white);
+    --text:         var(--navy-900);
+    --text-muted:   var(--slate-500);
+    --border:       var(--slate-200);
+
+    /* Sombras */
+    --shadow-xs: 0 1px 2px rgba(10, 37, 64, 0.06);
+    --shadow-sm: 0 2px 6px rgba(10, 37, 64, 0.06);
+    --shadow-md: 0 6px 16px rgba(10, 37, 64, 0.08);
+    --shadow-brand: 0 12px 28px rgba(37, 99, 235, 0.30);
+
+    /* Raio */
+    --r-sm: 8px;
+    --r-md: 12px;
+    --r-lg: 16px;
+    --r-xl: 20px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    background: #E2E8F0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 24px;
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ======= Device frame (largura 402, altura auto) ======= */
+  .device {
+    width: 402px;
+    background: var(--surface);
+    border-radius: 36px;
+    position: relative;
+    box-shadow:
+      0 30px 60px rgba(10, 37, 64, 0.25),
+      0 0 0 8px #0A2540;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ======= Status bar ======= */
+  .status-bar {
+    height: 44px;
+    flex-shrink: 0;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--navy-900);
+    background: var(--surface);
+  }
+  .status-bar .icons { display: flex; gap: 6px; align-items: center; }
+
+  /* ======= Hero header com brand ======= */
+  .hero {
+    flex-shrink: 0;
+    background:
+      radial-gradient(120% 90% at 0% 0%, #1E3A8A 0%, transparent 55%),
+      linear-gradient(160deg, #0A2540 0%, #1E3A8A 60%, #2563EB 130%);
+    color: #fff;
+    padding: 28px 24px 38px;
+    border-radius: 0 0 28px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    /* glow circle decorativo */
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    right: -70px;
+    top: -70px;
+    background: radial-gradient(closest-side, rgba(37,99,235,0.55), transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .logo-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    margin-top: 20px;
+  }
+  .logo {
+    font-family: 'Inter', sans-serif;
+    font-weight: 900;
+    font-size: 56px;
+    letter-spacing: 8px;
+    color: #fff;
+    line-height: 1;
+    position: relative;
+    text-shadow: 0 4px 14px rgba(0,0,0,0.18);
+  }
+  .logo .dot { color: #60A5FA; }   /* leve destaque azul claro */
+  .logo-tagline {
+    font-size: 11px;
+    color: #BFDBFE;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  /* ======= Content card (sobreposto ao hero) ======= */
+  .screen {
+    padding: 22px 24px 16px;
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    margin-top: -22px;
+    border-radius: 28px 28px 0 0;
+    position: relative;
+    z-index: 2;
+  }
+
+  .welcome { margin-top: 4px; text-align: left; }
+  .welcome h1 {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--navy-900);
+    margin-bottom: 4px;
+    letter-spacing: -0.3px;
+  }
+  .welcome p {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  /* ======= Segmented control: Embarcador / Motorista ======= */
+  .segmented {
+    margin-top: 18px;
+    background: var(--slate-100);
+    border-radius: var(--r-md);
+    padding: 4px;
+    display: flex;
+    height: 44px;
+  }
+  .segmented button {
+    flex: 1;
+    border: 0;
+    background: transparent;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--slate-500);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.2s ease;
+  }
+  .segmented button.active {
+    background: var(--surface);
+    color: var(--brand-500);
+    box-shadow: var(--shadow-xs);
+  }
+
+  /* ======= Inputs ======= */
+  .field { margin-top: 14px; }
+  .field label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--slate-500);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-bottom: 6px;
+    display: block;
+  }
+  .input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: var(--slate-50);
+    border: 1.5px solid var(--slate-200);
+    border-radius: var(--r-md);
+    height: 50px;
+    padding: 0 14px;
+    transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  }
+  .input-wrap:focus-within {
+    border-color: var(--brand-500);
+    background: var(--white);
+    box-shadow: 0 0 0 4px rgba(37,99,235,0.12);
+  }
+  .input-wrap svg.icon-leading {
+    flex-shrink: 0;
+    color: var(--slate-400);
+    margin-right: 10px;
+  }
+  .input-wrap input {
+    border: 0;
+    background: transparent;
+    flex: 1;
+    height: 100%;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--navy-900);
+    outline: none;
+  }
+  .input-wrap input::placeholder { color: var(--slate-400); font-weight: 400; }
+  .toggle-eye {
+    background: transparent;
+    border: 0;
+    color: var(--slate-400);
+    cursor: pointer;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+  }
+
+  .field-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 12px;
+  }
+  .remember {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    color: var(--slate-700);
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .remember input[type="checkbox"] {
+    accent-color: var(--brand-500);
+    width: 16px;
+    height: 16px;
+  }
+  .forgot {
+    font-size: 12.5px;
+    color: var(--brand-500);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  /* ======= Botão primário ======= */
+  .btn-primary {
+    margin-top: 20px;
+    width: 100%;
+    height: 52px;
+    border: 0;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--brand-500) 0%, var(--brand-700) 100%);
+    color: #fff;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    box-shadow: var(--shadow-brand);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: transform 0.1s ease, box-shadow 0.2s ease;
+  }
+  .btn-primary:hover { box-shadow: 0 14px 32px rgba(37,99,235,0.42); }
+  .btn-primary:active { transform: translateY(1px); }
+
+  /* ======= Divider ======= */
+  .divider {
+    margin-top: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--slate-400);
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+  .divider::before,
+  .divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--slate-200);
+  }
+
+  /* ======= Login social ======= */
+  .social {
+    margin-top: 12px;
+    display: flex;
+    gap: 10px;
+  }
+  .social button {
+    flex: 1;
+    height: 46px;
+    border: 1.5px solid var(--slate-200);
+    background: var(--surface);
+    border-radius: var(--r-md);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--navy-900);
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+  .social button:hover {
+    border-color: var(--brand-500);
+    background: var(--brand-50);
+  }
+
+  /* ======= Footer signup ======= */
+  .signup {
+    margin-top: auto;
+    text-align: center;
+    font-size: 13px;
+    color: var(--slate-500);
+    padding-top: 12px;
+  }
+  .signup a {
+    color: var(--brand-500);
+    font-weight: 700;
+    text-decoration: none;
+    margin-left: 4px;
+  }
+
+  /* ======= Home indicator ======= */
+  .home-indicator {
+    height: 24px;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--surface);
+  }
+  .home-indicator span {
+    width: 134px;
+    height: 5px;
+    background: #0A2540;
+    border-radius: 3px;
+  }
+</style>
+</head>
+<body>
+  <div class="device" role="img" aria-label="VEXO — Tela de login (alta fidelidade)">
+
+    <!-- ===== Status bar ===== -->
+    <div class="status-bar">
+      <span>9:41</span>
+      <div class="icons">
+        <svg width="18" height="12" viewBox="0 0 18 12" fill="none" aria-hidden="true">
+          <rect x="0" y="8" width="3" height="4" rx="1" fill="#0A2540"/>
+          <rect x="5" y="5" width="3" height="7" rx="1" fill="#0A2540"/>
+          <rect x="10" y="2" width="3" height="10" rx="1" fill="#0A2540"/>
+          <rect x="15" y="0" width="3" height="12" rx="1" fill="#0A2540"/>
+        </svg>
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="none" aria-hidden="true">
+          <path d="M8 11.5a1.2 1.2 0 100-2.4 1.2 1.2 0 000 2.4zM2.4 5.6a8 8 0 0111.2 0l-1.4 1.4a6 6 0 00-8.4 0L2.4 5.6zM5.2 8.4a4 4 0 015.6 0L9.4 9.8a2 2 0 00-2.8 0L5.2 8.4zM0 2.8a12 12 0 0116 0l-1.4 1.4a10 10 0 00-13.2 0L0 2.8z" fill="#0A2540"/>
+        </svg>
+        <svg width="26" height="12" viewBox="0 0 26 12" fill="none" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="22" height="11" rx="2.5" stroke="#0A2540"/>
+          <rect x="2" y="2" width="17" height="8" rx="1" fill="#0A2540"/>
+          <rect x="23.5" y="4" width="2" height="4" rx="1" fill="#0A2540"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- ===== Hero (logo + brand) ===== -->
+    <div class="hero">
+      <div class="logo-wrap">
+        <div class="logo">VEX<span class="dot">O</span></div>
+        <div class="logo-tagline">Frete sob demanda</div>
+      </div>
+    </div>
+
+    <!-- ===== Conteúdo ===== -->
+    <div class="screen">
+
+      <div class="welcome">
+        <h1>Olá novamente</h1>
+        <p>Acesse sua conta para gerenciar seus fretes</p>
+      </div>
+
+      <!-- Embarcador / Motorista -->
+      <div class="segmented" role="tablist" aria-label="Tipo de perfil">
+        <button class="active" role="tab" aria-selected="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+            <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+            <line x1="12" y1="22.08" x2="12" y2="12"/>
+          </svg>
+          Embarcador
+        </button>
+        <button role="tab" aria-selected="false">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M1 17h2l1-3h12l1 3h2v-6.25a2 2 0 0 0-.59-1.41L16 6h-5"/>
+            <path d="M11 17V6H3v11"/>
+            <circle cx="6" cy="18" r="2"/>
+            <circle cx="17" cy="18" r="2"/>
+          </svg>
+          Motorista
+        </button>
+      </div>
+
+      <!-- E-mail -->
+      <div class="field">
+        <label for="email">E-mail</label>
+        <div class="input-wrap">
+          <svg class="icon-leading" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+            <polyline points="22,6 12,13 2,6"/>
+          </svg>
+          <input id="email" type="email" placeholder="seu@email.com" value="ricardo@vexo.com.br" />
+        </div>
+      </div>
+
+      <!-- Senha -->
+      <div class="field">
+        <label for="senha">Senha</label>
+        <div class="input-wrap">
+          <svg class="icon-leading" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+          <input id="senha" type="password" placeholder="Sua senha" value="••••••••" />
+          <button class="toggle-eye" aria-label="Mostrar senha">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Lembrar / Esqueci -->
+      <div class="field-row">
+        <label class="remember">
+          <input type="checkbox" checked />
+          Lembrar de mim
+        </label>
+        <a href="#" class="forgot">Esqueci a senha</a>
+      </div>
+
+      <!-- Botão Entrar -->
+      <button class="btn-primary">
+        Entrar
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="5" y1="12" x2="19" y2="12"/>
+          <polyline points="12 5 19 12 12 19"/>
+        </svg>
+      </button>
+
+      <!-- Divider -->
+      <div class="divider">ou continue com</div>
+
+      <!-- Social -->
+      <div class="social">
+        <button aria-label="Entrar com Google">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+            <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+            <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/>
+            <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+          </svg>
+          Google
+        </button>
+        <button aria-label="Entrar com Apple">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#0A2540" aria-hidden="true">
+            <path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/>
+          </svg>
+          Apple
+        </button>
+      </div>
+
+      <!-- Sign up -->
+      <div class="signup">
+        Ainda não tem conta?<a href="#">Cadastre-se</a>
+      </div>
+
+    </div>
+
+    <!-- Home indicator -->
+    <div class="home-indicator"><span></span></div>
+
+  </div>
+<script src="nav.js?v=1"></script>
+</body>
+</html>

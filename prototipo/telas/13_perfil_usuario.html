@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>VEXO — Perfil do Usuário</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --brand-500:#2563EB; --brand-600:#1D4ED8; --brand-700:#1E40AF;
+  --brand-100:#DBEAFE; --brand-50:#EFF6FF;
+  --navy-900:#0A2540; --navy-800:#0F2A4F; --navy-700:#1E3A8A;
+  --white:#FFFFFF; --slate-50:#F8FAFC; --slate-100:#F1F5F9;
+  --slate-200:#E2E8F0; --slate-300:#CBD5E1; --slate-400:#94A3B8;
+  --slate-500:#64748B; --slate-700:#334155; --slate-900:#0F172A;
+  --success:#16A34A; --warning:#F59E0B; --danger:#DC2626;
+  --bg:var(--slate-50); --surface:var(--white); --text:var(--navy-900);
+  --text-muted:var(--slate-500); --border:var(--slate-200);
+  --shadow-xs:0 1px 2px rgba(10,37,64,0.06);
+  --shadow-sm:0 2px 6px rgba(10,37,64,0.06);
+  --shadow-md:0 6px 16px rgba(10,37,64,0.08);
+  --shadow-lg:0 16px 32px rgba(10,37,64,0.12);
+  --shadow-brand:0 12px 28px rgba(37,99,235,0.30);
+  --r-sm:8px; --r-md:12px; --r-lg:16px; --r-xl:20px; --r-2xl:24px;
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+html, body {
+  background:#E2E8F0;
+  font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  min-height:100vh; display:flex; align-items:flex-start;
+  justify-content:center; padding:24px;
+  color:var(--text); -webkit-font-smoothing:antialiased;
+}
+.device {
+  width:402px; background:var(--surface);
+  border-radius:36px; position:relative;
+  box-shadow:0 30px 60px rgba(10,37,64,0.25), 0 0 0 8px #0A2540;
+  display:flex; flex-direction:column;
+}
+.status-bar {
+  height:44px; flex-shrink:0; padding:0 24px;
+  display:flex; align-items:center; justify-content:space-between;
+  font-size:14px; font-weight:600; color:var(--navy-900);
+  background:var(--surface); z-index:5;
+}
+.status-bar.dark { color:#fff; background:transparent; }
+.status-bar .icons { display:flex; gap:6px; align-items:center; }
+.home-indicator { height:24px; flex-shrink:0; display:flex; justify-content:center; align-items:center; background:var(--surface); z-index:5; }
+.home-indicator span { width:134px; height:5px; background:#0A2540; border-radius:3px; }
+.icon-circle {
+  width:40px; height:40px; border-radius:50%;
+  background:rgba(255,255,255,0.10);
+  border:1px solid rgba(255,255,255,0.18);
+  display:flex; align-items:center; justify-content:center;
+  color:#fff; cursor:pointer;
+}
+.btn-primary {
+  width:100%; height:52px; border:0; border-radius:14px;
+  background:linear-gradient(135deg, var(--brand-500) 0%, var(--brand-700) 100%);
+  color:#fff; font-family:inherit; font-weight:700; font-size:15px;
+  letter-spacing:0.3px; cursor:pointer; box-shadow:var(--shadow-brand);
+  display:flex; align-items:center; justify-content:center; gap:8px;
+}
+.btn-secondary {
+  width:100%; height:48px; border:1.5px solid var(--brand-500);
+  border-radius:14px; background:var(--brand-50); color:var(--brand-500);
+  font-family:inherit; font-weight:700; font-size:14px; cursor:pointer;
+  display:flex; align-items:center; justify-content:center; gap:8px;
+}
+.card { background:var(--white); border:1px solid var(--border); border-radius:var(--r-lg); box-shadow:var(--shadow-sm); }
+.card-pad { padding:16px; }
+.chip {
+  display:inline-flex; align-items:center; gap:6px;
+  height:28px; padding:0 12px; border-radius:14px;
+  background:var(--brand-50); color:var(--brand-500);
+  font-size:12px; font-weight:600; border:1px solid var(--brand-100);
+}
+.chip.success { background:#DCFCE7; color:#166534; border-color:#BBF7D0; }
+.stars { display:inline-flex; align-items:center; gap:2px; color:#F59E0B; }
+.stars svg { width:14px; height:14px; }
+.stars .num { color:var(--navy-900); font-size:12px; font-weight:700; margin-left:4px; }
+.tab-bar {
+  flex-shrink:0; height:76px; background:var(--surface);
+  border-top:1px solid var(--border); display:flex; padding:6px 12px;
+}
+.tab-bar .tab {
+  flex:1; border:0; background:transparent;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:4px; font-family:inherit; font-size:10px; font-weight:600;
+  color:var(--slate-400); cursor:pointer; border-radius:12px;
+}
+.tab-bar .tab.active { color:var(--brand-500); }
+.tab-bar .tab svg { width:22px; height:22px; }
+.screen { background:var(--surface); }
+</style>
+<style>
+  .profile-hero {
+    flex-shrink: 0;
+    background: linear-gradient(160deg, #0A2540 0%, #1E3A8A 65%, #2563EB 130%);
+    color: #fff;
+    padding: 14px 20px 22px;
+    position: relative;
+    overflow: hidden;
+  }
+  .profile-hero::after {
+    content: "";
+    position: absolute;
+    width: 220px; height: 220px;
+    right: -80px; top: -80px;
+    background: radial-gradient(closest-side, rgba(96,165,250,0.4), transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .ph-topbar {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 14px;
+    position: relative; z-index: 2;
+  }
+  .ph-title { font-size: 18px; font-weight: 800; letter-spacing: -0.3px; }
+  .ph-row {
+    display: flex; align-items: center; gap: 14px;
+    position: relative; z-index: 2;
+  }
+  .ph-avatar {
+    width: 76px; height: 76px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #93C5FD, #1E3A8A);
+    color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 26px;
+    border: 3px solid rgba(255,255,255,0.3);
+    flex-shrink: 0;
+    position: relative;
+  }
+  .ph-avatar .edit {
+    position: absolute;
+    bottom: -2px; right: -2px;
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: var(--brand-500);
+    color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    border: 2px solid #fff;
+    cursor: pointer;
+  }
+  .ph-info { flex: 1; }
+  .ph-info .name {
+    font-size: 20px; font-weight: 800;
+    letter-spacing: -0.3px;
+  }
+  .ph-info .email {
+    font-size: 12px;
+    color: #BFDBFE;
+    margin-top: 3px;
+    font-weight: 500;
+  }
+  .ph-info .badge-row {
+    display: flex; gap: 6px; margin-top: 8px;
+  }
+  .ph-info .vbadge {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 10.5px; font-weight: 700;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.25);
+    padding: 3px 8px; border-radius: 12px;
+    color: #fff;
+  }
+  .ph-info .vbadge.gold {
+    background: rgba(252,211,77,0.20);
+    border-color: rgba(252,211,77,0.50);
+    color: #FCD34D;
+  }
+
+  /* Stats row */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 16px;
+    position: relative; z-index: 2;
+  }
+  .stat-item {
+    background: rgba(255,255,255,0.10);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 12px;
+    padding: 10px;
+    text-align: center;
+    backdrop-filter: blur(6px);
+  }
+  .stat-item .v {
+    font-size: 18px; font-weight: 800; color: #fff;
+    letter-spacing: -0.4px;
+  }
+  .stat-item .l {
+    font-size: 10px;
+    color: #BFDBFE;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+    margin-top: 2px;
+  }
+
+  .content { padding: 16px 16px 18px; }
+
+  /* Section heading */
+  .section-title {
+    font-size: 11px;
+    text-transform: uppercase;
+    color: var(--slate-500);
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    margin: 6px 4px 8px;
+  }
+
+  /* Menu cards */
+  .menu-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow-xs);
+  }
+  .menu-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 13px 14px;
+    border-bottom: 1px solid var(--slate-100);
+    cursor: pointer;
+  }
+  .menu-item:last-child { border-bottom: 0; }
+  .menu-item .ic {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    background: var(--brand-50);
+    color: var(--brand-500);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .menu-item .ic.warning { background: #FEF3C7; color: #B45309; }
+  .menu-item .ic.danger  { background: #FEE2E2; color: var(--danger); }
+  .menu-item .ic.success { background: #DCFCE7; color: #166534; }
+  .menu-item .ic.neutral { background: var(--slate-100); color: var(--slate-700); }
+  .menu-item .body { flex: 1; }
+  .menu-item .body .t {
+    font-size: 13.5px; font-weight: 700; color: var(--navy-900);
+    line-height: 1.2;
+  }
+  .menu-item .body .sub {
+    font-size: 11.5px; color: var(--slate-500);
+    margin-top: 2px;
+  }
+  .menu-item .chev {
+    color: var(--slate-400);
+    flex-shrink: 0;
+  }
+  .menu-item .right-tag {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--slate-500);
+    background: var(--slate-100);
+    padding: 3px 8px;
+    border-radius: 10px;
+    margin-right: 4px;
+  }
+  .menu-item .right-tag.success { background: #DCFCE7; color: #166534; }
+
+  /* Sair button */
+  .logout-btn {
+    width: 100%;
+    height: 48px;
+    background: #FEF2F2;
+    border: 1.5px solid #FECACA;
+    color: var(--danger);
+    border-radius: 14px;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 14px;
+    display: flex; align-items: center; justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    margin-top: 4px;
+  }
+
+  .app-version {
+    text-align: center;
+    font-size: 10.5px;
+    color: var(--slate-400);
+    margin-top: 12px;
+    font-weight: 500;
+  }
+</style>
+</head>
+<body>
+  <div class="device" role="img" aria-label="VEXO — Perfil do Usuário">
+
+    <div class="status-bar dark" style="background: #0A2540; color: #fff;">
+      <span>9:41</span>
+      <div class="icons">
+        <svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="#fff"/><rect x="5" y="5" width="3" height="7" rx="1" fill="#fff"/><rect x="10" y="2" width="3" height="10" rx="1" fill="#fff"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#fff"/></svg>
+        <svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 11.5a1.2 1.2 0 100-2.4 1.2 1.2 0 000 2.4zM2.4 5.6a8 8 0 0111.2 0l-1.4 1.4a6 6 0 00-8.4 0L2.4 5.6zM5.2 8.4a4 4 0 015.6 0L9.4 9.8a2 2 0 00-2.8 0L5.2 8.4zM0 2.8a12 12 0 0116 0l-1.4 1.4a10 10 0 00-13.2 0L0 2.8z" fill="#fff"/></svg>
+        <svg width="26" height="12" viewBox="0 0 26 12"><rect x="0.5" y="0.5" width="22" height="11" rx="2.5" stroke="#fff"/><rect x="2" y="2" width="17" height="8" rx="1" fill="#fff"/><rect x="23.5" y="4" width="2" height="4" rx="1" fill="#fff"/></svg>
+      </div>
+    </div>
+
+    <!-- Hero / Profile header -->
+    <div class="profile-hero">
+      <div class="ph-topbar">
+        <div class="ph-title">Meu perfil</div>
+        <button class="icon-circle" aria-label="Configurações">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09a1.65 1.65 0 00-1-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09a1.65 1.65 0 001.51-1 1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="ph-row">
+        <div class="ph-avatar">
+          RM
+          <div class="edit" aria-label="Trocar foto">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/>
+              <circle cx="12" cy="13" r="4"/>
+            </svg>
+          </div>
+        </div>
+        <div class="ph-info">
+          <div class="name">Ricardo Medeiros</div>
+          <div class="email">ricardo.medeiros@gmail.com</div>
+          <div class="badge-row">
+            <span class="vbadge">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+              Verificado
+            </span>
+            <span class="vbadge gold">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="#FCD34D" stroke="#FCD34D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+              </svg>
+              4.9
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat-item">
+          <div class="v">28</div>
+          <div class="l">Fretes</div>
+        </div>
+        <div class="stat-item">
+          <div class="v">R$ 2,8K</div>
+          <div class="l">Investido</div>
+        </div>
+        <div class="stat-item">
+          <div class="v">8 mês</div>
+          <div class="l">Na VEXO</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="screen">
+      <div class="content">
+
+        <!-- Conta -->
+        <div class="section-title">Conta</div>
+        <div class="menu-card">
+
+          <div class="menu-item">
+            <div class="ic">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+              </svg>
+            </div>
+            <div class="body">
+              <div class="t">Dados pessoais</div>
+              <div class="sub">Nome, CPF, telefone, endereço</div>
+            </div>
+            <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </div>
+
+          <div class="menu-item">
+            <div class="ic success">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="5" width="20" height="14" rx="2"/>
+                <line x1="2" y1="10" x2="22" y2="10"/>
+              </svg>
+            </div>
+            <div class="body">
+              <div class="t">Métodos de pagamento</div>
+              <div class="sub">2 cartões, Pix favorito</div>
+            </div>
+            <span class="right-tag">2</span>
+            <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </div>
+
+          <div class="menu-item">
+            <div class="ic">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+            </div>
+            <div class="body">
+              <div class="t">Endereços</div>
+              <div class="sub">Casa, Trabalho · 3 salvos</div>
+            </div>
+            <span class="right-tag">3</span>
+            <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </div>
+
+          <div class="menu-item">
+            <div class="ic warning">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>
+                <polyline points="22 4 12 14.01 9 11.01"/>
+              </svg>
+            </div>
+            <div class="body">
+              <div class="t">Verificação de documentos</div>
+              <div class="sub">CPF e e-mail confirmados</div>
+            </div>
+            <span class="right-tag success">OK</span>
+            <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </div>
+
+        </div>
+
+        <!-- Preferências -->
+        <div class="section-title">Preferências</div>
+        <div class="menu-card">
+
+          <div class="menu-item">
+            <div class="ic neutral">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                <path d="M13.73 21a2 2 0 01-3.46 0"/>
+              </svg>
+            </div>
+            <div class="body">
+              <div class="t">Notificações</div>
+              <div class="sub">Push, e-mail e SMS</div>
+            </div>
+            <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </div>
+
+          <div class="menu-item">
+            <div class="ic neutral">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2"/>
+                <path d="M7 11V7a5 5 0 0110 0v4"/>
+              </svg>
+            </div>
+            <div class="body">
+              <div class="t">Privacidade e segurança</div>
+              <div class="sub">Senha, 2FA, dados pessoais (LGPD)</div>
+            </div>
+            <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </div>
+
+        </div>
+
+        <!-- Suporte -->
+        <div class="section-title">Suporte</div>
+        <div class="menu-card">
+
+          <div class="menu-item">
+            <div class="ic">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/>
+                <line x1="12" y1="17" x2="12.01" y2="17"/>
+              </svg>
+            </div>
+            <div class="body">
+              <div class="t">Central de ajuda</div>
+              <div class="sub">Tire dúvidas com nosso assistente</div>
+            </div>
+            <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </div>
+
+          <div class="menu-item">
+            <div class="ic neutral">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+              </svg>
+            </div>
+            <div class="body">
+              <div class="t">Termos e políticas</div>
+              <div class="sub">Termos de uso, política de privacidade</div>
+            </div>
+            <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </div>
+
+        </div>
+
+        <!-- Sair -->
+        <button class="logout-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/>
+            <polyline points="16 17 21 12 16 7"/>
+            <line x1="21" y1="12" x2="9" y2="12"/>
+          </svg>
+          Sair da conta
+        </button>
+
+        <div class="app-version">VEXO · versão 1.0.0</div>
+
+      </div>
+    </div>
+
+    <div class="tab-bar">
+      <button class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>Início</button>
+      <button class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>Fretes</button>
+      <button class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8z"/></svg>Chat</button>
+      <button class="tab active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Perfil</button>
+    </div>
+
+    <div class="home-indicator"><span></span></div>
+  </div>
+<script src="nav.js?v=1"></script>
+</body>
+</html>
