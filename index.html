@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VEXO Fretes · Estudo de caso de um app de fretes sob demanda</title>
+<meta name="description" content="Estudo de caso: da pesquisa com usuários ao protótipo navegável de um app que conecta quem precisa de frete a motoristas autônomos verificados, com um assistente de IA que orça o frete.">
+<meta name="theme-color" content="#0A2540">
+<link rel="canonical" href="https://mmarcatoricardo.github.io/vexo-fretes/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="VEXO Fretes">
+<meta property="og:title" content="VEXO Fretes · Estudo de caso">
+<meta property="og:description" content="Da pesquisa com usuários ao protótipo navegável: um app de fretes sob demanda feito por seis estudantes de Engenharia de Software.">
+<meta property="og:url" content="https://mmarcatoricardo.github.io/vexo-fretes/">
+<meta property="og:image" content="https://mmarcatoricardo.github.io/vexo-fretes/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="VEXO Fretes: telas do app de fretes sob demanda">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icone-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css?v=5">
+</head>
+<body>
+<a class="pular" href="#problema">Pular para o conteúdo</a>
+
+<header class="topo" id="topo">
+  <div class="caixa">
+    <a class="marca" href="#inicio" aria-label="VEXO Fretes, início">VEX<b>O</b> <small>Fretes</small></a>
+    <nav class="menu" aria-label="Seções">
+      <a href="#inicio">Início</a>
+      <a href="#problema">Problema</a>
+      <a href="#pesquisa">Pesquisa</a>
+      <a href="#personas">Personas</a>
+      <a href="#fluxos">Requisitos</a>
+      <a href="#evolucao">Design</a>
+      <a href="#prototipo">Protótipo</a>
+      <a href="#gem">IA (GEM)</a>
+      <a href="#equipe">Equipe</a>
+    </nav>
+    <a class="cta" href="prototipo/">Abrir protótipo</a>
+  </div>
+  <div class="rota" aria-hidden="true"><i id="rotaFeita"></i><span class="mini" id="miniCaminhao"></span></div>
+</header>
+
+<main>
+<!-- ============ CAPA ============ -->
+<section class="capa" id="inicio" aria-labelledby="t-capa">
+  <div class="caixa">
+    <div class="texto">
+      <p class="selo"><i></i>Estudo de caso · UX, requisitos e IA · 2026</p>
+      <h1 id="t-capa">Frete sem susto, <em>do pedido à entrega.</em></h1>
+      <p class="lead">O VEXO Fretes é o projeto de um app que conecta quem precisa transportar alguma coisa a motoristas autônomos verificados. Seis estudantes de Engenharia de Software levaram a ideia da pesquisa com usuários até um protótipo navegável, no celular e no computador, e a um assistente de IA que orça o frete.</p>
+      <div class="acoes">
+        <a class="btn btn-p" href="prototipo/">Usar o protótipo <span aria-hidden="true">→</span></a>
+        <a class="btn btn-s" href="#problema">Ver o processo</a>
+      </div>
+      <p class="numeros"><span><b data-conta="11">11</b> pessoas ouvidas</span><span><b data-conta="30">30</b> requisitos</span><span><b data-conta="22">22</b> casos de uso</span><span><b data-conta="17">17</b> telas navegáveis</span></p>
+    </div>
+    <div class="vitrine" id="vitrine" aria-hidden="true">
+      <div class="fone f2"><img src="img/telas/09.webp" alt="" width="603" height="1311"></div>
+      <div class="fone f1"><img src="img/telas/02.webp" alt="" width="603" height="1311" fetchpriority="high"></div>
+      <div class="etiqueta e1"><b>9/11</b> deram nota máxima ao rastreamento ao vivo</div>
+      <div class="etiqueta e2"><b>4</b> etapas para pedir um frete</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 1. PROBLEMA (chega rebocada por um cavalo mecânico) ============ -->
+<div class="reboque" id="reboque">
+ <div class="reboque-palco">
+  <p class="reboque-aviso" aria-hidden="true">Sua carga está chegando…</p>
+  <div class="reboque-pista" aria-hidden="true"></div>
+  <div class="carreta" id="carreta">
+   <div class="carreta-escala" id="carretaEscala">
+    <div class="cavalo" id="cavalo" aria-hidden="true"></div>
+    <div class="engate" aria-hidden="true"></div>
+    <div class="bau" id="bau">
+<section class="bloco" id="problema" aria-labelledby="t-problema">
+  <div class="caixa problema">
+    <div class="conversa surge" aria-label="Exemplo de conversa para contratar um frete pelo WhatsApp">
+      <div class="zap-topo"><span class="zap-av">J</span><div><b>João Fretes</b><small>contato passado pela vizinha</small></div></div>
+      <div class="zap-corpo">
+        <p class="msg eu">Oi! Faz frete de um sofá e uma geladeira? Do Centro pro Boqueirão</p>
+        <p class="msg ele">faço sim. fica uns 350<span class="marca-dor" data-dor="1">1</span></p>
+        <p class="msg eu">350? Me falaram 200 em outro lugar…</p>
+        <p class="msg ele">aí é sem ajudante né</p>
+        <p class="dia">Sábado</p>
+        <p class="msg eu">Já saiu? Onde você está?</p>
+        <p class="msg eu">Oi??<span class="marca-dor" data-dor="2">2</span></p>
+        <p class="msg ele">trânsito. chego já</p>
+        <p class="msg eu">A porta da geladeira chegou amassada 😕</p>
+        <p class="msg ele">já tava assim quando peguei<span class="marca-dor" data-dor="3">3</span></p>
+      </div>
+      <p class="zap-nota">Conversa ilustrativa, montada a partir das dores que a pesquisa encontrou.</p>
+    </div>
+    <div class="problema-texto">
+      <p class="etapa surge"><span>1</span>O problema</p>
+      <h2 class="titulo surge" id="t-problema">Contratar frete ainda é coisa de indicação e grupo de WhatsApp.</h2>
+      <p class="intro surge">Mudança, móvel comprado, estoque da loja: quem precisa de frete pede o contato de um conhecido. A conversa ao lado mostra as três dores das quais o VEXO parte.</p>
+      <ol class="dores">
+        <li class="surge" data-dor="1"><b>Preço no achismo.</b> Cada motorista cobra um valor e ninguém sabe se é justo. <span class="resolve">No VEXO: preço por tamanho de veículo já na tela inicial, com cada taxa separada antes de pagar.</span></li>
+        <li class="surge" data-dor="2"><b>Carga no escuro.</b> Depois que o caminhão sai, o jeito de saber onde ele está é ligar. <span class="resolve">No VEXO: rastreamento ao vivo, linha do tempo do pedido e chat sem trocar telefone.</span></li>
+        <li class="surge" data-dor="3"><b>Acordo de boca.</b> Sem contrato nem comprovante, um dano vira palavra contra palavra. <span class="resolve">No VEXO: motorista verificado, checklist, fotos e assinatura na entrega.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+      <div class="bau-rodas" aria-hidden="true"></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</div>
+
+<!-- ============ 2. PESQUISA ============ -->
+<section class="bloco cinza" id="pesquisa" aria-labelledby="t-pesquisa">
+  <div class="caixa">
+    <div class="cabeca-lado">
+      <div>
+        <p class="etapa surge"><span>2</span>A pesquisa</p>
+        <h2 class="titulo surge" id="t-pesquisa">Antes de desenhar, perguntar.</h2>
+      </div>
+      <p class="intro surge">Um formulário com 16 perguntas circulou entre março e abril de 2026 e teve 11 respostas. É uma amostra pequena, mas cada número abaixo mudou uma decisão concreta do app.</p>
+    </div>
+    <div class="pesquisa">
+      <div class="barras surge" id="barras">
+        <div class="barra" style="--v:81.8%"><div class="rot"><span>Nota máxima para rastrear a carga em tempo real</span><b>9 de 11</b></div><div class="trilho"><i></i></div><p class="virou">→ o rastreamento ganhou tela própria, com mapa, tempo de chegada e linha do tempo</p></div>
+        <div class="barra" style="--v:90.9%"><div class="rot"><span>Esperam concluir o pedido em até 4 etapas</span><b>10 de 11</b></div><div class="trilho"><i></i></div><p class="virou">→ pedido em 4 passos (carga, horário, motorista, pagamento), com "Etapa 2/4" sempre à vista</p></div>
+        <div class="barra" style="--v:63.6%"><div class="rot"><span>Confiariam mais vendo avaliações de outros usuários</span><b>7 de 11</b></div><div class="trilho"><i></i></div><p class="virou">→ nota, número de fretes e veículo verificado em cada card de motorista</p></div>
+        <div class="barra" style="--v:63.6%"><div class="rot"><span>Pediriam o frete principalmente pelo celular</span><b>7 de 11</b></div><div class="trilho"><i></i></div><p class="virou">→ o app nasceu para o celular, e três telas foram adaptadas para o computador</p></div>
+        <div class="barra" style="--v:54.5%"><div class="rot"><span>Têm 45 anos ou mais</span><b>6 de 11</b></div><div class="trilho"><i></i></div><p class="virou">→ textos diretos, botões grandes e a persona Maria, de 55 anos, como teste de cada tela</p></div>
+        <div class="barra alerta" style="--v:36.4%"><div class="rot"><span>Desistiriam se tivessem de passar o endereço a um desconhecido</span><b>4 de 11</b></div><div class="trilho"><i></i></div><p class="virou">→ chat dentro do app, sem trocar número de telefone</p></div>
+        <p class="fonte">Google Forms, respostas anônimas. A planilha original não é publicada.</p>
+      </div>
+      <div class="vozes">
+        <h3 class="surge">Nas respostas abertas</h3>
+        <blockquote class="voz surge">“Escolher janelas de entrega mais específicas, tipo entre 14h e 15h.”<cite>virou o agendamento por faixa de horário</cite></blockquote>
+        <blockquote class="voz surge">“Ver em tempo real o transporte.”<cite>Resposta anônima</cite></blockquote>
+        <blockquote class="voz surge">“Gostaria que tivesse mais acessibilidade para transportar objetos para PcDs.”<cite>Resposta anônima</cite></blockquote>
+        <blockquote class="voz surge">“Cuidado com os bens transportados.”<cite>virou checklist e fotos na entrega</cite></blockquote>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="rastreio" id="rastreio" aria-hidden="true">
+  <svg class="mapa" viewBox="0 0 1200 260" preserveAspectRatio="xMidYMid slice">
+    <g class="ruas"></g>
+    <path class="rota-fundo" d="M70 190 C 240 190 250 70 430 80 S 650 205 820 150 S 1040 60 1130 80"/>
+    <path class="rota-feita" id="rotaMapa" d="M70 190 C 240 190 250 70 430 80 S 650 205 820 150 S 1040 60 1130 80"/>
+    <g class="pino-ini" transform="translate(70 190)"><circle r="9"/><text y="34" text-anchor="middle">Pesquisa</text></g>
+    <g class="pino-fim" transform="translate(1130 80)"><path d="M0 0c-14-18-20-26-20-36a20 20 0 0 1 40 0c0 10-6 18-20 36z"/><circle cy="-36" r="7" fill="#fff"/><text y="22" text-anchor="middle">Personas</text></g>
+    <g class="frete-icone" id="freteIcone"><circle r="20"/><path d="M-10 -6h12v10h-12zM2 -2h5l3 4v4H2z" fill="#fff"/><circle cx="-6" cy="6" r="2.4" fill="#fff"/><circle cx="6" cy="6" r="2.4" fill="#fff"/></g>
+  </svg>
+  <div class="eta"><i></i><span>Chegando em <b id="etaMin">8</b> min</span><small>A pesquisa leva às pessoas que vão usar o app</small></div>
+</div>
+
+<!-- ============ 3. PERSONAS ============ -->
+<section class="bloco" id="personas" aria-labelledby="t-personas">
+  <div class="caixa">
+    <p class="etapa surge"><span>3</span>Para quem</p>
+    <h2 class="titulo surge" id="t-personas">Três pessoas que puxam o app para lados diferentes.</h2>
+    <p class="intro surge">As personas saíram da pesquisa e viraram o teste de cada decisão: se a Maria não entende, está complicado; se o Rafael precisa de três toques a mais, está lento. Escolha uma e percorra a jornada dela, etapa por etapa.</p>
+
+    <div class="personas surge" id="personasApp">
+      <div class="quem-lista" role="tablist" aria-label="Personas">
+        <button role="tab" aria-selected="true" data-p="maria"><span class="av" style="background:#0A2540">MA</span><span><b>Maria Aparecida</b><small>55 anos · comerciante</small></span></button>
+        <button role="tab" aria-selected="false" tabindex="-1" data-p="carlos"><span class="av" style="background:#1E40AF">CE</span><span><b>Carlos Eduardo</b><small>35 anos · servidor público</small></span></button>
+        <button role="tab" aria-selected="false" tabindex="-1" data-p="rafael"><span class="av" style="background:#2563EB">RA</span><span><b>Rafael</b><small>22 anos · vendedor online</small></span></button>
+      </div>
+      <div class="persona-palco" role="tabpanel" aria-live="polite">
+        <div class="persona-cab">
+          <q id="pFrase"></q>
+          <dl>
+            <dt>Conforto digital</dt><dd id="pConforto"></dd>
+            <dt>Usa frete</dt><dd id="pUsa"></dd>
+            <dt>Precisa de</dt><dd id="pPrecisa"></dd>
+          </dl>
+        </div>
+        <p class="jornada-rot">Jornada · toque numa etapa</p>
+        <ol class="jornada" id="jornada"></ol>
+        <div class="jornada-det" id="jornadaDet"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. REQUISITOS E FLUXOS ============ -->
+<section class="bloco cinza" id="fluxos" aria-labelledby="t-fluxos">
+  <div class="caixa">
+    <div class="cabeca-lado">
+      <div>
+        <p class="etapa surge"><span>4</span>Requisitos e fluxos</p>
+        <h2 class="titulo surge" id="t-fluxos">Do problema ao fluxo, com rastreabilidade.</h2>
+      </div>
+      <p class="intro surge">Na disciplina de Prototipagem de Sistemas Computacionais, cada dor virou requisito, cada requisito virou caso de uso, e os casos de uso viraram processo e fluxo de dados. Foram <b>30 requisitos funcionais</b>, <b>8 não funcionais</b>, <b>30 histórias de usuário</b> e <b>22 casos de uso</b>.</p>
+    </div>
+
+    <div class="trilha surge" aria-label="Exemplo de rastreabilidade">
+      <span class="elo"><small>Dor</small>Carga no escuro</span>
+      <span class="seta" aria-hidden="true"></span>
+      <span class="elo"><small>Requisito</small>RF12 · Rastreamento em tempo real</span>
+      <span class="seta" aria-hidden="true"></span>
+      <span class="elo"><small>Caso de uso</small>UC14 · Acompanhar frete em tempo real</span>
+      <span class="seta" aria-hidden="true"></span>
+      <a class="elo fim" href="prototipo/#09"><small>Tela</small>09 · Rastreamento ao vivo →</a>
+    </div>
+
+    <div class="abas" role="tablist" aria-label="Artefatos do projeto">
+      <button role="tab" id="ab-canvas" aria-controls="pa-canvas" aria-selected="true">Modelo de negócio</button>
+      <button role="tab" id="ab-bpmn" aria-controls="pa-bpmn" aria-selected="false" tabindex="-1">Processo (BPMN)</button>
+      <button role="tab" id="ab-uc" aria-controls="pa-uc" aria-selected="false" tabindex="-1">Casos de uso</button>
+      <button role="tab" id="ab-dfd" aria-controls="pa-dfd" aria-selected="false" tabindex="-1">Fluxo de dados</button>
+      <button role="tab" id="ab-mapa" aria-controls="pa-mapa" aria-selected="false" tabindex="-1">Mapa das telas</button>
+    </div>
+
+    <!-- Canvas reconstruído em HTML a partir do PDF original (docs/diagramas) -->
+    <div class="painel-aba" role="tabpanel" id="pa-canvas" aria-labelledby="ab-canvas">
+      <p class="aba-guia">Passe o mouse (ou toque) num bloco para destacá-lo. O original em PDF está em <a href="https://github.com/MMarcatoRicardo/vexo-fretes/blob/main/docs/diagramas/BUSINESS_MODEL_CANVAS_VEXO.pdf">docs/diagramas</a>.</p>
+      <div class="canvas" id="canvas">
+        <div class="cv parc"><h4>Parcerias-chave</h4><ul><li>Motoristas autônomos e transportadoras</li><li>Gateways de pagamento (cartão, Pix)</li><li>APIs de geolocalização (Google Maps)</li><li>Verificação de CNH e documentos</li><li>Seguradoras de carga</li><li>Lojas de mudança e e-commerces</li></ul></div>
+        <div class="cv ativ"><h4>Atividades-chave</h4><ul><li>Desenvolvimento do app (web e mobile)</li><li>Algoritmo de match cliente × motorista</li><li>Rastreamento em tempo real</li><li>Pagamentos e comissões</li><li>Suporte automatizado</li><li>Moderação de avaliações</li></ul></div>
+        <div class="cv recu"><h4>Recursos-chave</h4><ul><li>Plataforma mobile</li><li>Algoritmo de busca e precificação</li><li>Base de motoristas cadastrados</li><li>Nuvem escalável</li><li>Pagamento integrado</li><li>Equipe de tecnologia e produto</li></ul></div>
+        <div class="cv prop"><h4>Proposta de valor</h4><ul><li>Frete sob demanda, rápido e sem burocracia</li><li>Preço transparente antes de confirmar</li><li>Motoristas verificados e avaliados</li><li>Rastreamento da carga em tempo real</li><li>Contrato digital em cada serviço</li><li>Chat direto com o motorista</li><li>Pagamento seguro pelo app</li><li>Opção de ajudante para carga pesada</li><li>Pedido em até 4 etapas</li></ul></div>
+        <div class="cv rela"><h4>Relacionamento</h4><ul><li>App self-service</li><li>Suporte por chatbot</li><li>Notificações em tempo real</li><li>Avaliações mútuas</li><li>Histórico de fretes e pagamentos</li></ul></div>
+        <div class="cv cana"><h4>Canais</h4><ul><li>App Android e iOS</li><li>Redes sociais e marketing digital</li><li>Indicação entre usuários</li><li>Parcerias com e-commerces e mudanceiras</li></ul></div>
+        <div class="cv segm"><h4>Segmentos de clientes</h4><ul><li>Pessoas fazendo mudança</li><li>Quem transporta móveis ou eletros</li><li>Pequenos empresários e lojistas</li><li>E-commerces com entregas</li><li>Motoristas autônomos buscando fretes</li><li>Ajudantes de frete</li></ul></div>
+        <div class="cv cust"><h4>Estrutura de custos</h4><ul><li>Desenvolvimento e infraestrutura de TI</li><li>APIs de geolocalização</li><li>Gateway de pagamento</li><li>Suporte ao usuário</li><li>Marketing e aquisição</li><li>Verificação de documentos</li><li>Equipe administrativa e operacional</li></ul></div>
+        <div class="cv rece"><h4>Fontes de receita</h4><ul><li>Comissão por frete realizado</li><li>Taxa de serviço ao cliente</li><li>Taxa de cancelamento (conforme regras)</li><li>Planos premium para motoristas</li><li>Publicidade segmentada</li><li>Parcerias com seguradoras</li></ul></div>
+      </div>
+    </div>
+
+    <div class="painel-aba" role="tabpanel" id="pa-bpmn" aria-labelledby="ab-bpmn" hidden>
+      <div class="lado empilhado">
+        <div class="visor" data-src="img/diagramas/bpmn.svg" data-tipo="svg" data-legenda="Processo do frete em BPMN" aria-label="Diagrama BPMN do processo de frete, com raias para cliente, motorista, ajudante, sistema e pagamento"></div>
+        <div class="explica">
+          <h3>Processo do frete (BPMN)</h3>
+          <p>O caminho completo, do pedido à avaliação, em raias: cliente, motorista, ajudante, sistema e pagamento. O cliente informa origem, destino, carga e horário; o sistema calcula o preço e lista os motoristas; o motorista aceita ou recusa; depois vêm pagamento, coleta, rastreio, entrega e avaliação mútua.</p>
+          <ul>
+            <li>Os desvios também estão no desenho, como o motorista que recusa e o cliente que desiste do orçamento.</li>
+            <li>O arquivo <code>.bpmn</code> editável está em <a href="https://github.com/MMarcatoRicardo/vexo-fretes/tree/main/docs/diagramas">docs/diagramas</a>.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="painel-aba" role="tabpanel" id="pa-uc" aria-labelledby="ab-uc" hidden>
+      <div class="lado">
+        <div class="visor" data-src="docs/diagramas/DIAGRAMA_DE_CASOS_DE_USO_FINAL.png" data-tipo="uc" data-legenda="Diagrama de casos de uso (UML)" aria-label="Diagrama UML de casos de uso com os atores cliente, ajudante, motorista, administrador e sistema de pagamento"></div>
+        <div class="explica">
+          <h3>Casos de uso (UML)</h3>
+          <p>Cinco atores e 22 casos de uso. <b>Passe o mouse num ator</b> (ou toque nele) para acender só os casos de uso dele.</p>
+          <div class="atores" id="atores">
+            <button type="button" data-ator="cliente">Cliente</button>
+            <button type="button" data-ator="motorista">Motorista</button>
+            <button type="button" data-ator="ajudante">Ajudante</button>
+            <button type="button" data-ator="admin">Administrador</button>
+            <button type="button" data-ator="pagamento">Sistema de pagamento</button>
+          </div>
+          <ul>
+            <li>"Solicitar frete" sempre inclui "calcular estimativa" e "buscar motoristas"; "aplicar taxa de cancelamento" estende "cancelar frete".</li>
+            <li>Cada caso de uso tem pré-condição, pós-condição e os requisitos ligados a ele.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="painel-aba" role="tabpanel" id="pa-dfd" aria-labelledby="ab-dfd" hidden>
+      <div class="lado">
+        <div class="visor" id="visorDfd" data-src="img/diagramas/dfd-cliente.svg" data-tipo="svg" data-legenda="DFD nível 1, perspectiva do cliente" aria-label="Diagrama de fluxo de dados nível 1"></div>
+        <div class="explica">
+          <h3>Fluxo de dados (DFD nível 1)</h3>
+          <p>Quatro processos internos (usuários, fretes, rastreamento e financeiro) e três depósitos de dados. Para não virar um emaranhado, o diagrama foi desenhado em quatro perspectivas, uma por entidade externa.</p>
+          <div class="perspectivas" role="group" aria-label="Perspectiva do DFD">
+            <button type="button" aria-pressed="true" data-dfd="img/diagramas/dfd-cliente.svg">Cliente</button>
+            <button type="button" aria-pressed="false" data-dfd="img/diagramas/dfd-motorista.svg">Motorista</button>
+            <button type="button" aria-pressed="false" data-dfd="img/diagramas/dfd-administrador.svg">Administrador</button>
+            <button type="button" aria-pressed="false" data-dfd="img/diagramas/dfd-sistema-pagamento.svg">Pagamento</button>
+          </div>
+          <p class="legenda-cores"><i class="c-ext"></i>entidade externa <i class="c-proc"></i>processo <i class="c-nuc"></i>núcleo <i class="c-dep"></i>depósito</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="painel-aba" role="tabpanel" id="pa-mapa" aria-labelledby="ab-mapa" hidden>
+      <div class="lado empilhado">
+        <div class="visor" data-src="img/processo/sitemap.webp" data-tipo="img" data-legenda="Mapa das telas (sitemap)" aria-label="Sitemap do app com as áreas de início, fretes, chat, perfil e suporte"></div>
+        <div class="explica">
+          <h3>Mapa das telas</h3>
+          <p>A arquitetura de informação antes do primeiro rabisco: o que fica a um toque (início, fretes, chat e perfil, na barra inferior) e o que fica dentro de cada área. Foi a ponte entre os casos de uso e os wireframes.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="carga" id="carga" aria-hidden="true">
+  <div class="carga-cena" id="cargaCena">
+    <svg class="carga-caminhao" viewBox="0 0 860 340">
+      <rect x="160" y="20" width="660" height="258" rx="8" fill="#F1F5F9" stroke="#94A3B8" stroke-width="5"/>
+      <rect x="160" y="20" width="660" height="14" fill="#2563EB"/>
+      <path d="M20 298V170q8-40 30-62q14-14 40-14h66v204z" fill="#1E40AF"/>
+      <path d="M36 176q6-30 22-46q10-10 28-10h52v56z" fill="#BFDBFE"/>
+      <rect x="8" y="250" width="30" height="40" rx="6" fill="#0F172A"/><rect x="12" y="232" width="18" height="12" rx="3" fill="#FDE68A"/>
+      <rect x="10" y="290" width="830" height="16" rx="4" fill="#374151"/>
+      <text x="96" y="230" font-family="Inter,sans-serif" font-weight="900" font-size="22" fill="#fff" text-anchor="middle">VEXO</text>
+      <g class="roda"><circle cx="92" cy="310" r="28" fill="#111827"/><circle cx="92" cy="310" r="11" fill="#9CA3AF"/></g>
+      <g class="roda"><circle cx="640" cy="310" r="28" fill="#111827"/><circle cx="640" cy="310" r="11" fill="#9CA3AF"/></g>
+      <g class="roda"><circle cx="712" cy="310" r="28" fill="#111827"/><circle cx="712" cy="310" r="11" fill="#9CA3AF"/></g>
+    </svg>
+    <div class="caixas">
+      <span class="cx" style="--x:180px;--y:166px">Requisitos<small>30 RF · 8 RNF</small></span>
+      <span class="cx" style="--x:382px;--y:166px">Histórias<small>US01 a US30</small></span>
+      <span class="cx" style="--x:584px;--y:166px">Casos de uso<small>22 no diagrama</small></span>
+      <span class="cx" style="--x:180px;--y:56px">BPMN<small>do pedido à avaliação</small></span>
+      <span class="cx fragil" style="--x:382px;--y:56px">DFD<small>4 perspectivas</small></span>
+      <span class="cx" style="--x:584px;--y:56px">Mapa das telas<small>sitemap</small></span>
+    </div>
+    <div class="cubagem"><span>Cubagem</span><i><b id="cubBarra"></b></i><strong id="cubPct">0%</strong></div>
+    <p class="carga-ok" id="cargaOk">Carga completa. Hora de desenhar as telas ↓</p>
+  </div>
+</div>
+
+<!-- ============ 5. DO PAPEL AO PIXEL ============ -->
+<section class="bloco" id="evolucao" aria-labelledby="t-evolucao">
+  <div class="caixa">
+    <p class="etapa surge"><span>5</span>Do papel ao pixel</p>
+    <h2 class="titulo surge" id="t-evolucao">Cada tela passou por três versões.</h2>
+    <p class="intro surge">Primeiro no caderno, para discutir ideias sem apego. Depois em média fidelidade, em preto e cinza, para acertar hierarquia e espaço. Só então cor, tipografia e componentes, na disciplina de Interface e Jornada do Usuário. Arraste o controle para ver a tela evoluir.</p>
+    <div class="evolucao">
+      <article class="ev surge">
+        <div class="ev-txt"><h3>Escolha do motorista</h3><p>O rabisco já tinha a lista com preço à direita. A versão final acrescenta o que a pesquisa pediu para confiar: nota, número de fretes, veículo e um recomendado em destaque.</p></div>
+        <div class="ev-palco">
+          <div class="ev-quadro"><img class="v0" src="img/processo/baixa-05.webp" alt="Esboço a lápis da lista de motoristas" loading="lazy" width="519" height="922"><img class="v1" src="img/processo/media-05.webp" alt="Wireframe em tons de cinza da lista de motoristas" loading="lazy" width="283" height="588"><img class="v2" src="img/telas/05.webp" alt="Tela final de escolha do motorista" loading="lazy" width="603" height="1311"></div>
+          <div class="ev-ctrl"><input type="range" min="0" max="2" step="1" value="2" aria-label="Versão da tela: papel, média ou alta fidelidade"><div class="ev-rot"><span>Papel</span><span>Média</span><span>Alta</span></div></div>
+        </div>
+      </article>
+      <article class="ev surge">
+        <div class="ev-txt"><h3>Rastreamento</h3><p>No papel, mapa, motorista e linha do tempo dividiam a tela igualmente. Na versão final o mapa ocupa quase tudo, porque é o que a pessoa quer ver, e os detalhes ficam numa gaveta embaixo.</p></div>
+        <div class="ev-palco">
+          <div class="ev-quadro"><img class="v0" src="img/processo/baixa-09.webp" alt="Esboço a lápis da tela de rastreamento" loading="lazy" width="589" height="975"><img class="v1" src="img/processo/media-09.webp" alt="Wireframe em tons de cinza do rastreamento" loading="lazy" width="276" height="597"><img class="v2" src="img/telas/09.webp" alt="Tela final de rastreamento ao vivo" loading="lazy" width="603" height="1311"></div>
+          <div class="ev-ctrl"><input type="range" min="0" max="2" step="1" value="2" aria-label="Versão da tela: papel, média ou alta fidelidade"><div class="ev-rot"><span>Papel</span><span>Média</span><span>Alta</span></div></div>
+        </div>
+      </article>
+      <article class="ev surge">
+        <div class="ev-txt"><h3>Histórico de fretes</h3><p>Os dois números do topo (total gasto e fretes realizados) sobreviveram desde o caderno: são o que o Rafael, que contrata toda semana, quer saber primeiro.</p></div>
+        <div class="ev-palco">
+          <div class="ev-quadro"><img class="v0" src="img/processo/baixa-12.webp" alt="Esboço a lápis do histórico de fretes" loading="lazy" width="720" height="1191"><img class="v1" src="img/processo/media-12.webp" alt="Wireframe em tons de cinza do histórico" loading="lazy" width="278" height="583"><img class="v2" src="img/telas/12.webp" alt="Tela final do histórico de fretes" loading="lazy" width="603" height="1311"></div>
+          <div class="ev-ctrl"><input type="range" min="0" max="2" step="1" value="2" aria-label="Versão da tela: papel, média ou alta fidelidade"><div class="ev-rot"><span>Papel</span><span>Média</span><span>Alta</span></div></div>
+        </div>
+      </article>
+    </div>
+
+    <div class="ds surge">
+      <div>
+        <h3>Um design system pequeno e consistente</h3>
+        <p>Azul para ação, navy para confiança, uma família tipográfica (Inter) em seis pesos, grade de 4 pt e raios de 8 a 24 px. As telas usam os mesmos tokens, o que a avaliação heurística apontou como ponto forte.</p>
+        <div class="acoes"><a class="btn btn-s" href="prototipo/design-system.html">Ver o design system <span aria-hidden="true">→</span></a></div>
+      </div>
+      <div class="paleta" aria-label="Paleta de cores">
+        <button type="button" style="background:#2563EB" data-cor="#2563EB"><span>#2563EB</span></button>
+        <button type="button" style="background:#1E40AF" data-cor="#1E40AF"><span>#1E40AF</span></button>
+        <button type="button" style="background:#0A2540" data-cor="#0A2540"><span>#0A2540</span></button>
+        <button type="button" style="background:#DBEAFE;color:#0A2540" data-cor="#DBEAFE"><span>#DBEAFE</span></button>
+        <button type="button" style="background:#F8FAFC;color:#0A2540" data-cor="#F8FAFC"><span>#F8FAFC</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. PROTÓTIPO ============ -->
+<section class="bloco escuro faixa" id="prototipo" aria-labelledby="t-prototipo">
+  <div class="caixa">
+    <div class="surge">
+      <p class="etapa"><span>6</span>O protótipo</p>
+      <h2 class="titulo" id="t-prototipo">Peça um frete de mentira.</h2>
+      <p class="intro">As 14 telas do celular estão ligadas no mesmo fluxo que a equipe montou no Figma, e cada uma tem uma nota sobre o que reparar. O botão que pisca mostra o próximo toque, e duas correções da avaliação heurística já estão aplicadas.</p>
+      <div class="acoes">
+        <a class="btn btn-p" href="prototipo/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><line x1="11" y1="18" x2="13" y2="18"/></svg>Abrir no celular · 14 telas</a>
+        <a class="btn btn-s" href="prototipo/?modo=computador"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>Versão para computador · 3 telas</a>
+      </div>
+      <p class="pequeno">Todos os nomes, placas e valores são fictícios.</p>
+    </div>
+    <div class="lista-telas surge">
+      <a href="prototipo/#03" aria-label="Abrir a tela de descrição da carga"><img src="img/telas/03.webp" alt="" loading="lazy" width="603" height="1311"></a>
+      <a href="prototipo/#06" aria-label="Abrir o perfil do motorista"><img src="img/telas/06.webp" alt="" loading="lazy" width="603" height="1311"></a>
+      <a href="prototipo/#08" aria-label="Abrir a tela de aguardando frete"><img src="img/telas/08.webp" alt="" loading="lazy" width="603" height="1311"></a>
+      <a href="prototipo/#11" aria-label="Abrir a confirmação de entrega"><img src="img/telas/11.webp" alt="" loading="lazy" width="603" height="1311"></a>
+    </div>
+  </div>
+  <div class="caixa computador surge">
+    <div class="comp-txt">
+      <h3>E no computador</h3>
+      <p>Como 7 das 11 pessoas pediriam pelo celular, o app nasceu para o celular. Mas quem contrata frete do escritório, como um lojista, usa o computador, então a equipe adaptou três telas: login, painel de início e acompanhamento do frete com o mapa em tela cheia.</p>
+      <a class="link-claro" href="prototipo/?modo=computador">Navegar pelas telas web →</a>
+    </div>
+    <div class="janela" id="janela">
+      <div class="janela-barra" aria-hidden="true"><i></i><i></i><i></i><span id="janelaUrl">vexo.app/inicio</span></div>
+      <div class="janela-telas">
+        <img src="img/processo/web-home.webp" alt="Painel de início na versão web" loading="lazy" width="1400" height="891" class="on">
+        <img src="img/processo/web-acompanhamento.webp" alt="Acompanhamento do frete na versão web" loading="lazy" width="1400" height="876">
+        <img src="img/processo/web-login.webp" alt="Login na versão web" loading="lazy" width="1400" height="992">
+      </div>
+      <div class="janela-pontos" role="group" aria-label="Trocar tela"><button type="button" aria-pressed="true" aria-label="Início" data-url="vexo.app/inicio"></button><button type="button" aria-pressed="false" aria-label="Acompanhamento" data-url="vexo.app/fretes/acompanhar"></button><button type="button" aria-pressed="false" aria-label="Login" data-url="vexo.app/entrar"></button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. AVALIAÇÃO ============ -->
+<section class="bloco" id="avaliacao" aria-labelledby="t-avaliacao">
+  <div class="caixa">
+    <div class="cabeca-lado">
+      <div>
+        <p class="etapa surge"><span>7</span>Avaliação</p>
+        <h2 class="titulo surge" id="t-avaliacao">Procuramos os defeitos do próprio trabalho.</h2>
+      </div>
+      <p class="intro surge">Com o protótipo pronto, a equipe fez uma avaliação heurística com as 10 heurísticas de Nielsen e os 6 princípios de Norman. Seis problemas, nenhum crítico. Passe o mouse numa linha para ver onde está o problema.</p>
+    </div>
+    <div class="laudo surge" id="laudo">
+      <div class="laudo-cab" aria-hidden="true"><span>Gravidade</span><span>Problema</span><span>Situação</span></div>
+      <div class="linha" data-img="img/processo/heuristica-08-cancelar.webp"><span class="grav" data-g="3" aria-label="Gravidade 3 de 4"><i></i><i></i><i></i><i></i></span><div><b>Cancelar sem perguntar</b><span>Tela 08 · um toque sem querer cancelava um frete já pago. Agora há confirmação, com o aviso de estorno.</span></div><span class="sit feito">Corrigido</span></div>
+      <div class="linha" data-img="img/processo/heuristica-07-pix.webp"><span class="grav" data-g="2" aria-label="Gravidade 2 de 4"><i></i><i></i><i></i><i></i></span><div><b>Copiar o Pix sem retorno</b><span>Tela 07 · nada mudava ao copiar o código. Agora o botão vira "Copiado ✓" e aparece um aviso.</span></div><span class="sit feito">Corrigido</span></div>
+      <div class="linha" data-img="img/processo/heuristica-05-filtros.webp"><span class="grav" data-g="2" aria-label="Gravidade 2 de 4"><i></i><i></i><i></i><i></i></span><div><b>Filtro ativo pouco claro</b><span>Tela 05 · não fica evidente qual filtro está aplicado nem quantos motoristas sobraram.</span></div><span class="sit prox">Próximo passo</span></div>
+      <div class="linha" data-img="img/processo/heuristica-06-letras.webp"><span class="grav" data-g="2" aria-label="Gravidade 2 de 4"><i></i><i></i><i></i><i></i></span><div><b>Letras pequenas para a Maria</b><span>Telas 06 e 13 · rótulos de 10 a 11,5 px em cinza-claro. Solução: mínimo de 12 px e contraste de 4,5:1.</span></div><span class="sit prox">Próximo passo</span></div>
+      <div class="linha" data-img="img/processo/heuristica-02-onboarding.webp"><span class="grav" data-g="2" aria-label="Gravidade 2 de 4"><i></i><i></i><i></i><i></i></span><div><b>Primeira vez sem guia</b><span>Tela 02 · quem abre o app pela primeira vez vê tudo de uma vez. Solução: três telas de boas-vindas.</span></div><span class="sit prox">Próximo passo</span></div>
+      <div class="linha" data-img="img/processo/heuristica-14-chatbot.webp"><span class="grav" data-g="1" aria-label="Gravidade 1 de 4"><i></i><i></i><i></i><i></i></span><div><b>Botões que parecem texto</b><span>Tela 14 · as opções do assistente não mostram que dá para tocar nelas. Solução: borda, sombra e efeito de toque.</span></div><span class="sit prox">Próximo passo</span></div>
+      <figure class="laudo-previa" id="laudoPrevia" aria-hidden="true"><img alt=""></figure>
+    </div>
+    <p class="parecer surge">A avaliação foi feita pela própria equipe, por inspeção. O próximo passo natural seria um teste de usabilidade com pessoas parecidas com as personas, principalmente quem tem o perfil da Maria.</p>
+  </div>
+</section>
+
+<div class="noite" id="noite" aria-hidden="true">
+  <div class="noite-ceu"></div>
+  <div class="estrelas"></div>
+  <div class="lua"></div>
+  <div class="placa-verde"><small>Próxima saída</small><b>Inteligência artificial</b><span>GEM · 500 m ↑</span></div>
+  <div class="noite-pista"></div>
+  <div class="noite-caminhao" id="noiteCaminhao"><div class="farol"></div></div>
+  <p class="noite-legenda">Frete noturno · adicional de 25 a 35% na tabela do GEM</p>
+</div>
+
+<!-- ============ 8. GEM ============ -->
+<section class="bloco escuro gem" id="gem" aria-labelledby="t-gem">
+  <div class="caixa">
+    <div class="cabeca-lado">
+      <div>
+        <p class="etapa surge"><span>8</span>Inteligência artificial</p>
+        <h2 class="titulo surge" id="t-gem">Um assistente de IA que orça o frete.</h2>
+      </div>
+      <p class="intro surge">Na disciplina de Engenharia de Prompt e Aplicações em IA, o VEXO ganhou um <b>GEM</b>: um agente personalizado no Google Gemini que recebe a descrição informal de uma carga ("um sofá, uma mesa e umas caixas") e devolve veículo, ajudantes, preço e contrato. Apresentado em 12 de maio de 2026.</p>
+    </div>
+
+    <div class="gem-grade">
+      <div class="prompt surge">
+        <div class="prompt-barra"><i></i><i></i><i></i><span>VEXO · instrução do agente</span></div>
+<pre><code><span class="c"># Identidade</span>
+Você é o VEXO, um motor de inteligência logística.
+Opere <b>estritamente</b> com base nos arquivos anexados.
+
+<span class="c"># Fase 1 · Diagnóstico e cubagem</span>
+Consulte guia_capacidade_veiculos.pdf
+→ some o volume dos itens em m³
+→ adicione <b>15% de margem</b> para acomodação
+→ compare com a tabela de veículos
+<span class="a">Se passar de 90% da capacidade:
+"Alerta de capacidade: recomendo upgrade"</span>
+
+<span class="c"># Fase 2 · Precificação</span>
+Distância exata pelo Google Maps.
+Preço = Taxa_Saída + KM_excedente × Custo_KM
+        + adicionais
+Diferencie trajeto urbano e rodoviário.
+
+<span class="c"># Fase 3 · Formalização</span>
+Após o aceite, preencha modelo_contrato_mestre
+e entregue o contrato em PDF.
+
+<span class="a">Regra de ouro: nunca dê preço sem confirmar
+escadas e ajudantes.</span></code></pre>
+        <p class="prompt-nota">Trecho resumido da instrução, como foi apresentado na disciplina.</p>
+      </div>
+
+      <div class="gem-lado">
+        <h3 class="surge">A base de conhecimento</h3>
+        <p class="surge">Para a IA não inventar preço nem medida, toda resposta se ancora em quatro arquivos escritos pela equipe:</p>
+        <ul class="arquivos">
+          <li class="surge"><span class="ext csv">CSV</span><div><b>Tabela de preços por veículo</b>Taxa de saída, custo por km urbano e rodoviário, franquia, diária de ajudante, adicional noturno e gerenciamento de risco, da Fiorino à carreta.</div></li>
+          <li class="surge"><span class="ext pdf">PDF</span><div><b>Guia de capacidade dos veículos</b>Peso, volume e dimensões de cada veículo, regras de empilhamento e desmontagem.</div></li>
+          <li class="surge"><span class="ext doc">DOC</span><div><b>Dicionário de cubagem</b>Volume médio de cada móvel e eletro (sofá de 3 lugares: 2,2 m³; geladeira: 0,8 m³) e notas de manuseio.</div></li>
+          <li class="surge"><span class="ext doc">DOC</span><div><b>Contrato mestre</b>Modelo com partes, inventário, valor, responsabilidade por danos e regra de cancelamento.</div></li>
+        </ul>
+        <p class="cuidados surge"><b>Cuidados no prompt:</b> ancorar tudo nos arquivos para reduzir alucinação, margem de 15% porque a carga nunca cabe 100% no baú, alerta de upgrade a 90% para evitar viagem refeita, e deixar claro quando o valor é só estimativa.</p>
+      </div>
+    </div>
+
+    <div class="simulador surge" id="simulador">
+      <div class="sim-cab">
+        <h3>Teste a lógica do GEM</h3>
+        <p>Monte uma carga e veja o raciocínio das fases 1 e 2, com os valores das tabelas da equipe. É uma reprodução simplificada: no Gemini, a distância vem do Google Maps e o resultado vira contrato em PDF.</p>
+      </div>
+      <div class="sim-corpo">
+        <div class="sim-itens" id="simItens"></div>
+        <div class="sim-ajustes">
+          <label>Distância <output id="kmVal">12 km</output><input type="range" id="km" min="1" max="120" value="12"></label>
+          <div class="sim-linha"><span>Trajeto</span><div class="seg" role="group" aria-label="Tipo de trajeto"><button type="button" aria-pressed="true" data-traj="urb">Urbano</button><button type="button" aria-pressed="false" data-traj="rod">Rodoviário</button></div></div>
+          <div class="sim-linha"><span>Ajudantes</span><div class="cont"><button type="button" data-aj="-1" aria-label="Menos um ajudante">−</button><output id="ajVal">1</output><button type="button" data-aj="1" aria-label="Mais um ajudante">+</button></div></div>
+          <label class="sim-check"><input type="checkbox" id="noturno"> Frete noturno</label>
+        </div>
+        <div class="sim-resultado" id="simRes" aria-live="polite"></div>
+      </div>
+    </div>
+    <p class="gem-link surge"><a class="link-claro" href="https://gemini.google.com/gem/d675a44ceea0" target="_blank" rel="noopener">Abrir o GEM no Gemini ↗</a> <span>precisa de uma conta Google</span></p>
+  </div>
+</section>
+
+<div class="entrega" id="entrega" aria-hidden="true">
+  <div class="traseira">
+    <div class="bau-tras">
+      <div class="interior">
+        <span class="av-e">LM</span><span class="av-e">FA</span><span class="av-e">RG</span><span class="av-e">RM</span><span class="av-e">DR</span><span class="av-e">RL</span>
+      </div>
+      <div class="porta esq"><i></i></div><div class="porta dir"><i></i></div>
+    </div>
+    <div class="para-choque"><i class="lanterna"></i><span>VEX-0526</span><i class="lanterna"></i></div>
+    <div class="rodas-tras"><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="comprovante">
+    <p class="comp-tit">Comprovante de entrega</p>
+    <ul><li id="ck1">Itens conferidos</li><li id="ck2">Fotos da carga</li><li id="ck3">Assinatura do destinatário</li></ul>
+    <svg class="assinatura" viewBox="0 0 260 70"><path id="assPath" d="M8 50c18-34 26-38 30-20s-6 26 4 8 16-30 22-12-4 22 8 8 14-24 22-6 8 10 18-2 12-16 22-4 6 12 18 2 20-14 34-8 24 10 40 4"/></svg>
+    <p class="comp-ok" id="compOk">Entregue ✓ Quem levou essa carga:</p>
+  </div>
+</div>
+
+<!-- ============ 9. EQUIPE ============ -->
+<section class="bloco" id="equipe" aria-labelledby="t-equipe">
+  <div class="caixa">
+    <div class="cabeca-lado">
+      <div>
+        <p class="etapa surge"><span>9</span>Equipe</p>
+        <h2 class="titulo surge" id="t-equipe">Seis estudantes, três disciplinas.</h2>
+      </div>
+      <p class="intro surge">Projeto do 1º período de Engenharia de Software da Universidade Positivo, no 1º semestre de 2026. Todos participaram de tudo; o quadro mostra quem respondeu por cada etapa, segundo o registro de evidências do relatório. Passe o mouse numa pessoa ou numa etapa.</p>
+    </div>
+
+    <div class="matriz-rolo surge">
+      <table class="matriz" id="matriz">
+        <thead>
+          <tr><th scope="col"><span class="sr">Etapa</span></th>
+            <th scope="col" data-c="0"><span class="av">LM</span><b>Lucas Markovicz Costa</b><small>Pesquisa e requisitos</small><a href="https://github.com/Lucasmkz">@Lucasmkz</a></th>
+            <th scope="col" data-c="1"><span class="av">FA</span><b>Felipe Antonelli Bueno</b><small>Design de UX</small><a href="https://github.com/Felipe-Antonelli">@Felipe-Antonelli</a></th>
+            <th scope="col" data-c="2"><span class="av">RG</span><b>Rafael Gustavo de França Lima</b><small>Design de UI</small></th>
+            <th scope="col" data-c="3"><span class="av">RM</span><b>Ricardo Medeiros Marcato</b><small>Desenvolvimento back-end</small><a href="https://github.com/MMarcatoRicardo">@MMarcatoRicardo</a></th>
+            <th scope="col" data-c="4"><span class="av">DR</span><b>Daniel Ribeiro da Costa</b><small>Desenvolvimento front-end</small><a href="https://github.com/Dev-daniel-01">@Dev-daniel-01</a></th>
+            <th scope="col" data-c="5"><span class="av">RL</span><b>Rafael Leonardo F. de Lima Leal</b><small>Prototipação e testes</small></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Pesquisa com usuários</th><td data-c="0">●</td><td data-c="1">●</td><td data-c="2"></td><td data-c="3"></td><td data-c="4"></td><td data-c="5"></td></tr>
+          <tr><th scope="row">Personas e mapa de empatia</th><td data-c="0"></td><td data-c="1">●</td><td data-c="2"></td><td data-c="3"></td><td data-c="4">●</td><td data-c="5"></td></tr>
+          <tr><th scope="row">Jornada do usuário</th><td data-c="0"></td><td data-c="1">●</td><td data-c="2"></td><td data-c="3"></td><td data-c="4"></td><td data-c="5"></td></tr>
+          <tr><th scope="row">Mapa das telas</th><td data-c="0"></td><td data-c="1"></td><td data-c="2">●</td><td data-c="3">●</td><td data-c="4"></td><td data-c="5"></td></tr>
+          <tr><th scope="row">Wireframes no papel</th><td data-c="0"></td><td data-c="1"></td><td data-c="2">●</td><td data-c="3"></td><td data-c="4"></td><td data-c="5">●</td></tr>
+          <tr><th scope="row">Média fidelidade</th><td data-c="0"></td><td data-c="1">●</td><td data-c="2">●</td><td data-c="3"></td><td data-c="4"></td><td data-c="5"></td></tr>
+          <tr><th scope="row">Design system</th><td data-c="0"></td><td data-c="1"></td><td data-c="2">●</td><td data-c="3">●</td><td data-c="4"></td><td data-c="5"></td></tr>
+          <tr><th scope="row">Alta fidelidade</th><td data-c="0"></td><td data-c="1"></td><td data-c="2"></td><td data-c="3">●</td><td data-c="4">●</td><td data-c="5"></td></tr>
+          <tr><th scope="row">GEM (assistente de IA)</th><td data-c="0"></td><td data-c="1">●</td><td data-c="2"></td><td data-c="3">●</td><td data-c="4"></td><td data-c="5">●</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="orient-tit surge">Orientação</h3>
+    <ul class="orientadores">
+      <li class="surge"><b>Prof. Welington Soares</b><span>Prototipagem de Sistemas Computacionais · pesquisa, requisitos, BPMN e canvas</span></li>
+      <li class="surge"><b>Prof. Evandro Zatti</b><span>Prototipagem de Sistemas Computacionais · casos de uso e fluxo de dados</span></li>
+      <li class="surge"><b>Prof. Fabricio Olivo</b><span>Interface e Jornada do Usuário · personas, jornada, wireframes e protótipo</span></li>
+      <li class="surge"><b>Prof. Sedenilson</b><span>Engenharia de Prompt e Aplicações em IA · GEM</span></li>
+    </ul>
+    <p class="ferramentas surge"><b>Ferramentas:</b> Google Forms, Figma, BPMN (bpmn.io), UML, Mermaid, Google Gemini e HTML/CSS/JavaScript para a versão publicada.</p>
+  </div>
+</section>
+</main>
+
+<footer class="rodape">
+  <div class="caixa">
+    <span>VEXO Fretes é um projeto acadêmico, não um serviço real. Dados fictícios.</span>
+    <nav aria-label="Rodapé">
+      <a href="#inicio">Voltar ao topo ↑</a>
+      <a href="prototipo/">Protótipo</a>
+      <a href="prototipo/design-system.html">Design system</a>
+      <a href="https://github.com/MMarcatoRicardo/vexo-fretes">Código no GitHub</a>
+    </nav>
+  </div>
+</footer>
+
+<dialog class="tela-cheia" id="telaCheia" aria-label="Diagrama em tela cheia">
+  <div class="tc-barra"><span id="tcLeg"></span><button type="button" id="tcFechar" aria-label="Fechar">×</button></div>
+  <div class="tc-corpo" id="tcCorpo"></div>
+</dialog>
+
+<script src="js/site.js?v=3" defer></script>
+</body>
+</html>
