@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Página não encontrada · VEXO Fretes</title>
+<meta name="description" content="Este endereço não existe no VEXO Fretes. Volte ao início ou carregue o caminhão enquanto isso.">
+<meta name="theme-color" content="#0A2540">
+<meta name="robots" content="noindex">
+<!-- Página 404 do VEXO Fretes. O GitHub Pages mostra este arquivo para qualquer endereço que não existe,
+     em qualquer pasta, por isso tudo fica aqui dentro (CSS, ícone e o joguinho).
+     A cena do caminhão vira o jogo: a caixa balança presa no cabo e você solta na hora certa para empilhar na caçamba. -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='116' fill='%230A2540'/%3E%3Cpath d='M128 150h62l66 168 66-168h62L290 380h-68z' fill='%23fff'/%3E%3Ccircle cx='384' cy='372' r='40' fill='%2360A5FA'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root { --navy:#0A2540; --navy7:#1E3A8A; --azul:#2563EB; --azul4:#60A5FA; --claro:#DBEAFE; --caixa:#D19A5B; --suave:cubic-bezier(.2,.7,.2,1); }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { height:100%; overflow:hidden; }
+  body { background:var(--navy); color:#fff; font-family:Inter, system-ui, sans-serif; -webkit-font-smoothing:antialiased;
+    overscroll-behavior:none; touch-action:manipulation; -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent; }
+  a { color:inherit; text-decoration:none; }
+  :focus-visible { outline:3px solid var(--azul4); outline-offset:3px; border-radius:6px; }
+  #jogo { position:fixed; inset:0; width:100%; height:100%; display:block; touch-action:none; }
+
+  .topo { position:fixed; inset:0 0 auto; padding:20px clamp(16px,5vw,64px); z-index:3; display:flex; align-items:center; justify-content:space-between; pointer-events:none; }
+  .topo a { pointer-events:auto; }
+  .marca { font-weight:900; font-size:20px; letter-spacing:4px; display:inline-flex; align-items:baseline; }
+  .marca b { color:var(--azul4); font-weight:900; }
+  .marca small { margin-left:8px; font-size:12px; letter-spacing:.06em; font-weight:600; color:#BFDBFE; text-transform:uppercase; }
+  .hud { text-align:right; opacity:0; transform:translateY(-6px); transition:opacity .3s, transform .3s var(--suave); }
+  .hud b { display:block; font-size:clamp(24px, 4vw, 34px); font-weight:900; line-height:1; font-variant-numeric:tabular-nums; letter-spacing:-1px; }
+  .hud small { display:block; margin-top:6px; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:#93C5FD; }
+  body.jogando .hud { opacity:1; transform:none; }
+
+  main { position:relative; z-index:2; height:100%; display:flex; flex-direction:column; align-items:center; text-align:center;
+    padding:clamp(70px, 11vh, 118px) 16px 0; text-shadow:0 2px 20px rgba(10,37,64,.9); transition:opacity .35s, transform .35s var(--suave); }
+  body.jogando main { opacity:0; transform:translateY(-14px); pointer-events:none; }
+  .kicker { font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:#FCD34D; font-weight:700; display:inline-flex; align-items:center; gap:10px; }
+  .kicker i { width:8px; height:8px; border-radius:50%; background:#FCD34D; animation:pulso 2s infinite; }
+  @keyframes pulso { 0% { box-shadow:0 0 0 0 rgba(252,211,77,.6); } 70%,100% { box-shadow:0 0 0 9px rgba(252,211,77,0); } }
+  .num { font-size:clamp(64px, min(19vw, 15vh), 180px); font-weight:900; line-height:1; margin:8px 0 2px; letter-spacing:-.05em; text-shadow:none;
+    background:linear-gradient(180deg, #fff 30%, rgba(255,255,255,.25)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .num b { color:var(--azul4); -webkit-text-fill-color:var(--azul4); font-weight:900; display:inline-block; animation:balanca 3s ease-in-out infinite; transform-origin:50% -40%; }
+  @keyframes balanca { 0%,100% { transform:rotate(-6deg); } 50% { transform:rotate(6deg); } }
+  h1 { font-weight:800; font-size:clamp(24px, 4vw, 38px); line-height:1.15; letter-spacing:-.8px; }
+  p.lead { color:#DBEAFE; font-size:clamp(15px, 2.2vw, 17px); max-width:470px; margin-top:10px; line-height:1.5; }
+  .placar { margin-top:12px; font-size:15px; }
+  .placar strong { color:#FCD34D; font-weight:700; }
+  .placar[hidden] { display:none; }
+  .acoes { display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin-top:22px; }
+  .btn { display:inline-flex; align-items:center; gap:10px; height:50px; padding:0 24px; border-radius:14px; font-weight:700; font-size:16px; text-shadow:none;
+    transition:background .2s, box-shadow .2s, transform .2s var(--suave), border-color .2s; }
+  .btn-p { background:linear-gradient(135deg, var(--azul), #1E40AF); color:#fff; box-shadow:0 10px 26px rgba(37,99,235,.4); }
+  .btn-p:hover { transform:translateY(-2px); box-shadow:0 14px 32px rgba(37,99,235,.5); }
+  .btn-s { border:1px solid rgba(255,255,255,.35); background:rgba(10,37,64,.5); }
+  .btn-s:hover { border-color:#fff; background:rgba(255,255,255,.06); }
+  .dica { margin-top:18px; font-size:14px; color:#DBEAFE; display:inline-flex; align-items:center; gap:8px; flex-wrap:wrap; justify-content:center; }
+  .dica .sep { color:#64748B; }
+  .dica kbd { font-family:Inter, sans-serif; font-size:13px; font-weight:700; height:26px; padding:0 9px; display:inline-grid; place-items:center;
+    border:1px solid rgba(255,255,255,.4); border-bottom-width:3px; border-radius:6px; color:#fff; text-shadow:none; }
+  .dica .pisca { color:#FCD34D; font-weight:700; animation:respira 1.8s ease-in-out infinite; }
+  @keyframes respira { 50% { opacity:.45; } }
+  .endereco { margin-top:10px; font-size:12px; color:#94A3B8; max-width:90vw; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .endereco code { font-family:ui-monospace, Consolas, monospace; color:#CBD5E1; }
+  .sr { position:fixed; top:0; left:0; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+
+  @media (max-width:520px) { .dica { flex-direction:column; gap:4px; } .dica .sep { display:none; } .marca small { display:none; } }
+  @media (max-width:420px) { .btn { height:46px; padding:0 18px; font-size:15px; } .acoes { gap:10px; margin-top:18px; } .topo { padding:16px; } }
+  @media (max-height:760px) { .endereco { display:none; } }
+  @media (max-height:680px) { main { padding-top:58px; } .num { display:none; } }
+  @media (max-height:600px) { p.lead { display:none; } .acoes { margin-top:12px; } .dica { margin-top:10px; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } }
+</style>
+</head>
+<body>
+<canvas id="jogo" aria-hidden="true"></canvas>
+
+<header class="topo">
+  <a class="marca" data-link="" href="./" aria-label="VEXO Fretes, início">VEX<b>O</b> <small>Fretes</small></a>
+  <div class="hud" aria-hidden="true"><b id="caixas">0</b><small id="hud-recorde"></small></div>
+</header>
+
+<main>
+  <p class="kicker"><i></i>Erro 404</p>
+  <div class="num" aria-hidden="true">4<b>0</b>4</div>
+  <h1>Página não encontrada</h1>
+  <p class="lead">Este endereço não existe ou mudou de lugar. Volte ao início ou, já que está aqui, ajude a carregar o caminhão.</p>
+  <p class="placar" id="placar" hidden></p>
+  <div class="acoes">
+    <a class="btn btn-p" data-link="" href="./">Voltar ao início <span aria-hidden="true">→</span></a>
+    <a class="btn btn-s" data-link="prototipo/" href="prototipo/">Usar o protótipo</a>
+  </div>
+  <p class="dica" id="dica"></p>
+  <p class="endereco">Endereço procurado: <code id="end"></code></p>
+</main>
+<p class="sr" id="aviso" aria-live="polite"></p>
+
+<script>
+  // Mostra o endereço que falhou e aponta os links para a raiz do site (a página pode abrir em qualquer pasta).
+  (function () {
+    var end = document.getElementById('end');
+    end.textContent = decodeURI(location.pathname + location.search);
+    var base = '/';
+    if (/\.github\.io$/.test(location.hostname)) {
+      var parte = location.pathname.split('/')[1];
+      if (parte) base = '/' + parte + '/';            // site de projeto: usuario.github.io/vexo-fretes/
+    } else if (location.protocol === 'file:') {
+      end.parentNode.hidden = true;
+      base = location.href.replace(/[^/]*$/, '');
+    }
+    document.querySelectorAll('[data-link]').forEach(function (a) { a.href = base + a.dataset.link; });
+  })();
+
+  // ===== Carregue o caminhão =====
+  // A caixa corre pendurada no cabo da grua. Espaço (ou toque) solta a caixa: ela cai na pilha da caçamba.
+  // O pedaço que ficar para fora da caixa de baixo cai no chão e a próxima caixa vem mais estreita.
+  // Errou tudo, a caixa cai e a rodada acaba. O placar é o número de caixas carregadas; o recorde fica no navegador.
+  (function () {
+    var cv = document.getElementById('jogo'), ctx = cv.getContext('2d');
+    var hudN = document.getElementById('caixas'), hudRec = document.getElementById('hud-recorde');
+    var placar = document.getElementById('placar'), dica = document.getElementById('dica'), aviso = document.getElementById('aviso');
+    var COR = { navy:'#0A2540', navy8:'#0F2A4F', navy7:'#1E3A8A', azul:'#2563EB', azul4:'#60A5FA', claro:'#DBEAFE', amarelo:'#FCD34D' };
+    var TONS = ['#D19A5B', '#C58A4A', '#DDAA6E', '#BF8547'];
+    var REC_KEY = 'vexo-fretes-404-recorde';
+    var calmo = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var toque = window.matchMedia && matchMedia('(pointer: coarse)').matches;
+    var W, H, chao, BH, BW0, cacamba, cab, deck, topoTexto;
+    var s = { modo:'parado', pilha:[], movel:null, cai:null, pedacos:[], cam:0, camAlvo:0, n:0, tremor:0, trava:0, perfeito:0, t:0 };
+
+    function lerRecorde() { try { return parseInt(localStorage.getItem(REC_KEY), 10) || 0; } catch (e) { return 0; } }
+    function salvarRecorde(v) { try { localStorage.setItem(REC_KEY, String(v)); } catch (e) { /* sem armazenamento: tudo bem */ } }
+    function fmt(n) { return n + (n === 1 ? ' caixa' : ' caixas'); }
+    function rr(x, y, w, h, r) { r = Math.min(r, w / 2, h / 2); ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+
+    function textoDica(fim) {
+      var comeco = fim ? 'Caiu! ' : '';
+      if (toque) dica.innerHTML = '<span>' + comeco + '<span class="pisca">Toque na tela para ' + (fim ? 'tentar de novo' : 'carregar') + '</span></span><span class="sep">·</span><span>solte a caixa em cima da pilha</span>';
+      else dica.innerHTML = comeco + '<kbd>Espaço</kbd> <span class="pisca">' + (fim ? 'para tentar de novo' : 'para carregar') + '</span><span class="sep">·</span><span>solte a caixa em cima da pilha</span>';
+    }
+
+    function medir() {
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = innerWidth; H = innerHeight;
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      chao = H - Math.max(26, H * 0.06);
+      BH = Math.max(24, Math.min(36, H * 0.042));
+      BW0 = Math.max(104, Math.min(176, W * 0.3));
+      var bedW = BW0 + 36, cabW = BW0 * 0.6, total = bedW + cabW + 8;
+      var x0 = W / 2 - total / 2;
+      deck = chao - BH * 1.35;                                     // altura da caçamba (onde a pilha começa)
+      cacamba = { x:x0, w:bedW };
+      cab = { x:x0 + bedW + 8, w:cabW, h:BH * 2.9 };
+      var endEl = document.querySelector('.endereco');
+      topoTexto = Math.max(dica.getBoundingClientRect().bottom, endEl.offsetParent ? endEl.getBoundingClientRect().bottom : 0);
+      if (s.modo === 'parado') montarCena();
+    }
+
+    function centro() { return cacamba.x + cacamba.w / 2; }
+    function topoPilha() { return deck - s.pilha.length * BH; }                   // y do topo da pilha (mundo)
+    function caixaDeBaixo() { return s.pilha.length ? s.pilha[s.pilha.length - 1] : { x:cacamba.x + 6, w:cacamba.w - 12 }; }
+    function tom() { return TONS[Math.floor(Math.random() * TONS.length)]; }
+
+    // a caixa corre numa faixa em volta da caçamba (não na tela inteira), para o jogo ter ritmo
+    function limites() {
+      var folga = Math.max(BW0 * 0.9, 90);
+      return [Math.max(14, cacamba.x - folga), Math.min(W - 14, cacamba.x + cacamba.w + folga)];
+    }
+    function novaMovel(w, vel) {
+      var esq = Math.random() < 0.5, lim = limites();
+      s.movel = { x: esq ? lim[0] : lim[1] - w, w:w, dir: esq ? 1 : -1, vel:vel, cor:tom(), fragil: Math.random() < 0.25 };
+    }
+    function alturaMovel() {
+      // a caixa corre sempre um pouco acima da pilha; em repouso, logo abaixo do texto
+      var y = topoPilha() - BH * 2.6;
+      if (s.modo === 'parado') y = Math.min(topoPilha() - BH * 1.6, Math.max(topoTexto + 34, topoPilha() - BH * 6));
+      return y;
+    }
+
+    function montarCena() {
+      // repouso: duas caixas já na caçamba e uma balançando no cabo
+      if (s.pilha.length > 3 || !s.pilha.length) {
+        s.pilha = [ { x:centro() - BW0 / 2, w:BW0, cor:TONS[0], fragil:false }, { x:centro() - BW0 / 2 + 6, w:BW0 - 12, cor:TONS[2], fragil:true } ];
+      }
+      s.cam = s.camAlvo = 0; s.cai = null;
+      novaMovel(BW0 - 12, calmo ? 0 : 70);
+    }
+
+    function comecar() {
+      if (performance.now() < s.trava) return;
+      s.modo = 'jogo'; s.n = 0; s.pedacos = []; s.cai = null; s.t = 0;
+      s.pilha = []; s.cam = s.camAlvo = 0;
+      novaMovel(BW0, 170);
+      document.body.classList.add('jogando');
+      hudN.textContent = '0';
+      var r = lerRecorde(); hudRec.textContent = r ? 'recorde ' + fmt(r) : 'primeira carga';
+      aviso.textContent = 'Começou. Aperte espaço para soltar cada caixa.';
+    }
+
+    function soltar() {
+      if (s.modo !== 'jogo' || s.cai || !s.movel) return;
+      var m = s.movel; s.movel = null;
+      s.cai = { x:m.x, w:m.w, y:alturaMovel(), vy:0, cor:m.cor, fragil:m.fragil };
+    }
+
+    function pousar(c) {
+      var b = caixaDeBaixo();
+      var esq = Math.max(c.x, b.x), dir = Math.min(c.x + c.w, b.x + b.w), sobra = dir - esq;
+      if (sobra <= 2) { perder(c); return; }
+      if (Math.abs(c.x - b.x) < 5 && s.pilha.length) { c.x = b.x; c.w = Math.min(c.w, b.w); s.perfeito = 0.9; }     // encaixe perfeito: não perde largura
+      else {
+        if (c.x < esq) s.pedacos.push({ x:c.x, w:esq - c.x, y:c.y, vy:-60, vx:-70, rot:0, vr:-2.4, cor:c.cor });
+        if (c.x + c.w > dir) s.pedacos.push({ x:dir, w:c.x + c.w - dir, y:c.y, vy:-60, vx:70, rot:0, vr:2.4, cor:c.cor });
+        c.x = esq; c.w = sobra;
+      }
+      s.pilha.push({ x:c.x, w:c.w, cor:c.cor, fragil:c.fragil });
+      s.n++; hudN.textContent = s.n; s.tremor = 0.12;
+      // a câmera sobe para manter a pilha no meio da tela
+      s.camAlvo = Math.max(0, (H * 0.55) - topoPilha());
+      novaMovel(c.w, Math.min(380, 170 + s.n * 12));
+    }
+
+    function perder(c) {
+      s.pedacos.push({ x:c.x, w:c.w, y:c.y, vy:0, vx:(c.x + c.w / 2 < centro() ? -90 : 90), rot:0, vr:(c.x < centro() ? -3 : 3), cor:c.cor, fragil:c.fragil });
+      s.modo = 'fim'; s.tremor = 0.35;
+      var r = lerRecorde(), novo = s.n > r;
+      if (novo) salvarRecorde(s.n);
+      placar.hidden = false;
+      placar.innerHTML = novo ? '<strong>Novo recorde: ' + fmt(s.n) + '</strong>' : 'Você carregou <strong>' + fmt(s.n) + '</strong> · recorde ' + fmt(r);
+      aviso.textContent = 'A caixa caiu. Você carregou ' + fmt(s.n) + (novo ? ', novo recorde.' : '.');
+      setTimeout(function () {
+        s.modo = 'parado'; s.trava = performance.now() + 450;
+        document.body.classList.remove('jogando');
+        textoDica(true); medir();
+      }, 1100);
+    }
+
+    function atualizar(dt) {
+      s.t += dt;
+      var m = s.movel;
+      if (m) {
+        var lim = limites();
+        m.x += m.dir * m.vel * dt;
+        if (m.x < lim[0]) { m.x = lim[0]; m.dir = 1; }
+        if (m.x + m.w > lim[1]) { m.x = lim[1] - m.w; m.dir = -1; }
+      }
+      if (s.cai) {
+        s.cai.vy += 2600 * dt; s.cai.y += s.cai.vy * dt;
+        if (s.cai.y + BH >= topoPilha()) { s.cai.y = topoPilha() - BH; var c = s.cai; s.cai = null; pousar(c); }
+      }
+      s.pedacos.forEach(function (p) { p.vy += 2200 * dt; p.y += p.vy * dt; p.x += p.vx * dt; p.rot += p.vr * dt; });
+      s.pedacos = s.pedacos.filter(function (p) { return p.y + s.cam < H + 200; });
+      s.cam += (s.camAlvo - s.cam) * Math.min(1, dt * 5);
+      if (s.tremor > 0) s.tremor -= dt;
+      if (s.perfeito > 0) s.perfeito -= dt;
+    }
+
+    // ---------- desenho ----------
+    function caixa(x, y, w, cor, fragil, alpha) {
+      ctx.globalAlpha = alpha == null ? 1 : alpha;
+      ctx.fillStyle = cor; rr(x, y, w, BH, 3); ctx.fill();
+      ctx.fillStyle = 'rgba(0,0,0,.12)'; ctx.fillRect(x, y + BH - 5, w, 5);
+      ctx.fillStyle = 'rgba(255,255,255,.16)'; ctx.fillRect(x, y, w, 3);
+      if (w > 18) { ctx.fillStyle = 'rgba(120,72,28,.35)'; ctx.fillRect(x + w / 2 - 4, y, 8, BH); }       // fita
+      if (fragil && w > 62) {
+        ctx.fillStyle = 'rgba(255,255,255,.9)'; rr(x + 6, y + BH * 0.3, Math.min(48, w * 0.32), BH * 0.4, 2); ctx.fill();
+        ctx.fillStyle = '#B91C1C'; ctx.font = '800 ' + Math.round(BH * 0.26) + 'px Inter, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText('FRÁGIL', x + 6 + Math.min(48, w * 0.32) / 2, y + BH * 0.5 + 0.5);
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    function caminhao(off) {
+      var y = chao + off, bx = cacamba.x, bw = cacamba.w, cx = cab.x, cw = cab.w, ch = cab.h, rodaR = BH * 0.55;
+      // chassi e caçamba
+      ctx.fillStyle = '#0B1B33'; ctx.fillRect(bx - 4, deck + off + BH * 0.3, bw + cw + 20, BH * 0.5);
+      ctx.fillStyle = COR.navy7; rr(bx, deck + off, bw, BH * 0.36, 3); ctx.fill();
+      ctx.fillStyle = '#93C5FD'; ctx.fillRect(bx, deck + off, bw, 2);
+      ctx.fillStyle = COR.navy7; ctx.fillRect(bx, deck + off - BH * 0.6, 6, BH * 0.6);                 // grade traseira
+      // cabine
+      ctx.fillStyle = COR.azul; rr(cx, y - ch - rodaR * 0.4, cw, ch, 10); ctx.fill();
+      ctx.fillStyle = '#1D4ED8'; ctx.fillRect(cx, y - rodaR * 0.4 - ch * 0.28, cw, ch * 0.28);
+      ctx.fillStyle = '#BFDBFE'; rr(cx + cw * 0.45, y - ch - rodaR * 0.4 + ch * 0.12, cw * 0.44, ch * 0.34, 6); ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.fillRect(cx + cw * 0.5, y - ch - rodaR * 0.4 + ch * 0.16, cw * 0.08, ch * 0.24);
+      ctx.fillStyle = '#FCD34D'; rr(cx + cw - 6, y - rodaR * 0.4 - ch * 0.42, 6, ch * 0.12, 2); ctx.fill();    // farol
+      if (cw > 60) { ctx.fillStyle = '#fff'; ctx.font = '900 ' + Math.round(ch * 0.15) + 'px Inter, sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+        ctx.fillText('VEXO', cx + cw * 0.08, y - rodaR * 0.4 - ch * 0.5); }
+      // rodas
+      [bx + bw * 0.25, bx + bw * 0.62, cx + cw * 0.58].forEach(function (rx) {
+        ctx.fillStyle = '#05101F'; ctx.beginPath(); ctx.arc(rx, y - rodaR * 0.05, rodaR, 0, 7); ctx.fill();
+        ctx.fillStyle = '#94A3B8'; ctx.beginPath(); ctx.arc(rx, y - rodaR * 0.05, rodaR * 0.42, 0, 7); ctx.fill();
+      });
+    }
+
+    function desenhar() {
+      ctx.save();
+      if (s.tremor > 0) ctx.translate((Math.random() - 0.5) * 10 * s.tremor, (Math.random() - 0.5) * 6 * s.tremor);
+      var g = ctx.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, '#0A2540'); g.addColorStop(1, '#14326B');
+      ctx.fillStyle = g; ctx.fillRect(-20, -20, W + 40, H + 40);
+      var off = s.cam;
+
+      // prédios ao fundo
+      ctx.fillStyle = 'rgba(96,165,250,.07)';
+      for (var i = 0, x = -10; x < W + 40; i++) { var bw = 50 + (i * 37) % 60, bh = 70 + (i * 53) % 150; ctx.fillRect(x, chao + off - bh, bw, bh); x += bw + 10; }
+      // chão e faixa da rua
+      ctx.fillStyle = '#081C33'; ctx.fillRect(-20, chao + off, W + 40, H);
+      ctx.fillStyle = 'rgba(219,234,254,.25)';
+      for (var fx = (s.t * 0) % 60; fx < W; fx += 60) ctx.fillRect(fx, chao + off + Math.max(10, (H - chao) * 0.45), 30, 3);
+
+      caminhao(off);
+      s.pilha.forEach(function (b, k) { caixa(b.x, deck - (k + 1) * BH + off, b.w, b.cor, b.fragil); });
+
+      // cabo da grua + caixa correndo
+      var m = s.movel;
+      if (m) {
+        var my = alturaMovel() + off, mx = m.x + m.w / 2;
+        ctx.strokeStyle = 'rgba(219,234,254,.55)'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(mx, s.modo === 'parado' ? Math.min(my - 20, topoTexto + 8) : -10); ctx.lineTo(mx, my - 8); ctx.stroke();
+        ctx.fillStyle = COR.amarelo; rr(mx - 9, my - 12, 18, 6, 2); ctx.fill();
+        caixa(m.x, my, m.w, m.cor, m.fragil);
+        // guia: sombra de onde a caixa vai cair
+        if (s.modo === 'jogo') { ctx.fillStyle = 'rgba(96,165,250,.16)'; ctx.fillRect(m.x, my + BH, m.w, topoPilha() + off - my - BH); }
+      }
+      if (s.cai) caixa(s.cai.x, s.cai.y + off, s.cai.w, s.cai.cor, s.cai.fragil);
+      s.pedacos.forEach(function (p) {
+        ctx.save(); ctx.translate(p.x + p.w / 2, p.y + off + BH / 2); ctx.rotate(p.rot); caixa(-p.w / 2, -BH / 2, p.w, p.cor, p.fragil); ctx.restore();
+      });
+      if (s.perfeito > 0 && s.pilha.length) {
+        var t = s.pilha[s.pilha.length - 1];
+        ctx.globalAlpha = Math.min(1, s.perfeito * 2); ctx.fillStyle = COR.amarelo; ctx.font = '800 15px Inter, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+        ctx.fillText('Encaixe perfeito!', t.x + t.w / 2, topoPilha() + off - 8 - (0.9 - s.perfeito) * 30); ctx.globalAlpha = 1;
+      }
+      ctx.restore();
+    }
+
+    var antes = 0;
+    function passo(agora) {
+      var dt = Math.min(0.05, (agora - (antes || agora)) / 1000); antes = agora;
+      atualizar(dt); desenhar();
+      requestAnimationFrame(passo);
+    }
+
+    function acao() { if (s.modo === 'parado') comecar(); else if (s.modo === 'jogo') soltar(); }
+    addEventListener('keydown', function (e) {
+      if (e.key === ' ' || e.key === 'Spacebar' || e.key === 'ArrowDown') {
+        if (e.target.closest && e.target.closest('a, button') && s.modo === 'parado' && e.key !== ' ') return;
+        e.preventDefault(); acao();
+      }
+    });
+    document.addEventListener('pointerdown', function (e) {
+      if (e.target.closest && e.target.closest('a, button')) return;
+      acao();
+    });
+    addEventListener('resize', medir);
+
+    if (/[?&]teste/.test(location.search)) window.__vexo404 = { s:s, centro:function () { var b = caixaDeBaixo(); return b.x + b.w / 2; } };   // só para teste automático
+    textoDica(false);
+    var r0 = lerRecorde();
+    if (r0) { placar.hidden = false; placar.innerHTML = 'Seu recorde: <strong>' + fmt(r0) + '</strong>'; }
+    medir();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(medir);
+    requestAnimationFrame(passo);
+  })();
+</script>
+</body>
+</html>
