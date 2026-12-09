@@ -1,0 +1,921 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" xmlns:color="http://www.omg.org/spec/BPMN/non-normative/color/1.0" id="vexo_v3" targetNamespace="http://vexo.com.br/bpmn/v3" exporter="bpmn-js (https://demo.bpmn.io)" exporterVersion="18.13.2">
+  <collaboration id="collab_vexo">
+    <participant id="pool_vexo" name="VEXO – Jornada Completa do Frete" processRef="proc_vexo" />
+  </collaboration>
+  <process id="proc_vexo" isExecutable="false">
+    <laneSet id="ls1">
+      <lane id="lane_pg" name="Sistema de Pagamento">
+        <flowNodeRef>t_hist_pgto</flowNodeRef>
+        <flowNodeRef>t_processar</flowNodeRef>
+        <flowNodeRef>gw_pgto</flowNodeRef>
+        <flowNodeRef>t_falha</flowNodeRef>
+        <flowNodeRef>gw_retry</flowNodeRef>
+        <flowNodeRef>t_cancelar_pgto</flowNodeRef>
+        <flowNodeRef>ev_pgto_err</flowNodeRef>
+      </lane>
+      <lane id="lane_si" name="Sistema / Algoritmo">
+        <flowNodeRef>t_verif_doc</flowNodeRef>
+        <flowNodeRef>gw_doc</flowNodeRef>
+        <flowNodeRef>t_bloquear</flowNodeRef>
+        <flowNodeRef>t_calcular</flowNodeRef>
+        <flowNodeRef>t_sugerir</flowNodeRef>
+        <flowNodeRef>t_buscar</flowNodeRef>
+        <flowNodeRef>t_contrato</flowNodeRef>
+        <flowNodeRef>t_notif</flowNodeRef>
+        <flowNodeRef>t_hist_frete</flowNodeRef>
+        <flowNodeRef>t_comissao</flowNodeRef>
+        <flowNodeRef>t_suporte</flowNodeRef>
+      </lane>
+      <lane id="lane_aj" name="Ajudante">
+        <flowNodeRef>Activity_1owpjfu</flowNodeRef>
+        <flowNodeRef>t_aj_receber</flowNodeRef>
+        <flowNodeRef>t_aj_recusar</flowNodeRef>
+        <flowNodeRef>gw_aj_aceitar</flowNodeRef>
+        <flowNodeRef>t_aj_apoiar</flowNodeRef>
+        <flowNodeRef>t_aj_avaliar</flowNodeRef>
+        <flowNodeRef>Activity_1xwadeh</flowNodeRef>
+      </lane>
+      <lane id="lane_mo" name="Motorista">
+        <flowNodeRef>t_receber</flowNodeRef>
+        <flowNodeRef>gw_aceitar</flowNodeRef>
+        <flowNodeRef>t_iniciar</flowNodeRef>
+        <flowNodeRef>t_verificar</flowNodeRef>
+        <flowNodeRef>t_cad_veiculo</flowNodeRef>
+        <flowNodeRef>t_recusar</flowNodeRef>
+        <flowNodeRef>t_mot_avaliar</flowNodeRef>
+        <flowNodeRef>t_finalizar</flowNodeRef>
+        <flowNodeRef>Activity_0up9ft4</flowNodeRef>
+      </lane>
+      <lane id="lane_cl" name="Cliente">
+        <flowNodeRef>t_add_ajudante</flowNodeRef>
+        <flowNodeRef>gw_cancelar</flowNodeRef>
+        <flowNodeRef>t_escolher</flowNodeRef>
+        <flowNodeRef>t_chat</flowNodeRef>
+        <flowNodeRef>t_rastrear</flowNodeRef>
+        <flowNodeRef>ev_start</flowNodeRef>
+        <flowNodeRef>t_cadastro</flowNodeRef>
+        <flowNodeRef>t_criar</flowNodeRef>
+        <flowNodeRef>t_agendar</flowNodeRef>
+        <flowNodeRef>gw_ajudante</flowNodeRef>
+        <flowNodeRef>t_estimativa</flowNodeRef>
+        <flowNodeRef>t_cancelar</flowNodeRef>
+        <flowNodeRef>ev_cancelado</flowNodeRef>
+        <flowNodeRef>t_descrever</flowNodeRef>
+        <flowNodeRef>t_reg_prob</flowNodeRef>
+        <flowNodeRef>gw_problema</flowNodeRef>
+        <flowNodeRef>ev_fim</flowNodeRef>
+        <flowNodeRef>t_avaliar</flowNodeRef>
+        <flowNodeRef>t_confirmar</flowNodeRef>
+      </lane>
+    </laneSet>
+    <userTask id="t_add_ajudante" name="Adicionar ajudante ao frete">
+      <incoming>sf_aj_sim</incoming>
+      <outgoing>sf_addaj</outgoing>
+    </userTask>
+    <exclusiveGateway id="gw_cancelar" name="Cancelar?">
+      <incoming>sf06</incoming>
+      <outgoing>sf_can_sim</outgoing>
+      <outgoing>sf_can_nao</outgoing>
+    </exclusiveGateway>
+    <userTask id="t_escolher" name="Escolher motorista disponível">
+      <incoming>sf_can_nao</incoming>
+      <outgoing>sf_esc_mo</outgoing>
+      <outgoing>sf_esc_chat</outgoing>
+    </userTask>
+    <userTask id="t_chat" name="Chat com motorista">
+      <incoming>sf_esc_chat</incoming>
+      <outgoing>sf_chat_rastr</outgoing>
+    </userTask>
+    <userTask id="t_rastrear" name="Rastrear em tempo real">
+      <incoming>sf_chat_rastr</incoming>
+      <outgoing>sf_rastr_conf</outgoing>
+    </userTask>
+    <userTask id="t_receber" name="Receber solicitação de frete">
+      <incoming>sf_esc_mo</incoming>
+      <incoming>sf_rec_loop</incoming>
+      <incoming>Flow_0um1tgd</incoming>
+      <outgoing>sf_rec_gw</outgoing>
+    </userTask>
+    <exclusiveGateway id="gw_aceitar" name="Aceitar?">
+      <incoming>sf_rec_gw</incoming>
+      <outgoing>sf_ace_sim</outgoing>
+      <outgoing>sf_ace_nao</outgoing>
+    </exclusiveGateway>
+    <userTask id="t_iniciar" name="Iniciar frete">
+      <incoming>sf_ace_sim</incoming>
+      <outgoing>sf_ini_ver</outgoing>
+      <outgoing>Flow_1qi1r71</outgoing>
+    </userTask>
+    <userTask id="t_verificar" name="Verificar itens antes da coleta">
+      <incoming>sf_ini_ver</incoming>
+      <outgoing>sf_ver_fin</outgoing>
+    </userTask>
+    <startEvent id="ev_start" name="Início">
+      <outgoing>sf01</outgoing>
+    </startEvent>
+    <userTask id="t_cadastro" name="Cadastrar conta">
+      <incoming>sf01</incoming>
+      <outgoing>sf02</outgoing>
+      <outgoing>Flow_0oh1q80</outgoing>
+    </userTask>
+    <userTask id="t_cad_veiculo" name="Cadastrar veículo e documentos">
+      <outgoing>Flow_0r3oag7</outgoing>
+    </userTask>
+    <userTask id="t_criar" name="Informar origem e destino">
+      <incoming>sf02</incoming>
+      <incoming>Flow_0n7vvam</incoming>
+      <outgoing>sf03</outgoing>
+    </userTask>
+    <userTask id="t_agendar" name="Agendar data e horário">
+      <incoming>sf_buscar_agendar</incoming>
+      <outgoing>sf05</outgoing>
+    </userTask>
+    <exclusiveGateway id="gw_ajudante" name="Carga pesada?">
+      <incoming>sf05</incoming>
+      <outgoing>sf_aj_sim</outgoing>
+      <outgoing>sf_aj_nao</outgoing>
+    </exclusiveGateway>
+    <userTask id="t_estimativa" name="Visualizar estimativa de preço">
+      <incoming>sf_aj_nao</incoming>
+      <incoming>sf_addaj</incoming>
+      <outgoing>sf06</outgoing>
+    </userTask>
+    <userTask id="t_cancelar" name="Cancelar frete (taxa aplicada)">
+      <incoming>sf_can_sim</incoming>
+      <outgoing>sf_can_end</outgoing>
+    </userTask>
+    <endEvent id="ev_cancelado" name="Cancelado">
+      <incoming>sf_can_end</incoming>
+      <terminateEventDefinition />
+    </endEvent>
+    <userTask id="t_descrever" name="Descrever itens da carga">
+      <incoming>sf03</incoming>
+    </userTask>
+    <serviceTask id="t_verif_doc" name="Verificar CNH e documentos">
+      <incoming>Flow_0oh1q80</incoming>
+      <incoming>Flow_0r3oag7</incoming>
+      <incoming>Flow_1gkswd0</incoming>
+      <outgoing>sf_vd_gw</outgoing>
+    </serviceTask>
+    <exclusiveGateway id="gw_doc" name="Documentos OK?">
+      <incoming>sf_vd_gw</incoming>
+      <outgoing>sf_doc_nao</outgoing>
+      <outgoing>Flow_0n7vvam</outgoing>
+      <outgoing>Flow_0um1tgd</outgoing>
+      <outgoing>Flow_0gvky2z</outgoing>
+    </exclusiveGateway>
+    <serviceTask id="t_bloquear" name="Bloquear cadastro e notificar">
+      <incoming>sf_doc_nao</incoming>
+    </serviceTask>
+    <serviceTask id="t_calcular" name="Calcular estimativa (distância + carga)">
+      <incoming>sf_des_calc</incoming>
+      <outgoing>sf_calc_sug</outgoing>
+    </serviceTask>
+    <serviceTask id="t_sugerir" name="Sugerir ajudante se carga pesada">
+      <incoming>sf_calc_sug</incoming>
+      <outgoing>sf_sug_bus</outgoing>
+      <outgoing>sf_sug_aj</outgoing>
+    </serviceTask>
+    <serviceTask id="t_buscar" name="Buscar motoristas disponíveis">
+      <incoming>sf_sug_bus</incoming>
+      <outgoing>sf_buscar_agendar</outgoing>
+    </serviceTask>
+    <serviceTask id="t_contrato" name="Gerar contrato digital">
+      <incoming>Flow_1qi1r71</incoming>
+      <outgoing>sf_cont_notif</outgoing>
+      <outgoing>sf_cont_aj</outgoing>
+    </serviceTask>
+    <userTask id="Activity_1owpjfu" name="Cadastrar documentos">
+      <outgoing>Flow_1gkswd0</outgoing>
+    </userTask>
+    <userTask id="t_aj_receber" name="Receber chamado de ajuda">
+      <incoming>sf_sug_aj</incoming>
+      <incoming>sf_aj_rec_loop</incoming>
+      <incoming>Flow_0gvky2z</incoming>
+      <outgoing>sf_aj_rec_gw</outgoing>
+    </userTask>
+    <userTask id="t_aj_recusar" name="Recusar ajuda">
+      <incoming>sf_aj_ace_nao</incoming>
+      <outgoing>sf_aj_rec_loop</outgoing>
+    </userTask>
+    <exclusiveGateway id="gw_aj_aceitar" name="Aceitar?">
+      <incoming>sf_aj_rec_gw</incoming>
+      <outgoing>sf_aj_ace_sim</outgoing>
+      <outgoing>sf_aj_ace_nao</outgoing>
+    </exclusiveGateway>
+    <userTask id="t_aj_apoiar" name="Apoiar no carregamento / descarregamento">
+      <incoming>sf_aj_ace_sim</incoming>
+      <incoming>sf_cont_aj</incoming>
+      <outgoing>sf_aj_ap_av</outgoing>
+    </userTask>
+    <userTask id="t_recusar" name="Recusar solicitação">
+      <incoming>sf_ace_nao</incoming>
+      <outgoing>sf_rec_loop</outgoing>
+    </userTask>
+    <userTask id="t_reg_prob" name="Registrar problema (danos / ausências)">
+      <incoming>sf_prob_sim</incoming>
+      <outgoing>sf_prob_proc</outgoing>
+      <outgoing>sf_prob_sup</outgoing>
+    </userTask>
+    <serviceTask id="t_hist_pgto" name="Registrar histórico de pagamento">
+      <incoming>sf_pgto_sim</incoming>
+      <outgoing>Flow_10enl1u</outgoing>
+      <outgoing>Flow_18iiy5k</outgoing>
+    </serviceTask>
+    <userTask id="t_processar" name="Processar pagamento (cartão / Pix)">
+      <incoming>sf_prob_nao</incoming>
+      <incoming>sf_prob_proc</incoming>
+      <incoming>sf_com_proc</incoming>
+      <incoming>sf_retry_sim</incoming>
+      <outgoing>sf_proc_gw</outgoing>
+    </userTask>
+    <exclusiveGateway id="gw_pgto" name="Aprovado?">
+      <incoming>sf_proc_gw</incoming>
+      <outgoing>sf_pgto_sim</outgoing>
+      <outgoing>sf_pgto_nao</outgoing>
+      <outgoing>Flow_1a54tex</outgoing>
+    </exclusiveGateway>
+    <exclusiveGateway id="gw_problema" name="Problema na entrega?">
+      <incoming>sf_conf_gw</incoming>
+      <outgoing>sf_prob_sim</outgoing>
+      <outgoing>sf_prob_nao</outgoing>
+    </exclusiveGateway>
+    <endEvent id="ev_fim" name="Frete concluído">
+      <incoming>sf_av_fim</incoming>
+    </endEvent>
+    <userTask id="t_avaliar" name="Avaliar motorista e ajudante">
+      <incoming>Flow_1a54tex</incoming>
+      <outgoing>sf_av_fim</outgoing>
+    </userTask>
+    <serviceTask id="t_notif" name="Enviar notificações de início">
+      <incoming>sf_cont_notif</incoming>
+    </serviceTask>
+    <userTask id="t_aj_avaliar" name="Avaliar cliente">
+      <incoming>sf_aj_ap_av</incoming>
+    </userTask>
+    <userTask id="t_mot_avaliar" name="Avaliar cliente">
+      <incoming>sf_fin_mot_av</incoming>
+      <outgoing>sf_mot_av_out</outgoing>
+    </userTask>
+    <userTask id="t_finalizar" name="Finalizar frete">
+      <incoming>sf_ver_fin</incoming>
+      <outgoing>sf_fin_conf</outgoing>
+      <outgoing>sf_fin_com</outgoing>
+      <outgoing>sf_fin_mot_av</outgoing>
+    </userTask>
+    <userTask id="t_confirmar" name="Confirmar entrega dos itens">
+      <incoming>sf_rastr_conf</incoming>
+      <incoming>sf_fin_conf</incoming>
+      <outgoing>sf_conf_gw</outgoing>
+    </userTask>
+    <serviceTask id="t_hist_frete" name="Registrar histórico de fretes">
+      <incoming>sf_mot_av_out</incoming>
+    </serviceTask>
+    <serviceTask id="t_comissao" name="Aplicar comissão da plataforma">
+      <incoming>sf_fin_com</incoming>
+      <outgoing>sf_com_proc</outgoing>
+    </serviceTask>
+    <serviceTask id="t_suporte" name="Suporte automatizado (chatbot)">
+      <incoming>sf_prob_sup</incoming>
+    </serviceTask>
+    <userTask id="t_falha" name="Notificar falha no pagamento">
+      <incoming>sf_pgto_nao</incoming>
+      <outgoing>sf_falha_gw</outgoing>
+    </userTask>
+    <exclusiveGateway id="gw_retry" name="Tentar novamente?">
+      <incoming>sf_falha_gw</incoming>
+      <outgoing>sf_retry_sim</outgoing>
+      <outgoing>sf_retry_nao</outgoing>
+    </exclusiveGateway>
+    <userTask id="t_cancelar_pgto" name="Cancelar frete por inadimplência">
+      <incoming>sf_retry_nao</incoming>
+      <outgoing>sf_cpgto_end</outgoing>
+    </userTask>
+    <endEvent id="ev_pgto_err" name="Cancelado (falha financeira)">
+      <incoming>sf_cpgto_end</incoming>
+      <terminateEventDefinition />
+    </endEvent>
+    <userTask id="Activity_0up9ft4" name="Pagamento Motorista">
+      <incoming>Flow_18iiy5k</incoming>
+    </userTask>
+    <userTask id="Activity_1xwadeh" name="Pagamento Ajudante">
+      <incoming>Flow_10enl1u</incoming>
+    </userTask>
+    <sequenceFlow id="sf_aj_sim" name="Sim" sourceRef="gw_ajudante" targetRef="t_add_ajudante" />
+    <sequenceFlow id="sf_addaj" sourceRef="t_add_ajudante" targetRef="t_estimativa" />
+    <sequenceFlow id="sf06" sourceRef="t_estimativa" targetRef="gw_cancelar" />
+    <sequenceFlow id="sf_can_sim" name="Sim" sourceRef="gw_cancelar" targetRef="t_cancelar" />
+    <sequenceFlow id="sf_can_nao" name="Não" sourceRef="gw_cancelar" targetRef="t_escolher" />
+    <sequenceFlow id="sf_esc_mo" sourceRef="t_escolher" targetRef="t_receber" />
+    <sequenceFlow id="sf_esc_chat" sourceRef="t_escolher" targetRef="t_chat" />
+    <sequenceFlow id="sf_chat_rastr" sourceRef="t_chat" targetRef="t_rastrear" />
+    <sequenceFlow id="sf_rastr_conf" sourceRef="t_rastrear" targetRef="t_confirmar" />
+    <sequenceFlow id="sf_rec_loop" sourceRef="t_recusar" targetRef="t_receber" />
+    <sequenceFlow id="Flow_0um1tgd" sourceRef="gw_doc" targetRef="t_receber" />
+    <sequenceFlow id="sf_rec_gw" sourceRef="t_receber" targetRef="gw_aceitar" />
+    <sequenceFlow id="sf_ace_sim" name="Sim" sourceRef="gw_aceitar" targetRef="t_iniciar" />
+    <sequenceFlow id="sf_ace_nao" name="Não" sourceRef="gw_aceitar" targetRef="t_recusar" />
+    <sequenceFlow id="sf_ini_ver" sourceRef="t_iniciar" targetRef="t_verificar" />
+    <sequenceFlow id="Flow_1qi1r71" sourceRef="t_iniciar" targetRef="t_contrato" />
+    <sequenceFlow id="sf_ver_fin" sourceRef="t_verificar" targetRef="t_finalizar" />
+    <sequenceFlow id="sf01" sourceRef="ev_start" targetRef="t_cadastro" />
+    <sequenceFlow id="sf02" sourceRef="t_cadastro" targetRef="t_criar" />
+    <sequenceFlow id="Flow_0oh1q80" sourceRef="t_cadastro" targetRef="t_verif_doc" />
+    <sequenceFlow id="Flow_0r3oag7" sourceRef="t_cad_veiculo" targetRef="t_verif_doc" />
+    <sequenceFlow id="Flow_0n7vvam" sourceRef="gw_doc" targetRef="t_criar" />
+    <sequenceFlow id="sf03" sourceRef="t_criar" targetRef="t_descrever" />
+    <sequenceFlow id="sf_buscar_agendar" sourceRef="t_buscar" targetRef="t_agendar" />
+    <sequenceFlow id="sf05" sourceRef="t_agendar" targetRef="gw_ajudante" />
+    <sequenceFlow id="sf_aj_nao" name="Não" sourceRef="gw_ajudante" targetRef="t_estimativa" />
+    <sequenceFlow id="sf_can_end" sourceRef="t_cancelar" targetRef="ev_cancelado" />
+    <sequenceFlow id="sf_des_calc" sourceRef="t_descrever" targetRef="t_calcular" />
+    <sequenceFlow id="Flow_1gkswd0" sourceRef="Activity_1owpjfu" targetRef="t_verif_doc" />
+    <sequenceFlow id="sf_vd_gw" sourceRef="t_verif_doc" targetRef="gw_doc" />
+    <sequenceFlow id="sf_doc_nao" name="Recusado" sourceRef="gw_doc" targetRef="t_bloquear" />
+    <sequenceFlow id="Flow_0gvky2z" name="" sourceRef="gw_doc" targetRef="t_aj_receber" />
+    <sequenceFlow id="sf_calc_sug" sourceRef="t_calcular" targetRef="t_sugerir" />
+    <sequenceFlow id="sf_sug_bus" sourceRef="t_sugerir" targetRef="t_buscar" />
+    <sequenceFlow id="sf_sug_aj" sourceRef="t_sugerir" targetRef="t_aj_receber" />
+    <sequenceFlow id="sf_cont_notif" sourceRef="t_contrato" targetRef="t_notif" />
+    <sequenceFlow id="sf_cont_aj" sourceRef="t_contrato" targetRef="t_aj_apoiar" />
+    <sequenceFlow id="sf_aj_rec_loop" sourceRef="t_aj_recusar" targetRef="t_aj_receber" />
+    <sequenceFlow id="sf_aj_rec_gw" sourceRef="t_aj_receber" targetRef="gw_aj_aceitar" />
+    <sequenceFlow id="sf_aj_ace_nao" name="Não" sourceRef="gw_aj_aceitar" targetRef="t_aj_recusar" />
+    <sequenceFlow id="sf_aj_ace_sim" name="Sim" sourceRef="gw_aj_aceitar" targetRef="t_aj_apoiar" />
+    <sequenceFlow id="sf_aj_ap_av" sourceRef="t_aj_apoiar" targetRef="t_aj_avaliar" />
+    <sequenceFlow id="sf_prob_sim" name="Sim" sourceRef="gw_problema" targetRef="t_reg_prob" />
+    <sequenceFlow id="sf_prob_proc" sourceRef="t_reg_prob" targetRef="t_processar" />
+    <sequenceFlow id="sf_prob_sup" sourceRef="t_reg_prob" targetRef="t_suporte" />
+    <sequenceFlow id="sf_pgto_sim" name="Sim" sourceRef="gw_pgto" targetRef="t_hist_pgto" />
+    <sequenceFlow id="Flow_10enl1u" sourceRef="t_hist_pgto" targetRef="Activity_1xwadeh" />
+    <sequenceFlow id="Flow_18iiy5k" sourceRef="t_hist_pgto" targetRef="Activity_0up9ft4" />
+    <sequenceFlow id="sf_prob_nao" name="Não" sourceRef="gw_problema" targetRef="t_processar" />
+    <sequenceFlow id="sf_com_proc" sourceRef="t_comissao" targetRef="t_processar" />
+    <sequenceFlow id="sf_retry_sim" name="Sim" sourceRef="gw_retry" targetRef="t_processar" />
+    <sequenceFlow id="sf_proc_gw" sourceRef="t_processar" targetRef="gw_pgto" />
+    <sequenceFlow id="sf_pgto_nao" name="Não" sourceRef="gw_pgto" targetRef="t_falha" />
+    <sequenceFlow id="Flow_1a54tex" sourceRef="gw_pgto" targetRef="t_avaliar" />
+    <sequenceFlow id="sf_conf_gw" sourceRef="t_confirmar" targetRef="gw_problema" />
+    <sequenceFlow id="sf_av_fim" sourceRef="t_avaliar" targetRef="ev_fim" />
+    <sequenceFlow id="sf_fin_mot_av" sourceRef="t_finalizar" targetRef="t_mot_avaliar" />
+    <sequenceFlow id="sf_mot_av_out" sourceRef="t_mot_avaliar" targetRef="t_hist_frete" />
+    <sequenceFlow id="sf_fin_conf" sourceRef="t_finalizar" targetRef="t_confirmar" />
+    <sequenceFlow id="sf_fin_com" sourceRef="t_finalizar" targetRef="t_comissao" />
+    <sequenceFlow id="sf_falha_gw" sourceRef="t_falha" targetRef="gw_retry" />
+    <sequenceFlow id="sf_retry_nao" name="Não" sourceRef="gw_retry" targetRef="t_cancelar_pgto" />
+    <sequenceFlow id="sf_cpgto_end" sourceRef="t_cancelar_pgto" targetRef="ev_pgto_err" />
+  </process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="collab_vexo">
+      <bpmndi:BPMNShape id="shape_pool" bpmnElement="pool_vexo" isHorizontal="true">
+        <dc:Bounds x="160" y="80" width="5160" height="1650" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_lane_pg" bpmnElement="lane_pg" isHorizontal="true">
+        <dc:Bounds x="190" y="1340" width="5130" height="390" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_lane_si" bpmnElement="lane_si" isHorizontal="true">
+        <dc:Bounds x="190" y="990" width="5130" height="350" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_lane_aj" bpmnElement="lane_aj" isHorizontal="true">
+        <dc:Bounds x="190" y="690" width="5130" height="300" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_lane_mo" bpmnElement="lane_mo" isHorizontal="true">
+        <dc:Bounds x="190" y="400" width="5130" height="290" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_lane_cl" bpmnElement="lane_cl" isHorizontal="true">
+        <dc:Bounds x="190" y="80" width="5130" height="320" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sh_t_add_ajudante" bpmnElement="t_add_ajudante" bioc:stroke="#185FA5" bioc:fill="#E6F1FB" color:background-color="#E6F1FB" color:border-color="#185FA5">
+        <dc:Bounds x="2460" y="220" width="160" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sh_gw_cancelar" bpmnElement="gw_cancelar" isMarkerVisible="true">
+        <dc:Bounds x="2880" y="275" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2880" y="332" width="51" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sh_t_escolher" bpmnElement="t_escolher" bioc:stroke="#185FA5" bioc:fill="#E6F1FB" color:background-color="#E6F1FB" color:border-color="#185FA5">
+        <dc:Bounds x="2980" y="270" width="160" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sh_t_chat" bpmnElement="t_chat" bioc:stroke="#185FA5" bioc:fill="#E6F1FB" color:background-color="#E6F1FB" color:border-color="#185FA5">
+        <dc:Bounds x="3180" y="270" width="140" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sh_t_rastrear" bpmnElement="t_rastrear" bioc:stroke="#185FA5" bioc:fill="#E6F1FB" color:background-color="#E6F1FB" color:border-color="#185FA5">
+        <dc:Bounds x="3370" y="270" width="150" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sh_t_receber" bpmnElement="t_receber" bioc:stroke="#534AB7" bioc:fill="#EEEDFE" color:background-color="#EEEDFE" color:border-color="#534AB7">
+        <dc:Bounds x="2980" y="460" width="160" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sh_gw_aceitar" bpmnElement="gw_aceitar" isMarkerVisible="true">
+        <dc:Bounds x="3190" y="465" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3230" y="503" width="40" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sh_t_iniciar" bpmnElement="t_iniciar" bioc:stroke="#534AB7" bioc:fill="#EEEDFE" color:background-color="#EEEDFE" color:border-color="#534AB7">
+        <dc:Bounds x="3370" y="460" width="140" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sh_t_verificar" bpmnElement="t_verificar" bioc:stroke="#534AB7" bioc:fill="#EEEDFE" color:background-color="#EEEDFE" color:border-color="#534AB7">
+        <dc:Bounds x="3570" y="460" width="160" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sh_ev_start" bpmnElement="ev_start">
+        <dc:Bounds x="272" y="272" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="277" y="315" width="27" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sh_t_cadastro" bpmnElement="t_cadastro" bioc:stroke="#185FA5" bioc:fill="#E6F1FB" color:background-color="#E6F1FB" color:border-color="#185FA5">
+        <dc:Bounds x="430" y="260" width="140" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sh_t_cad_veiculo" bpmnElement="t_cad_veiculo" bioc:stroke="#534AB7" bioc:fill="#EEEDFE" color:background-color="#EEEDFE" color:border-color="#534AB7">
+        <dc:Bounds x="280" y="460" width="160" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sh_t_criar" bpmnElement="t_criar" bioc:stroke="#185FA5" bioc:fill="#E6F1FB" color:background-color="#E6F1FB" color:border-color="#185FA5">
+        <dc:Bounds x="890" y="260" width="160" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sh_t_agendar" bpmnElement="t_agendar" bioc:stroke="#185FA5" bioc:fill="#E6F1FB" color:background-color="#E6F1FB" color:border-color="#185FA5">
+        <dc:Bounds x="1845" y="250" width="150" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sh_gw_ajudante" bpmnElement="gw_ajudante" isMarkerVisible="true">
+        <dc:Bounds x="2095" y="255" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2082" y="312" width="76" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sh_t_estimativa" bpmnElement="t_estimativa" bioc:stroke="#185FA5" bioc:fill="#E6F1FB" color:background-color="#E6F1FB" color:border-color="#185FA5">
+        <dc:Bounds x="2690" y="270" width="160" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sh_t_cancelar" bpmnElement="t_cancelar" bioc:stroke="#A32D2D" bioc:fill="#FCEBEB" color:background-color="#FCEBEB" color:border-color="#A32D2D">
+        <dc:Bounds x="2825" y="120" width="160" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sh_ev_cancelado" bpmnElement="ev_cancelado">
+        <dc:Bounds x="3162" y="132" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3154" y="175" width="53" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sh_t_descrever" bpmnElement="t_descrever" bioc:stroke="#185FA5" bioc:fill="#E6F1FB" color:background-color="#E6F1FB" color:border-color="#185FA5">
+        <dc:Bounds x="1160" y="260" width="140" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sh_t_verif_doc" bpmnElement="t_verif_doc" bioc:stroke="#854F0B" bioc:fill="#FAEEDA" color:background-color="#FAEEDA" color:border-color="#854F0B">
+        <dc:Bounds x="640" y="1130" width="160" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sh_gw_doc" bpmnElement="gw_doc" isMarkerVisible="true">
+        <dc:Bounds x="943" y="1135" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="986" y="1133" width="88" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sh_t_bloquear" bpmnElement="t_bloquear" bioc:stroke="#A32D2D" bioc:fill="#FCEBEB" color:background-color="#FCEBEB" color:border-color="#A32D2D">
+        <dc:Bounds x="883" y="1260" width="170" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sh_t_calcular" bpmnElement="t_calcular" bioc:stroke="#854F0B" bioc:fill="#FAEEDA" color:background-color="#FAEEDA" color:border-color="#854F0B">
+        <dc:Bounds x="1355" y="1130" width="150" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sh_t_sugerir" bpmnElement="t_sugerir" bioc:stroke="#854F0B" bioc:fill="#FAEEDA" color:background-color="#FAEEDA" color:border-color="#854F0B">
+        <dc:Bounds x="1600" y="1130" width="160" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sh_t_buscar" bpmnElement="t_buscar" bioc:stroke="#854F0B" bioc:fill="#FAEEDA" color:background-color="#FAEEDA" color:border-color="#854F0B">
+        <dc:Bounds x="1845" y="1130" width="150" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sh_t_contrato" bpmnElement="t_contrato" bioc:stroke="#854F0B" bioc:fill="#FAEEDA" color:background-color="#FAEEDA" color:border-color="#854F0B">
+        <dc:Bounds x="3370" y="1130" width="150" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BPMNShape_0xteg30" bpmnElement="Activity_1owpjfu" bioc:stroke="#534AB7" bioc:fill="#EEEDFE" color:background-color="#EEEDFE" color:border-color="#534AB7">
+        <dc:Bounds x="280" y="750" width="160" height="60" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sh_t_aj_receber" bpmnElement="t_aj_receber" bioc:stroke="#0F6E56" bioc:fill="#E1F5EE" color:background-color="#E1F5EE" color:border-color="#0F6E56">
+        <dc:Bounds x="2370" y="720" width="160" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sh_t_aj_recusar" bpmnElement="t_aj_recusar" bioc:stroke="#A32D2D" bioc:fill="#FCEBEB" color:background-color="#FCEBEB" color:border-color="#A32D2D">
+        <dc:Bounds x="2670" y="810" width="140" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sh_gw_aj_aceitar" bpmnElement="gw_aj_aceitar" isMarkerVisible="true">
+        <dc:Bounds x="2570" y="735" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2575" y="711" width="40" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sh_t_aj_apoiar" bpmnElement="t_aj_apoiar" bioc:stroke="#0F6E56" bioc:fill="#E1F5EE" color:background-color="#E1F5EE" color:border-color="#0F6E56">
+        <dc:Bounds x="3590" y="750" width="160" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sh_t_recusar" bpmnElement="t_recusar" bioc:stroke="#A32D2D" bioc:fill="#FCEBEB" color:background-color="#FCEBEB" color:border-color="#A32D2D">
+        <dc:Bounds x="3270" y="600" width="140" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sh_t_reg_prob" bpmnElement="t_reg_prob" bioc:stroke="#A32D2D" bioc:fill="#FCEBEB" color:background-color="#FCEBEB" color:border-color="#A32D2D">
+        <dc:Bounds x="4410" y="130" width="180" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sh_t_hist_pgto" bpmnElement="t_hist_pgto" bioc:stroke="#3B6D11" bioc:fill="#EAF3DE" color:background-color="#EAF3DE" color:border-color="#3B6D11">
+        <dc:Bounds x="4890" y="1400" width="160" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sh_t_processar" bpmnElement="t_processar" bioc:stroke="#3B6D11" bioc:fill="#EAF3DE" color:background-color="#EAF3DE" color:border-color="#3B6D11">
+        <dc:Bounds x="4550" y="1400" width="160" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sh_gw_pgto" bpmnElement="gw_pgto" isMarkerVisible="true">
+        <dc:Bounds x="4760" y="1405" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4723" y="1393" width="53" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sh_gw_problema" bpmnElement="gw_problema" isMarkerVisible="true">
+        <dc:Bounds x="4300" y="275" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4359.5" y="286" width="63" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sh_ev_fim" bpmnElement="ev_fim">
+        <dc:Bounds x="4932" y="292" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4912" y="335" width="77" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sh_t_avaliar" bpmnElement="t_avaliar" bioc:stroke="#185FA5" bioc:fill="#E6F1FB" color:background-color="#E6F1FB" color:border-color="#185FA5">
+        <dc:Bounds x="4720" y="280" width="160" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sh_t_notif" bpmnElement="t_notif" bioc:stroke="#854F0B" bioc:fill="#FAEEDA" color:background-color="#FAEEDA" color:border-color="#854F0B">
+        <dc:Bounds x="3610" y="1130" width="160" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sh_t_aj_avaliar" bpmnElement="t_aj_avaliar" bioc:stroke="#0F6E56" bioc:fill="#E1F5EE" color:background-color="#E1F5EE" color:border-color="#0F6E56">
+        <dc:Bounds x="3600" y="880" width="140" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sh_t_mot_avaliar" bpmnElement="t_mot_avaliar" bioc:stroke="#534AB7" bioc:fill="#EEEDFE" color:background-color="#EEEDFE" color:border-color="#534AB7">
+        <dc:Bounds x="4040" y="460" width="140" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sh_t_finalizar" bpmnElement="t_finalizar" bioc:stroke="#534AB7" bioc:fill="#EEEDFE" color:background-color="#EEEDFE" color:border-color="#534AB7">
+        <dc:Bounds x="3840" y="460" width="140" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sh_t_confirmar" bpmnElement="t_confirmar" bioc:stroke="#185FA5" bioc:fill="#E6F1FB" color:background-color="#E6F1FB" color:border-color="#185FA5">
+        <dc:Bounds x="3830" y="270" width="160" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sh_t_hist_frete" bpmnElement="t_hist_frete" bioc:stroke="#854F0B" bioc:fill="#FAEEDA" color:background-color="#FAEEDA" color:border-color="#854F0B">
+        <dc:Bounds x="4030" y="1250" width="160" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sh_t_comissao" bpmnElement="t_comissao" bioc:stroke="#854F0B" bioc:fill="#FAEEDA" color:background-color="#FAEEDA" color:border-color="#854F0B">
+        <dc:Bounds x="3835" y="1130" width="150" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sh_t_suporte" bpmnElement="t_suporte" bioc:stroke="#854F0B" bioc:fill="#FAEEDA" color:background-color="#FAEEDA" color:border-color="#854F0B">
+        <dc:Bounds x="4420" y="1070" width="160" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sh_t_falha" bpmnElement="t_falha" bioc:stroke="#A32D2D" bioc:fill="#FCEBEB" color:background-color="#FCEBEB" color:border-color="#A32D2D">
+        <dc:Bounds x="4705" y="1520" width="160" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sh_gw_retry" bpmnElement="gw_retry" isMarkerVisible="true">
+        <dc:Bounds x="4970" y="1525" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4964" y="1487.5" width="61" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sh_t_cancelar_pgto" bpmnElement="t_cancelar_pgto" bioc:stroke="#A32D2D" bioc:fill="#FCEBEB" color:background-color="#FCEBEB" color:border-color="#A32D2D">
+        <dc:Bounds x="5090" y="1520" width="180" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sh_ev_pgto_err" bpmnElement="ev_pgto_err">
+        <dc:Bounds x="5152" y="1622" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="5128" y="1665" width="84" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BPMNShape_0ti2y4k" bpmnElement="Activity_0up9ft4" bioc:stroke="#5b176d" bioc:fill="#e1bee7" color:background-color="#e1bee7" color:border-color="#5b176d">
+        <dc:Bounds x="4910" y="530" width="140" height="60" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BPMNShape_1u3tpig" bpmnElement="Activity_1xwadeh" bioc:stroke="#0F6E56" bioc:fill="#E1F5EE" color:background-color="#E1F5EE" color:border-color="#0F6E56">
+        <dc:Bounds x="4900" y="850" width="140" height="60" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="e_sf_sug_aj" bpmnElement="sf_sug_aj">
+        <di:waypoint x="1680" y="1130" />
+        <di:waypoint x="1680" y="750" />
+        <di:waypoint x="2370" y="750" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e_sf_aj_sim" bpmnElement="sf_aj_sim">
+        <di:waypoint x="2145" y="280" />
+        <di:waypoint x="2270" y="280" />
+        <di:waypoint x="2270" y="250" />
+        <di:waypoint x="2460" y="250" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2300" y="233" width="20" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e_sf_aj_nao" bpmnElement="sf_aj_nao">
+        <di:waypoint x="2145" y="280" />
+        <di:waypoint x="2270" y="280" />
+        <di:waypoint x="2270" y="310" />
+        <di:waypoint x="2690" y="310" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2301" y="315" width="21" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e_sf_addaj" bpmnElement="sf_addaj">
+        <di:waypoint x="2620" y="250" />
+        <di:waypoint x="2650" y="250" />
+        <di:waypoint x="2650" y="300" />
+        <di:waypoint x="2690" y="300" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e_sf06" bpmnElement="sf06">
+        <di:waypoint x="2850" y="300" />
+        <di:waypoint x="2880" y="300" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e_sf_can_sim" bpmnElement="sf_can_sim">
+        <di:waypoint x="2905" y="275" />
+        <di:waypoint x="2905" y="180" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2879" y="223" width="20" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e_sf_can_nao" bpmnElement="sf_can_nao">
+        <di:waypoint x="2930" y="300" />
+        <di:waypoint x="2980" y="300" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2943" y="280" width="21" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e_sf_can_end" bpmnElement="sf_can_end">
+        <di:waypoint x="2985" y="150" />
+        <di:waypoint x="3162" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e_sf_esc_mo" bpmnElement="sf_esc_mo">
+        <di:waypoint x="3060" y="330" />
+        <di:waypoint x="3060" y="460" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e_sf_esc_chat" bpmnElement="sf_esc_chat">
+        <di:waypoint x="3140" y="300" />
+        <di:waypoint x="3180" y="300" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e_sf_chat_rastr" bpmnElement="sf_chat_rastr">
+        <di:waypoint x="3320" y="300" />
+        <di:waypoint x="3370" y="300" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e_sf_rastr_conf" bpmnElement="sf_rastr_conf">
+        <di:waypoint x="3520" y="300" />
+        <di:waypoint x="3830" y="300" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e_sf_rec_gw" bpmnElement="sf_rec_gw">
+        <di:waypoint x="3140" y="490" />
+        <di:waypoint x="3190" y="490" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e_sf_ace_sim" bpmnElement="sf_ace_sim">
+        <di:waypoint x="3240" y="490" />
+        <di:waypoint x="3300" y="490" />
+        <di:waypoint x="3300" y="490" />
+        <di:waypoint x="3370" y="490" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3278" y="472" width="20" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e_sf_ace_nao" bpmnElement="sf_ace_nao">
+        <di:waypoint x="3215" y="515" />
+        <di:waypoint x="3215" y="620" />
+        <di:waypoint x="3270" y="620" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3222" y="554" width="21" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e_sf_rec_loop" bpmnElement="sf_rec_loop">
+        <di:waypoint x="3270" y="650" />
+        <di:waypoint x="3060" y="650" />
+        <di:waypoint x="3060" y="520" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e_sf_cont_aj" bpmnElement="sf_cont_aj">
+        <di:waypoint x="3470" y="1130" />
+        <di:waypoint x="3470" y="780" />
+        <di:waypoint x="3590" y="780" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e_sf_ini_ver" bpmnElement="sf_ini_ver">
+        <di:waypoint x="3510" y="490" />
+        <di:waypoint x="3570" y="490" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e_sf_ver_fin" bpmnElement="sf_ver_fin">
+        <di:waypoint x="3730" y="490" />
+        <di:waypoint x="3840" y="490" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e_sf_fin_com" bpmnElement="sf_fin_com">
+        <di:waypoint x="3910" y="520" />
+        <di:waypoint x="3910" y="1130" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e_sf_mot_av_out" bpmnElement="sf_mot_av_out">
+        <di:waypoint x="4110" y="520" />
+        <di:waypoint x="4110" y="1250" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e_sf_aj_ace_sim" bpmnElement="sf_aj_ace_sim">
+        <di:waypoint x="2620" y="760" />
+        <di:waypoint x="3590" y="760" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2670" y="743" width="20" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e_sf_conf_gw" bpmnElement="sf_conf_gw">
+        <di:waypoint x="3990" y="300" />
+        <di:waypoint x="4300" y="300" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e_sf_prob_nao" bpmnElement="sf_prob_nao">
+        <di:waypoint x="4325" y="325" />
+        <di:waypoint x="4325" y="360" />
+        <di:waypoint x="4630" y="360" />
+        <di:waypoint x="4630" y="1400" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4342" y="345" width="21" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e_sf_prob_proc" bpmnElement="sf_prob_proc">
+        <di:waypoint x="4590" y="160" />
+        <di:waypoint x="4650" y="160" />
+        <di:waypoint x="4650" y="1400" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e_sf_prob_sup" bpmnElement="sf_prob_sup">
+        <di:waypoint x="4500" y="190" />
+        <di:waypoint x="4500" y="1070" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e_sf_com_proc" bpmnElement="sf_com_proc">
+        <di:waypoint x="3985" y="1160" />
+        <di:waypoint x="4630" y="1160" />
+        <di:waypoint x="4630" y="1400" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e_sf_des_calc" bpmnElement="sf_des_calc">
+        <di:waypoint x="1300" y="290" />
+        <di:waypoint x="1430" y="290" />
+        <di:waypoint x="1430" y="1130" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e_sf_buscar_agendar" bpmnElement="sf_buscar_agendar">
+        <di:waypoint x="1920" y="1130" />
+        <di:waypoint x="1920" y="310" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e_sf02" bpmnElement="sf02">
+        <di:waypoint x="570" y="290" />
+        <di:waypoint x="890" y="290" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e_sf01" bpmnElement="sf01">
+        <di:waypoint x="308" y="290" />
+        <di:waypoint x="430" y="290" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e_sf05" bpmnElement="sf05">
+        <di:waypoint x="1995" y="280" />
+        <di:waypoint x="2095" y="280" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0oh1q80_di" bpmnElement="Flow_0oh1q80">
+        <di:waypoint x="490" y="320" />
+        <di:waypoint x="490" y="360" />
+        <di:waypoint x="720" y="360" />
+        <di:waypoint x="720" y="1130" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0r3oag7_di" bpmnElement="Flow_0r3oag7">
+        <di:waypoint x="440" y="490" />
+        <di:waypoint x="570" y="490" />
+        <di:waypoint x="570" y="1150" />
+        <di:waypoint x="640" y="1150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1gkswd0_di" bpmnElement="Flow_1gkswd0">
+        <di:waypoint x="440" y="780" />
+        <di:waypoint x="540" y="780" />
+        <di:waypoint x="540" y="1180" />
+        <di:waypoint x="640" y="1180" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0n7vvam_di" bpmnElement="Flow_0n7vvam">
+        <di:waypoint x="968" y="1135" />
+        <di:waypoint x="968" y="320" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e_sf03" bpmnElement="sf03">
+        <di:waypoint x="1050" y="290" />
+        <di:waypoint x="1160" y="290" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0um1tgd_di" bpmnElement="Flow_0um1tgd">
+        <di:waypoint x="993" y="1160" />
+        <di:waypoint x="1230" y="1160" />
+        <di:waypoint x="1230" y="490" />
+        <di:waypoint x="2980" y="490" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0gvky2z_di" bpmnElement="Flow_0gvky2z">
+        <di:waypoint x="968" y="1135" />
+        <di:waypoint x="968" y="750" />
+        <di:waypoint x="2370" y="750" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e_sf_vd_gw" bpmnElement="sf_vd_gw">
+        <di:waypoint x="800" y="1160" />
+        <di:waypoint x="943" y="1160" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e_sf_doc_nao" bpmnElement="sf_doc_nao">
+        <di:waypoint x="968" y="1185" />
+        <di:waypoint x="968" y="1260" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="978" y="1207" width="50" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e_sf_calc_sug" bpmnElement="sf_calc_sug">
+        <di:waypoint x="1505" y="1160" />
+        <di:waypoint x="1600" y="1160" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e_sf_sug_bus" bpmnElement="sf_sug_bus">
+        <di:waypoint x="1760" y="1160" />
+        <di:waypoint x="1845" y="1160" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e_sf_cont_notif" bpmnElement="sf_cont_notif">
+        <di:waypoint x="3520" y="1160" />
+        <di:waypoint x="3610" y="1160" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e_sf_aj_rec_loop" bpmnElement="sf_aj_rec_loop">
+        <di:waypoint x="2670" y="840" />
+        <di:waypoint x="2450" y="840" />
+        <di:waypoint x="2450" y="780" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e_sf_aj_rec_gw" bpmnElement="sf_aj_rec_gw">
+        <di:waypoint x="2530" y="750" />
+        <di:waypoint x="2550" y="750" />
+        <di:waypoint x="2550" y="760" />
+        <di:waypoint x="2570" y="760" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e_sf_aj_ace_nao" bpmnElement="sf_aj_ace_nao">
+        <di:waypoint x="2595" y="785" />
+        <di:waypoint x="2595" y="810" />
+        <di:waypoint x="2670" y="810" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2602" y="792" width="21" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e_sf_aj_ap_av" bpmnElement="sf_aj_ap_av">
+        <di:waypoint x="3670" y="810" />
+        <di:waypoint x="3670" y="880" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1qi1r71_di" bpmnElement="Flow_1qi1r71">
+        <di:waypoint x="3440" y="520" />
+        <di:waypoint x="3440" y="1130" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e_sf_prob_sim" bpmnElement="sf_prob_sim">
+        <di:waypoint x="4325" y="275" />
+        <di:waypoint x="4325" y="160" />
+        <di:waypoint x="4410" y="160" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4332" y="204" width="20" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e_sf_cpgto_end" bpmnElement="sf_cpgto_end">
+        <di:waypoint x="5170" y="1580" />
+        <di:waypoint x="5170" y="1622" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e_sf_retry_nao" bpmnElement="sf_retry_nao">
+        <di:waypoint x="5020" y="1550" />
+        <di:waypoint x="5090" y="1550" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="5043" y="1532" width="21" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e_sf_falha_gw" bpmnElement="sf_falha_gw">
+        <di:waypoint x="4865" y="1550" />
+        <di:waypoint x="4970" y="1550" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e_sf_retry_sim" bpmnElement="sf_retry_sim">
+        <di:waypoint x="4995" y="1575" />
+        <di:waypoint x="4995" y="1640" />
+        <di:waypoint x="4630" y="1640" />
+        <di:waypoint x="4630" y="1460" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4970" y="1603" width="20" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e_sf_pgto_sim" bpmnElement="sf_pgto_sim">
+        <di:waypoint x="4810" y="1430" />
+        <di:waypoint x="4890" y="1430" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4836" y="1412" width="20" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e_sf_pgto_nao" bpmnElement="sf_pgto_nao">
+        <di:waypoint x="4785" y="1455" />
+        <di:waypoint x="4785" y="1520" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4759" y="1473" width="21" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e_sf_proc_gw" bpmnElement="sf_proc_gw">
+        <di:waypoint x="4710" y="1430" />
+        <di:waypoint x="4760" y="1430" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e_sf_av_fim" bpmnElement="sf_av_fim">
+        <di:waypoint x="4880" y="310" />
+        <di:waypoint x="4932" y="310" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e_sf_fin_mot_av" bpmnElement="sf_fin_mot_av">
+        <di:waypoint x="3980" y="490" />
+        <di:waypoint x="4040" y="490" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e_sf_fin_conf" bpmnElement="sf_fin_conf">
+        <di:waypoint x="3910" y="460" />
+        <di:waypoint x="3910" y="330" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1a54tex_di" bpmnElement="Flow_1a54tex">
+        <di:waypoint x="4785" y="1405" />
+        <di:waypoint x="4785" y="340" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_10enl1u_di" bpmnElement="Flow_10enl1u">
+        <di:waypoint x="4970" y="1400" />
+        <di:waypoint x="4970" y="910" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_18iiy5k_di" bpmnElement="Flow_18iiy5k">
+        <di:waypoint x="5050" y="1430" />
+        <di:waypoint x="5110" y="1430" />
+        <di:waypoint x="5110" y="560" />
+        <di:waypoint x="5050" y="560" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

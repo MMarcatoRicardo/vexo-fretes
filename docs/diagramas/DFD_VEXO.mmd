@@ -1,0 +1,193 @@
+---
+config:
+  layout: elk
+  flowchart:
+    nodeSpacing: 45
+    rankSpacing: 70
+    padding: 20
+---
+flowchart TB
+
+%% ==========================================================================
+%% DFD VEXO — Um diagrama por entidade externa
+%% Conforme orientação do Prof. Evandro Zatti (DSW_T06, slide 6)
+%%
+%% Convenção visual (slide 4):
+%%   - Entidade externa   : retângulo  AZUL
+%%   - Processo           : elipse     VERDE
+%%   - Núcleo do sistema  : elipse     VERMELHO/ROSA  ("Sistema Gestor VEXO")
+%%   - Depósito de dados  : cilindro   CINZA          (linhas paralelas)
+%%   - Área do sistema    : contorno tracejado
+%%
+%% Regras de DFD aplicadas (DeMarco/Yourdon):
+%%   - Entidade externa só interage com PROCESSOS (nunca com depósitos)
+%%   - Depósito só interage com PROCESSOS (nunca direto com entidades externas)
+%%   - Núcleo coordena os processos (setas pontilhadas = orquestração)
+%% ==========================================================================
+
+%% --------------------------------------------------------------------------
+%% DFD 1 — Entidade Externa: CLIENTE
+%% --------------------------------------------------------------------------
+subgraph DFD_CLIENTE["DFD 1 — Entidade Externa: Cliente"]
+    direction LR
+    c_EE["Cliente"]:::externalNode
+    subgraph c_SYS["Área do Sistema VEXO"]
+        direction TB
+        c_NUC(("Sistema Gestor<br>VEXO")):::coreNode
+        c_P1(("1.0<br>Gestão de<br>Usuários")):::processNode
+        c_P2(("2.0<br>Solicitação<br>de Frete")):::processNode
+        c_P3(("3.0<br>Execução e<br>Rastreamento")):::processNode
+        c_P4(("4.0<br>Processamento<br>Financeiro")):::processNode
+        c_D1[("D1 — Banco de Usuários")]:::dataNode
+        c_D2[("D2 — Banco de Fretes")]:::dataNode
+        c_D3[("D3 — Histórico Financeiro")]:::dataNode
+    end
+
+    c_EE -- "dados de cadastro ou login" --> c_P1
+    c_P1 -- "confirmação de acesso" --> c_EE
+    c_P1 -- "usuário ativo ou perfil atualizado" --> c_D1
+    c_D1 -- "credenciais validadas" --> c_P1
+
+    c_EE -- "origem, destino, carga e data" --> c_P2
+    c_P2 -- "estimativa de preço e lista de motoristas" --> c_EE
+    c_EE -- "motorista selecionado ou ajudante opcional" --> c_P2
+    c_P2 -- "frete confirmado e contrato digital" --> c_D2
+
+    c_P3 -- "posição em tempo real ou status" --> c_EE
+    c_EE -- "confirmação de entrega ou problema" --> c_P3
+    c_D2 -- "dados do frete confirmado" --> c_P3
+
+    c_EE -- "dados de pagamento (Cartão ou Pix)" --> c_P4
+    c_P4 -- "comprovante digital" --> c_EE
+    c_P4 -- "registro financeiro consolidado" --> c_D3
+    c_D3 -- "registros financeiros consultados" --> c_P4
+    c_P4 -- "histórico de pagamentos e extratos" --> c_EE
+
+    c_NUC -. "valida e gerencia usuários" .-> c_P1
+    c_NUC -. "orquestra solicitação" .-> c_P2
+    c_NUC -. "controla execução do frete" .-> c_P3
+    c_NUC -. "aciona processamento financeiro" .-> c_P4
+end
+
+%% --------------------------------------------------------------------------
+%% DFD 2 — Entidade Externa: MOTORISTA
+%% Layout: TB com âncora invisível para fixar o Motorista no topo.
+%% Rótulos encurtados para facilitar leitura (mantida a semântica).
+%% --------------------------------------------------------------------------
+subgraph DFD_MOTORISTA["DFD 2 — Entidade Externa: Motorista"]
+    direction TB
+    m_EE["Motorista"]:::externalNode
+    subgraph m_SYS["Área do Sistema VEXO"]
+        direction TB
+        m_NUC(("Sistema Gestor<br>VEXO")):::coreNode
+        m_P1(("1.0<br>Gestão de<br>Usuários")):::processNode
+        m_P2(("2.0<br>Solicitação<br>de Frete")):::processNode
+        m_P3(("3.0<br>Execução e<br>Rastreamento")):::processNode
+        m_P4(("4.0<br>Processamento<br>Financeiro")):::processNode
+        m_D1[("D1 — Banco de Usuários")]:::dataNode
+        m_D2[("D2 — Banco de Fretes")]:::dataNode
+        m_D3[("D3 — Histórico Financeiro")]:::dataNode
+    end
+
+    %% Âncora invisível: força Motorista a ficar acima do núcleo
+    m_EE ~~~ m_NUC
+
+    %% --- Cadastro / Login ---
+    m_EE -- "cadastro + veículo" --> m_P1
+    m_P1 -- "acesso confirmado" --> m_EE
+    m_P1 -- "perfil verificado" --> m_D1
+    m_D1 -- "credenciais válidas" --> m_P1
+
+    %% --- Aceite de Frete ---
+    m_D1 -- "motoristas verificados" --> m_P2
+    m_P2 -- "solicitação de aceite" --> m_EE
+    m_EE -- "aceite / recusa" --> m_P2
+    m_P2 -- "frete aceito + contrato" --> m_D2
+
+    %% --- Execução ---
+    m_D2 -- "dados do frete" --> m_P3
+    m_EE -- "etapas + GPS" --> m_P3
+    m_P3 -- "notificações" --> m_EE
+    m_P3 -- "frete finalizado" --> m_D2
+
+    %% --- Financeiro ---
+    m_P4 -- "repasse" --> m_EE
+    m_P4 -- "registro de repasse" --> m_D3
+    m_D3 -- "dados financeiros" --> m_P4
+    m_P4 -- "histórico financeiro" --> m_EE
+
+    %% --- Orquestração do Núcleo ---
+    m_NUC -. "coordena" .-> m_P1
+    m_NUC -. "coordena" .-> m_P2
+    m_NUC -. "coordena" .-> m_P3
+    m_NUC -. "coordena" .-> m_P4
+end
+
+%% --------------------------------------------------------------------------
+%% DFD 3 — Entidade Externa: ADMINISTRADOR
+%% --------------------------------------------------------------------------
+subgraph DFD_ADMIN["DFD 3 — Entidade Externa: Administrador"]
+    direction LR
+    a_EE["Administrador"]:::externalNode
+    subgraph a_SYS["Área do Sistema VEXO"]
+        direction TB
+        a_NUC(("Sistema Gestor<br>VEXO")):::coreNode
+        a_P1(("1.0<br>Gestão de<br>Usuários")):::processNode
+        a_P4(("4.0<br>Processamento<br>Financeiro")):::processNode
+        a_D1[("D1 — Banco de Usuários")]:::dataNode
+        a_D3[("D3 — Histórico Financeiro")]:::dataNode
+    end
+
+    a_EE -- "aprovação ou bloqueio de conta" --> a_P1
+    a_D1 -- "usuários pendentes de aprovação" --> a_P1
+    a_P1 -- "alteração de status do usuário" --> a_D1
+
+    a_EE -- "regras de comissão e taxas" --> a_P4
+    a_P4 -- "parâmetros financeiros atualizados" --> a_D3
+    a_D3 -- "dados financeiros consolidados" --> a_P4
+    a_P4 -- "relatórios gerenciais e indicadores" --> a_EE
+
+    a_NUC -. "gerencia usuários e perfis" .-> a_P1
+    a_NUC -. "aplica regras financeiras" .-> a_P4
+end
+
+%% --------------------------------------------------------------------------
+%% DFD 4 — Entidade Externa: SISTEMA DE PAGAMENTO
+%% --------------------------------------------------------------------------
+subgraph DFD_PGTO["DFD 4 — Entidade Externa: Sistema de Pagamento"]
+    direction LR
+    s_EE["Sistema de Pagamento"]:::externalNode
+    subgraph s_SYS["Área do Sistema VEXO"]
+        direction TB
+        s_NUC(("Sistema Gestor<br>VEXO")):::coreNode
+        s_P4(("4.0<br>Processamento<br>Financeiro")):::processNode
+        s_D3[("D3 — Histórico Financeiro")]:::dataNode
+    end
+
+    s_P4 -- "requisição de cobrança (valor, método e dados do frete)" --> s_EE
+    s_EE -- "status da transação e comprovante" --> s_P4
+    s_P4 -- "registro financeiro consolidado" --> s_D3
+    s_D3 -- "consulta de transação para conciliação" --> s_P4
+
+    s_NUC -. "aciona gateway de pagamento" .-> s_P4
+end
+
+%% ==========================================================================
+%% ESTILOS — Cores conforme padrão do professor
+%% ==========================================================================
+classDef externalNode  stroke:#1d4ed8,fill:#dbeafe,color:#0c1a3a,stroke-width:2px
+classDef processNode   stroke:#15803d,fill:#bbf7d0,color:#052e16,stroke-width:2px
+classDef coreNode      stroke:#b91c1c,fill:#fecaca,color:#450a0a,stroke-width:2.5px
+classDef dataNode      stroke:#475569,fill:#e2e8f0,color:#0f172a,stroke-width:2px
+
+%% Contorno externo de cada DFD (caixa por ator)
+style DFD_CLIENTE   fill:#ffffff,stroke:#94a3b8,stroke-width:1px
+style DFD_MOTORISTA fill:#ffffff,stroke:#94a3b8,stroke-width:1px
+style DFD_ADMIN     fill:#ffffff,stroke:#94a3b8,stroke-width:1px
+style DFD_PGTO      fill:#ffffff,stroke:#94a3b8,stroke-width:1px
+
+%% Área do sistema (caixa tracejada, igual ao slide 4)
+style c_SYS fill:#fafafa,stroke:#334155,stroke-width:1.5px,stroke-dasharray: 6 4
+style m_SYS fill:#fafafa,stroke:#334155,stroke-width:1.5px,stroke-dasharray: 6 4
+style a_SYS fill:#fafafa,stroke:#334155,stroke-width:1.5px,stroke-dasharray: 6 4
+style s_SYS fill:#fafafa,stroke:#334155,stroke-width:1.5px,stroke-dasharray: 6 4
